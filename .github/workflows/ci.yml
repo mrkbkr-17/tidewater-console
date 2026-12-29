@@ -1,0 +1,64 @@
+# CI: the full check (scripts/check.sh with no flag; a save runs only its --quick). The runner image has Node 22 and npm already.
+# A push (or pull request) that changes only the status, decisions or handoff notes starts no run: jobs save those often, and
+# each save cost a full run. With any other file in it, everything runs.
+# tests/test_ci_workflows.py holds the list to these three. A release is only cut from a commit with a green run of its own
+# (releases/candidate.py, gate 1), so never tag a commit that only changes these notes.
+name: ci
+# GitHub charges for each minute, and jobs save to main all day, so a save to main starts no run. The full checks run on
+# every release commit (its release/X.Y.Z branch), once a week on main, and by hand (Run workflow). Not on a pull request.
+on:
+  push:
+    branches: ['release/**']
+    paths-ignore: ["docs/status.md", "docs/decisions.md", "docs/handoff/**"]
+  schedule:
+    - cron: "35 6 * * 1" # Mondays, on main
+  workflow_dispatch:
+permissions:
+  contents: read
+# A run started by hand on a work branch is stopped by the next one there
+# (only the latest state matters, and a stopped run sends no failure email). A started run on main or a
+# release branch always finishes. A release commit is also pushed to its own branch release/X.Y.Z: that run belongs to
+# the release alone, and the tag goes on that commit once it is green.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/heads/release/') }}
+# Every Python requirement (pins and what they pull in) must install from wheels: no package is ever built from
+# source on a runner. A requirement with no wheel for a Python fails here. The toolkit is ours and has none: the step before the
+# tests makes it (.github/actions/toolkit).
+env:
+  UV_NO_BUILD: "1"
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+      - uses: ./.github/actions/toolkit
+        with:
+          token: ${{ secrets.KIT_READ_TOKEN }}
+      - name: Tests, build, then private details and secrets
+        run: scripts/check.sh
+  # The server tests on the other Pythons pyproject allows (>=3.12): 3.12 and 3.14 answered differently from 3.13.
+  # Server tests only; the web and browser checks run once, above.
+  python-versions:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: ./.github/actions/toolkit
+        with:
+          token: ${{ secrets.KIT_READ_TOKEN }}
+      - name: Server tests on Python ${{ matrix.python }}
+        run: uv run --no-project --with-requirements requirements-dev.txt pytest -q

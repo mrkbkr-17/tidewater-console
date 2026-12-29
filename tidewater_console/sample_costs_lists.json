@@ -1,0 +1,1962 @@
+{
+ "pair": {
+  "rows": [
+   {
+    "key": "shop",
+    "name": "shop",
+    "none": false,
+    "amount": "166.90",
+    "before": "164.30",
+    "change": "2.60",
+    "same": false,
+    "owners": [
+     {
+      "key": "Priya N.",
+      "name": "Priya N.",
+      "none": false,
+      "amount": "93.40",
+      "share": 56
+     },
+     {
+      "key": "Sam O.",
+      "name": "Sam O.",
+      "none": false,
+      "amount": "73.50",
+      "share": 44
+     }
+    ],
+    "more_owners": null,
+    "open": "/v1/pages/one?by=project&value=shop"
+   },
+   {
+    "key": "reports",
+    "name": "reports",
+    "none": false,
+    "amount": "139.10",
+    "before": "106.00",
+    "change": "33.10",
+    "same": false,
+    "owners": [
+     {
+      "key": "Data team",
+      "name": "Data team",
+      "none": false,
+      "amount": "110.70",
+      "share": 80
+     },
+     {
+      "key": "Lena K.",
+      "name": "Lena K.",
+      "none": false,
+      "amount": "28.40",
+      "share": 20
+     }
+    ],
+    "more_owners": null,
+    "open": "/v1/pages/one?by=project&value=reports"
+   },
+   {
+    "key": "research",
+    "name": "research",
+    "none": false,
+    "amount": "78.60",
+    "before": "56.20",
+    "change": "22.40",
+    "same": false,
+    "owners": [
+     {
+      "key": "Lena K.",
+      "name": "Lena K.",
+      "none": false,
+      "amount": "78.60",
+      "share": 100
+     }
+    ],
+    "more_owners": null,
+    "open": "/v1/pages/one?by=project&value=research"
+   },
+   {
+    "key": "crm",
+    "name": "crm",
+    "none": false,
+    "amount": "31.70",
+    "before": "31.10",
+    "change": "0.60",
+    "same": false,
+    "owners": [
+     {
+      "key": "Sam O.",
+      "name": "Sam O.",
+      "none": false,
+      "amount": "31.70",
+      "share": 100
+     }
+    ],
+    "more_owners": null,
+    "open": "/v1/pages/one?by=project&value=crm"
+   },
+   {
+    "key": "website",
+    "name": "website",
+    "none": false,
+    "amount": "15.70",
+    "before": "15.40",
+    "change": "0.30",
+    "same": false,
+    "owners": [
+     {
+      "key": "Data team",
+      "name": "Data team",
+      "none": false,
+      "amount": "12.60",
+      "share": 80
+     },
+     {
+      "key": "Alex M.",
+      "name": "Alex M.",
+      "none": false,
+      "amount": "3.10",
+      "share": 20
+     }
+    ],
+    "more_owners": null,
+    "open": "/v1/pages/one?by=project&value=website"
+   },
+   {
+    "key": null,
+    "name": "No project tag",
+    "none": true,
+    "amount": "42.10",
+    "before": "39.00",
+    "change": "3.10",
+    "same": false,
+    "owners": [
+     {
+      "key": "Alex M.",
+      "name": "Alex M.",
+      "none": false,
+      "amount": "1.90",
+      "share": 5
+     },
+     {
+      "key": null,
+      "name": "No owner tag",
+      "none": true,
+      "amount": "40.20",
+      "share": 95
+     }
+    ],
+    "more_owners": null,
+    "open": "/v1/pages/one?by=project&none=1"
+   }
+  ],
+  "boxes": {
+   "both": {
+    "amount": "432.00",
+    "share": 91,
+    "words": "Every dollar here has somebody to ask."
+   },
+   "never": {
+    "amount": "12.30",
+    "share": 3,
+    "words": "Tax and fees. It is normal that these stay."
+   },
+   "can": {
+    "amount": "29.80",
+    "share": 6,
+    "words": "Servers, buckets, logs and keys with no project tag.",
+    "no_project": "29.80",
+    "no_owner": "0.00",
+    "open": "/v1/pages/one?by=project&none=1",
+    "show": null
+   }
+  },
+  "missing": [],
+  "change_words": "",
+  "note": "The names come from the Project and Owner tags that Tidewater puts on what it makes. A changed tag counts from that day on. Older costs keep the old name."
+ },
+ "changed": {
+  "rows": [
+   {
+    "key": "changea",
+    "name": "Amazon Redshift",
+    "short": "Redshift",
+    "kind": "on",
+    "tag": "Still going on",
+    "words": "It costs more each day since Dec 9: about $5.20 a day, before that about $3.00.",
+    "tool": "redshift",
+    "project": "reports",
+    "none": false,
+    "amount": "96.50",
+    "before": "65.30",
+    "change": "31.20",
+    "days": [
+     "3.03",
+     "3.02",
+     "3.00",
+     "2.80",
+     "3.08",
+     "3.00",
+     "2.95",
+     "2.83",
+     "5.47",
+     "5.17",
+     "5.10",
+     "5.06",
+     "5.49",
+     "5.08",
+     "5.09",
+     "5.18",
+     "5.46",
+     "4.99",
+     "5.13",
+     "5.27",
+     "5.37",
+     "4.94"
+    ],
+    "open": "/v1/pages/why?key=changea"
+   },
+   {
+    "key": "changeb",
+    "name": "Amazon EC2, servers",
+    "short": "EC2",
+    "kind": "over",
+    "tag": "Over",
+    "words": "Three days cost more, Dec 14 to 16. Since then it is as before.",
+    "tool": "ec2",
+    "project": "research",
+    "none": false,
+    "amount": "57.00",
+    "before": "38.50",
+    "change": "18.50",
+    "days": [
+     "1.87",
+     "1.85",
+     "1.81",
+     "1.42",
+     "1.98",
+     "1.81",
+     "1.71",
+     "1.49",
+     "2.06",
+     "1.72",
+     "1.64",
+     "1.60",
+     "2.08",
+     "7.12",
+     "9.13",
+     "7.23",
+     "2.04",
+     "1.52",
+     "1.67",
+     "1.84",
+     "1.95",
+     "1.46"
+    ],
+    "open": "/v1/pages/why?key=changeb"
+   },
+   {
+    "key": "changec",
+    "name": "Amazon S3",
+    "short": "S3",
+    "kind": "slowly",
+    "tag": "Slowly",
+    "words": "A little more on every day of the month, with no jump.",
+    "tool": "s3",
+    "project": "research",
+    "none": false,
+    "amount": "21.60",
+    "before": "17.70",
+    "change": "3.90",
+    "days": [
+     "1.05",
+     "1.04",
+     "1.02",
+     "0.79",
+     "1.11",
+     "1.01",
+     "0.96",
+     "0.84",
+     "1.15",
+     "0.97",
+     "0.92",
+     "0.90",
+     "1.17",
+     "0.91",
+     "0.91",
+     "0.97",
+     "1.15",
+     "0.85",
+     "0.94",
+     "1.03",
+     "1.09",
+     "0.82"
+    ],
+    "open": "/v1/pages/why?key=changec"
+   },
+   {
+    "key": "changed",
+    "name": "Amazon EC2, servers",
+    "short": "EC2",
+    "kind": "slowly",
+    "tag": "Slowly",
+    "words": "A little more on every day of the month, with no jump.",
+    "tool": "ec2",
+    "project": "shop",
+    "none": false,
+    "amount": "134.70",
+    "before": "131.20",
+    "change": "3.50",
+    "days": [
+     "6.54",
+     "6.47",
+     "6.34",
+     "4.95",
+     "6.93",
+     "6.33",
+     "5.97",
+     "5.21",
+     "7.20",
+     "6.03",
+     "5.74",
+     "5.61",
+     "7.28",
+     "5.66",
+     "5.70",
+     "6.05",
+     "7.15",
+     "5.32",
+     "5.85",
+     "6.43",
+     "6.82",
+     "5.12"
+    ],
+    "open": "/v1/pages/why?key=changed"
+   },
+   {
+    "key": "changee",
+    "name": "Amazon Redshift",
+    "short": "Redshift",
+    "kind": "down",
+    "tag": "Went down",
+    "words": "A little less on every day of the month.",
+    "tool": "redshift",
+    "project": "shop",
+    "none": false,
+    "amount": "22.40",
+    "before": "24.00",
+    "change": "-1.60",
+    "days": [
+     "1.09",
+     "1.08",
+     "1.05",
+     "0.82",
+     "1.15",
+     "1.05",
+     "0.99",
+     "0.87",
+     "1.20",
+     "1.00",
+     "0.95",
+     "0.93",
+     "1.21",
+     "0.94",
+     "0.95",
+     "1.01",
+     "1.19",
+     "0.89",
+     "0.97",
+     "1.07",
+     "1.13",
+     "0.85"
+    ],
+    "open": "/v1/pages/why?key=changee"
+   },
+   {
+    "key": "changef",
+    "name": "Tax",
+    "short": "Tax",
+    "kind": "follows",
+    "tag": "Follows the rest",
+    "words": "Tax goes up when the rest does.",
+    "tool": "other",
+    "project": null,
+    "none": true,
+    "amount": "11.20",
+    "before": "9.60",
+    "change": "1.60",
+    "days": [
+     "0.54",
+     "0.54",
+     "0.53",
+     "0.41",
+     "0.58",
+     "0.53",
+     "0.50",
+     "0.43",
+     "0.60",
+     "0.50",
+     "0.48",
+     "0.47",
+     "0.61",
+     "0.47",
+     "0.47",
+     "0.50",
+     "0.59",
+     "0.44",
+     "0.49",
+     "0.53",
+     "0.57",
+     "0.43"
+    ],
+    "open": "/v1/pages/why?key=changef"
+   },
+   {
+    "key": "changeg",
+    "name": "Amazon S3",
+    "short": "S3",
+    "kind": "slowly",
+    "tag": "Slowly",
+    "words": "A little more on every day of the month, with no jump.",
+    "tool": "s3",
+    "project": "reports",
+    "none": false,
+    "amount": "14.20",
+    "before": "12.90",
+    "change": "1.30",
+    "days": [
+     "0.69",
+     "0.68",
+     "0.67",
+     "0.52",
+     "0.73",
+     "0.67",
+     "0.63",
+     "0.55",
+     "0.76",
+     "0.64",
+     "0.61",
+     "0.59",
+     "0.77",
+     "0.60",
+     "0.60",
+     "0.64",
+     "0.75",
+     "0.56",
+     "0.62",
+     "0.68",
+     "0.72",
+     "0.54"
+    ],
+    "open": "/v1/pages/why?key=changeg"
+   },
+   {
+    "key": "changeh",
+    "name": "Amazon CloudWatch",
+    "short": "CloudWatch",
+    "kind": "slowly",
+    "tag": "Slowly",
+    "words": "A little more on every day of the month, with no jump.",
+    "tool": "other",
+    "project": null,
+    "none": true,
+    "amount": "6.40",
+    "before": "5.20",
+    "change": "1.20",
+    "days": [
+     "0.31",
+     "0.31",
+     "0.30",
+     "0.24",
+     "0.33",
+     "0.30",
+     "0.28",
+     "0.25",
+     "0.34",
+     "0.29",
+     "0.27",
+     "0.27",
+     "0.35",
+     "0.27",
+     "0.27",
+     "0.29",
+     "0.34",
+     "0.25",
+     "0.28",
+     "0.31",
+     "0.32",
+     "0.24"
+    ],
+    "open": "/v1/pages/why?key=changeh"
+   }
+  ],
+  "smaller": {
+   "count": 9,
+   "change": "2.50"
+  },
+  "line": "Dec 1 to 22 against Nov 1 to 22. The same number of days in both.",
+  "days_words": "",
+  "projects_words": "",
+  "short": {
+   "title": "$62.10 more than in November",
+   "words": "Two things make up 80% of it. One is still going on, the other is over.",
+   "strong": "One is still going on",
+   "amount": "474.10",
+   "before": "412.00",
+   "change": "62.10",
+   "parts": [
+    {
+     "key": "changea",
+     "name": "Redshift",
+     "project": "reports",
+     "change": "31.20"
+    },
+    {
+     "key": "changeb",
+     "name": "EC2",
+     "project": "research",
+     "change": "18.50"
+    },
+    {
+     "key": null,
+     "name": "All the rest",
+     "project": null,
+     "change": "12.40"
+    }
+   ]
+  },
+  "note": "AWS can say what cost more and since when. It can’t say who started it, or name the single server. Changes under $1 are added up in one line."
+ },
+ "why": {
+  "changea": {
+   "key": "changea",
+   "name": "Amazon Redshift",
+   "short": "Redshift",
+   "kind": "on",
+   "tag": "Still going on",
+   "words": "It costs more each day since Dec 9: about $5.20 a day, before that about $3.00.",
+   "tool": "redshift",
+   "project": "reports",
+   "none": false,
+   "amount": "96.50",
+   "before": "65.30",
+   "change": "31.20",
+   "means": "If it goes on, that is about $69 more in a full month.",
+   "month": "December",
+   "before_month": "November",
+   "span": "Dec 1 to 22",
+   "before_span": "Nov 1 to 22",
+   "days": [
+    {
+     "day": "2026-12-01",
+     "amount": "3.03",
+     "before_day": "2026-11-01",
+     "before": "3.17"
+    },
+    {
+     "day": "2026-12-02",
+     "amount": "3.02",
+     "before_day": "2026-11-02",
+     "before": "3.14"
+    },
+    {
+     "day": "2026-12-03",
+     "amount": "3.00",
+     "before_day": "2026-11-03",
+     "before": "3.07"
+    },
+    {
+     "day": "2026-12-04",
+     "amount": "2.80",
+     "before_day": "2026-11-04",
+     "before": "2.40"
+    },
+    {
+     "day": "2026-12-05",
+     "amount": "3.08",
+     "before_day": "2026-11-05",
+     "before": "3.36"
+    },
+    {
+     "day": "2026-12-06",
+     "amount": "3.00",
+     "before_day": "2026-11-06",
+     "before": "3.07"
+    },
+    {
+     "day": "2026-12-07",
+     "amount": "2.95",
+     "before_day": "2026-11-07",
+     "before": "2.89"
+    },
+    {
+     "day": "2026-12-08",
+     "amount": "2.83",
+     "before_day": "2026-11-08",
+     "before": "2.53"
+    },
+    {
+     "day": "2026-12-09",
+     "amount": "5.47",
+     "before_day": "2026-11-09",
+     "before": "3.49"
+    },
+    {
+     "day": "2026-12-10",
+     "amount": "5.17",
+     "before_day": "2026-11-10",
+     "before": "2.92"
+    },
+    {
+     "day": "2026-12-11",
+     "amount": "5.10",
+     "before_day": "2026-11-11",
+     "before": "2.78"
+    },
+    {
+     "day": "2026-12-12",
+     "amount": "5.06",
+     "before_day": "2026-11-12",
+     "before": "2.72"
+    },
+    {
+     "day": "2026-12-13",
+     "amount": "5.49",
+     "before_day": "2026-11-13",
+     "before": "3.53"
+    },
+    {
+     "day": "2026-12-14",
+     "amount": "5.08",
+     "before_day": "2026-11-14",
+     "before": "2.74"
+    },
+    {
+     "day": "2026-12-15",
+     "amount": "5.09",
+     "before_day": "2026-11-15",
+     "before": "2.76"
+    },
+    {
+     "day": "2026-12-16",
+     "amount": "5.18",
+     "before_day": "2026-11-16",
+     "before": "2.93"
+    },
+    {
+     "day": "2026-12-17",
+     "amount": "5.46",
+     "before_day": "2026-11-17",
+     "before": "3.47"
+    },
+    {
+     "day": "2026-12-18",
+     "amount": "4.99",
+     "before_day": "2026-11-18",
+     "before": "2.58"
+    },
+    {
+     "day": "2026-12-19",
+     "amount": "5.13",
+     "before_day": "2026-11-19",
+     "before": "2.83"
+    },
+    {
+     "day": "2026-12-20",
+     "amount": "5.27",
+     "before_day": "2026-11-20",
+     "before": "3.12"
+    },
+    {
+     "day": "2026-12-21",
+     "amount": "5.37",
+     "before_day": "2026-11-21",
+     "before": "3.31"
+    },
+    {
+     "day": "2026-12-22",
+     "amount": "4.94",
+     "before_day": "2026-11-22",
+     "before": "2.48"
+    }
+   ],
+   "ask": {
+    "title": "Want to know more?",
+    "button": "Ask AWS for 1 cent",
+    "may": true,
+    "words": "AWS can say whether more was used or the price went up. That is one question: 1 cent, at most 3.",
+    "stopped": "",
+    "questions": 1,
+    "cost": "0.01",
+    "at_most": 3,
+    "at_most_cost": "0.03"
+   },
+   "answer": {
+    "title": "What AWS adds",
+    "words": "The warehouse ran more hours. The price of an hour is the same.",
+    "facts": [
+     {
+      "name": "Hours it ran, Nov 1 to 22",
+      "value": "261"
+     },
+     {
+      "name": "Hours it ran, Dec 1 to 22",
+      "value": "386"
+     },
+     {
+      "name": "Price of an hour, both months",
+      "value": "$0.25"
+     }
+    ],
+    "note": "Asked Dec 24, 1 cent. Kept on this computer until the next reading.",
+    "questions": 1,
+    "cost": "0.01"
+   }
+  },
+  "changeb": {
+   "key": "changeb",
+   "name": "Amazon EC2, servers",
+   "short": "EC2",
+   "kind": "over",
+   "tag": "Over",
+   "words": "Three days cost more, Dec 14 to 16. Since then it is as before.",
+   "tool": "ec2",
+   "project": "research",
+   "none": false,
+   "amount": "57.00",
+   "before": "38.50",
+   "change": "18.50",
+   "means": "It is over, so it adds nothing more this month.",
+   "month": "December",
+   "before_month": "November",
+   "span": "Dec 1 to 22",
+   "before_span": "Nov 1 to 22",
+   "days": [
+    {
+     "day": "2026-12-01",
+     "amount": "1.87",
+     "before_day": "2026-11-01",
+     "before": "1.87"
+    },
+    {
+     "day": "2026-12-02",
+     "amount": "1.85",
+     "before_day": "2026-11-02",
+     "before": "1.85"
+    },
+    {
+     "day": "2026-12-03",
+     "amount": "1.81",
+     "before_day": "2026-11-03",
+     "before": "1.81"
+    },
+    {
+     "day": "2026-12-04",
+     "amount": "1.42",
+     "before_day": "2026-11-04",
+     "before": "1.42"
+    },
+    {
+     "day": "2026-12-05",
+     "amount": "1.98",
+     "before_day": "2026-11-05",
+     "before": "1.98"
+    },
+    {
+     "day": "2026-12-06",
+     "amount": "1.81",
+     "before_day": "2026-11-06",
+     "before": "1.81"
+    },
+    {
+     "day": "2026-12-07",
+     "amount": "1.71",
+     "before_day": "2026-11-07",
+     "before": "1.71"
+    },
+    {
+     "day": "2026-12-08",
+     "amount": "1.49",
+     "before_day": "2026-11-08",
+     "before": "1.49"
+    },
+    {
+     "day": "2026-12-09",
+     "amount": "2.06",
+     "before_day": "2026-11-09",
+     "before": "2.06"
+    },
+    {
+     "day": "2026-12-10",
+     "amount": "1.72",
+     "before_day": "2026-11-10",
+     "before": "1.72"
+    },
+    {
+     "day": "2026-12-11",
+     "amount": "1.64",
+     "before_day": "2026-11-11",
+     "before": "1.64"
+    },
+    {
+     "day": "2026-12-12",
+     "amount": "1.60",
+     "before_day": "2026-11-12",
+     "before": "1.60"
+    },
+    {
+     "day": "2026-12-13",
+     "amount": "2.08",
+     "before_day": "2026-11-13",
+     "before": "2.08"
+    },
+    {
+     "day": "2026-12-14",
+     "amount": "7.12",
+     "before_day": "2026-11-14",
+     "before": "1.62"
+    },
+    {
+     "day": "2026-12-15",
+     "amount": "9.13",
+     "before_day": "2026-11-15",
+     "before": "1.63"
+    },
+    {
+     "day": "2026-12-16",
+     "amount": "7.23",
+     "before_day": "2026-11-16",
+     "before": "1.73"
+    },
+    {
+     "day": "2026-12-17",
+     "amount": "2.04",
+     "before_day": "2026-11-17",
+     "before": "2.04"
+    },
+    {
+     "day": "2026-12-18",
+     "amount": "1.52",
+     "before_day": "2026-11-18",
+     "before": "1.52"
+    },
+    {
+     "day": "2026-12-19",
+     "amount": "1.67",
+     "before_day": "2026-11-19",
+     "before": "1.67"
+    },
+    {
+     "day": "2026-12-20",
+     "amount": "1.84",
+     "before_day": "2026-11-20",
+     "before": "1.84"
+    },
+    {
+     "day": "2026-12-21",
+     "amount": "1.95",
+     "before_day": "2026-11-21",
+     "before": "1.95"
+    },
+    {
+     "day": "2026-12-22",
+     "amount": "1.46",
+     "before_day": "2026-11-22",
+     "before": "1.46"
+    }
+   ],
+   "ask": {
+    "title": "Want to know more?",
+    "button": "Ask AWS for 1 cent",
+    "may": true,
+    "words": "AWS can say whether more was used or the price went up. That is one question: 1 cent, at most 3.",
+    "stopped": "",
+    "questions": 1,
+    "cost": "0.01",
+    "at_most": 3,
+    "at_most_cost": "0.03"
+   },
+   "answer": {
+    "title": "What AWS adds",
+    "words": "More servers ran on those three days. The usual ones did not change.",
+    "facts": [
+     {
+      "name": "Server hours on a usual day",
+      "value": "24"
+     },
+     {
+      "name": "Server hours, Dec 14 to 16",
+      "value": "201"
+     },
+     {
+      "name": "Price of an hour for the extra ones",
+      "value": "about $0.14"
+     }
+    ],
+    "note": "Asked Dec 24, 1 cent. Kept on this computer until the next reading.",
+    "questions": 1,
+    "cost": "0.01"
+   }
+  },
+  "changec": {
+   "key": "changec",
+   "name": "Amazon S3",
+   "short": "S3",
+   "kind": "slowly",
+   "tag": "Slowly",
+   "words": "A little more on every day of the month, with no jump.",
+   "tool": "s3",
+   "project": "research",
+   "none": false,
+   "amount": "21.60",
+   "before": "17.70",
+   "change": "3.90",
+   "means": "At this pace, about $5.50 more in a full month.",
+   "month": "December",
+   "before_month": "November",
+   "span": "Dec 1 to 22",
+   "before_span": "Nov 1 to 22",
+   "days": [
+    {
+     "day": "2026-12-01",
+     "amount": "1.05",
+     "before_day": "2026-11-01",
+     "before": "0.86"
+    },
+    {
+     "day": "2026-12-02",
+     "amount": "1.04",
+     "before_day": "2026-11-02",
+     "before": "0.85"
+    },
+    {
+     "day": "2026-12-03",
+     "amount": "1.02",
+     "before_day": "2026-11-03",
+     "before": "0.83"
+    },
+    {
+     "day": "2026-12-04",
+     "amount": "0.79",
+     "before_day": "2026-11-04",
+     "before": "0.65"
+    },
+    {
+     "day": "2026-12-05",
+     "amount": "1.11",
+     "before_day": "2026-11-05",
+     "before": "0.91"
+    },
+    {
+     "day": "2026-12-06",
+     "amount": "1.01",
+     "before_day": "2026-11-06",
+     "before": "0.83"
+    },
+    {
+     "day": "2026-12-07",
+     "amount": "0.96",
+     "before_day": "2026-11-07",
+     "before": "0.78"
+    },
+    {
+     "day": "2026-12-08",
+     "amount": "0.84",
+     "before_day": "2026-11-08",
+     "before": "0.68"
+    },
+    {
+     "day": "2026-12-09",
+     "amount": "1.15",
+     "before_day": "2026-11-09",
+     "before": "0.95"
+    },
+    {
+     "day": "2026-12-10",
+     "amount": "0.97",
+     "before_day": "2026-11-10",
+     "before": "0.79"
+    },
+    {
+     "day": "2026-12-11",
+     "amount": "0.92",
+     "before_day": "2026-11-11",
+     "before": "0.75"
+    },
+    {
+     "day": "2026-12-12",
+     "amount": "0.90",
+     "before_day": "2026-11-12",
+     "before": "0.74"
+    },
+    {
+     "day": "2026-12-13",
+     "amount": "1.17",
+     "before_day": "2026-11-13",
+     "before": "0.96"
+    },
+    {
+     "day": "2026-12-14",
+     "amount": "0.91",
+     "before_day": "2026-11-14",
+     "before": "0.74"
+    },
+    {
+     "day": "2026-12-15",
+     "amount": "0.91",
+     "before_day": "2026-11-15",
+     "before": "0.75"
+    },
+    {
+     "day": "2026-12-16",
+     "amount": "0.97",
+     "before_day": "2026-11-16",
+     "before": "0.80"
+    },
+    {
+     "day": "2026-12-17",
+     "amount": "1.15",
+     "before_day": "2026-11-17",
+     "before": "0.94"
+    },
+    {
+     "day": "2026-12-18",
+     "amount": "0.85",
+     "before_day": "2026-11-18",
+     "before": "0.70"
+    },
+    {
+     "day": "2026-12-19",
+     "amount": "0.94",
+     "before_day": "2026-11-19",
+     "before": "0.77"
+    },
+    {
+     "day": "2026-12-20",
+     "amount": "1.03",
+     "before_day": "2026-11-20",
+     "before": "0.84"
+    },
+    {
+     "day": "2026-12-21",
+     "amount": "1.09",
+     "before_day": "2026-11-21",
+     "before": "0.90"
+    },
+    {
+     "day": "2026-12-22",
+     "amount": "0.82",
+     "before_day": "2026-11-22",
+     "before": "0.67"
+    }
+   ],
+   "ask": {
+    "title": "Want to know more?",
+    "button": "Ask AWS for 1 cent",
+    "may": true,
+    "words": "AWS can say whether more was used or the price went up. That is one question: 1 cent, at most 3.",
+    "stopped": "",
+    "questions": 1,
+    "cost": "0.01",
+    "at_most": 3,
+    "at_most_cost": "0.03"
+   },
+   "answer": {
+    "title": "What AWS adds",
+    "words": "More is stored. The price of a gigabyte is the same.",
+    "facts": [
+     {
+      "name": "Stored in November",
+      "value": "about 1,050 GB"
+     },
+     {
+      "name": "Stored in December",
+      "value": "about 1,280 GB"
+     }
+    ],
+    "note": "Asked Dec 24, 1 cent. Kept on this computer until the next reading.",
+    "questions": 1,
+    "cost": "0.01"
+   }
+  },
+  "changed": {
+   "key": "changed",
+   "name": "Amazon EC2, servers",
+   "short": "EC2",
+   "kind": "slowly",
+   "tag": "Slowly",
+   "words": "A little more on every day of the month, with no jump.",
+   "tool": "ec2",
+   "project": "shop",
+   "none": false,
+   "amount": "134.70",
+   "before": "131.20",
+   "change": "3.50",
+   "means": "Too small to act on.",
+   "month": "December",
+   "before_month": "November",
+   "span": "Dec 1 to 22",
+   "before_span": "Nov 1 to 22",
+   "days": [
+    {
+     "day": "2026-12-01",
+     "amount": "6.54",
+     "before_day": "2026-11-01",
+     "before": "6.37"
+    },
+    {
+     "day": "2026-12-02",
+     "amount": "6.47",
+     "before_day": "2026-11-02",
+     "before": "6.31"
+    },
+    {
+     "day": "2026-12-03",
+     "amount": "6.34",
+     "before_day": "2026-11-03",
+     "before": "6.17"
+    },
+    {
+     "day": "2026-12-04",
+     "amount": "4.95",
+     "before_day": "2026-11-04",
+     "before": "4.82"
+    },
+    {
+     "day": "2026-12-05",
+     "amount": "6.93",
+     "before_day": "2026-11-05",
+     "before": "6.75"
+    },
+    {
+     "day": "2026-12-06",
+     "amount": "6.33",
+     "before_day": "2026-11-06",
+     "before": "6.16"
+    },
+    {
+     "day": "2026-12-07",
+     "amount": "5.97",
+     "before_day": "2026-11-07",
+     "before": "5.82"
+    },
+    {
+     "day": "2026-12-08",
+     "amount": "5.21",
+     "before_day": "2026-11-08",
+     "before": "5.08"
+    },
+    {
+     "day": "2026-12-09",
+     "amount": "7.20",
+     "before_day": "2026-11-09",
+     "before": "7.01"
+    },
+    {
+     "day": "2026-12-10",
+     "amount": "6.03",
+     "before_day": "2026-11-10",
+     "before": "5.87"
+    },
+    {
+     "day": "2026-12-11",
+     "amount": "5.74",
+     "before_day": "2026-11-11",
+     "before": "5.59"
+    },
+    {
+     "day": "2026-12-12",
+     "amount": "5.61",
+     "before_day": "2026-11-12",
+     "before": "5.46"
+    },
+    {
+     "day": "2026-12-13",
+     "amount": "7.28",
+     "before_day": "2026-11-13",
+     "before": "7.09"
+    },
+    {
+     "day": "2026-12-14",
+     "amount": "5.66",
+     "before_day": "2026-11-14",
+     "before": "5.51"
+    },
+    {
+     "day": "2026-12-15",
+     "amount": "5.70",
+     "before_day": "2026-11-15",
+     "before": "5.55"
+    },
+    {
+     "day": "2026-12-16",
+     "amount": "6.05",
+     "before_day": "2026-11-16",
+     "before": "5.89"
+    },
+    {
+     "day": "2026-12-17",
+     "amount": "7.15",
+     "before_day": "2026-11-17",
+     "before": "6.96"
+    },
+    {
+     "day": "2026-12-18",
+     "amount": "5.32",
+     "before_day": "2026-11-18",
+     "before": "5.18"
+    },
+    {
+     "day": "2026-12-19",
+     "amount": "5.85",
+     "before_day": "2026-11-19",
+     "before": "5.70"
+    },
+    {
+     "day": "2026-12-20",
+     "amount": "6.43",
+     "before_day": "2026-11-20",
+     "before": "6.26"
+    },
+    {
+     "day": "2026-12-21",
+     "amount": "6.82",
+     "before_day": "2026-11-21",
+     "before": "6.64"
+    },
+    {
+     "day": "2026-12-22",
+     "amount": "5.12",
+     "before_day": "2026-11-22",
+     "before": "4.98"
+    }
+   ],
+   "ask": {
+    "title": "Want to know more?",
+    "button": "Ask AWS for 1 cent",
+    "may": true,
+    "words": "AWS can say whether more was used or the price went up. That is one question: 1 cent, at most 3.",
+    "stopped": "",
+    "questions": 1,
+    "cost": "0.01",
+    "at_most": 3,
+    "at_most_cost": "0.03"
+   },
+   "answer": {
+    "title": "What AWS adds",
+    "words": "Servers ran more hours.",
+    "facts": [
+     {
+      "name": "Server hours, Nov 1 to 22",
+      "value": "2,640"
+     },
+     {
+      "name": "Server hours, Dec 1 to 22",
+      "value": "2,710"
+     }
+    ],
+    "note": "Asked Dec 24, 1 cent. Kept on this computer until the next reading.",
+    "questions": 1,
+    "cost": "0.01"
+   }
+  },
+  "changee": {
+   "key": "changee",
+   "name": "Amazon Redshift",
+   "short": "Redshift",
+   "kind": "down",
+   "tag": "Went down",
+   "words": "A little less on every day of the month.",
+   "tool": "redshift",
+   "project": "shop",
+   "none": false,
+   "amount": "22.40",
+   "before": "24.00",
+   "change": "-1.60",
+   "means": "Nothing to do.",
+   "month": "December",
+   "before_month": "November",
+   "span": "Dec 1 to 22",
+   "before_span": "Nov 1 to 22",
+   "days": [
+    {
+     "day": "2026-12-01",
+     "amount": "1.09",
+     "before_day": "2026-11-01",
+     "before": "1.17"
+    },
+    {
+     "day": "2026-12-02",
+     "amount": "1.08",
+     "before_day": "2026-11-02",
+     "before": "1.15"
+    },
+    {
+     "day": "2026-12-03",
+     "amount": "1.05",
+     "before_day": "2026-11-03",
+     "before": "1.13"
+    },
+    {
+     "day": "2026-12-04",
+     "amount": "0.82",
+     "before_day": "2026-11-04",
+     "before": "0.88"
+    },
+    {
+     "day": "2026-12-05",
+     "amount": "1.15",
+     "before_day": "2026-11-05",
+     "before": "1.23"
+    },
+    {
+     "day": "2026-12-06",
+     "amount": "1.05",
+     "before_day": "2026-11-06",
+     "before": "1.13"
+    },
+    {
+     "day": "2026-12-07",
+     "amount": "0.99",
+     "before_day": "2026-11-07",
+     "before": "1.06"
+    },
+    {
+     "day": "2026-12-08",
+     "amount": "0.87",
+     "before_day": "2026-11-08",
+     "before": "0.93"
+    },
+    {
+     "day": "2026-12-09",
+     "amount": "1.20",
+     "before_day": "2026-11-09",
+     "before": "1.28"
+    },
+    {
+     "day": "2026-12-10",
+     "amount": "1.00",
+     "before_day": "2026-11-10",
+     "before": "1.07"
+    },
+    {
+     "day": "2026-12-11",
+     "amount": "0.95",
+     "before_day": "2026-11-11",
+     "before": "1.02"
+    },
+    {
+     "day": "2026-12-12",
+     "amount": "0.93",
+     "before_day": "2026-11-12",
+     "before": "1.00"
+    },
+    {
+     "day": "2026-12-13",
+     "amount": "1.21",
+     "before_day": "2026-11-13",
+     "before": "1.30"
+    },
+    {
+     "day": "2026-12-14",
+     "amount": "0.94",
+     "before_day": "2026-11-14",
+     "before": "1.01"
+    },
+    {
+     "day": "2026-12-15",
+     "amount": "0.95",
+     "before_day": "2026-11-15",
+     "before": "1.02"
+    },
+    {
+     "day": "2026-12-16",
+     "amount": "1.01",
+     "before_day": "2026-11-16",
+     "before": "1.08"
+    },
+    {
+     "day": "2026-12-17",
+     "amount": "1.19",
+     "before_day": "2026-11-17",
+     "before": "1.27"
+    },
+    {
+     "day": "2026-12-18",
+     "amount": "0.89",
+     "before_day": "2026-11-18",
+     "before": "0.95"
+    },
+    {
+     "day": "2026-12-19",
+     "amount": "0.97",
+     "before_day": "2026-11-19",
+     "before": "1.04"
+    },
+    {
+     "day": "2026-12-20",
+     "amount": "1.07",
+     "before_day": "2026-11-20",
+     "before": "1.15"
+    },
+    {
+     "day": "2026-12-21",
+     "amount": "1.13",
+     "before_day": "2026-11-21",
+     "before": "1.22"
+    },
+    {
+     "day": "2026-12-22",
+     "amount": "0.85",
+     "before_day": "2026-11-22",
+     "before": "0.91"
+    }
+   ],
+   "ask": {
+    "title": "Want to know more?",
+    "button": "Ask AWS for 1 cent",
+    "may": true,
+    "words": "AWS can say whether more was used or the price went up. That is one question: 1 cent, at most 3.",
+    "stopped": "",
+    "questions": 1,
+    "cost": "0.01",
+    "at_most": 3,
+    "at_most_cost": "0.03"
+   },
+   "answer": {
+    "title": "What AWS adds",
+    "words": "The warehouse ran a few hours less.",
+    "facts": [
+     {
+      "name": "Hours it ran, Nov 1 to 22",
+      "value": "96"
+     },
+     {
+      "name": "Hours it ran, Dec 1 to 22",
+      "value": "90"
+     }
+    ],
+    "note": "Asked Dec 24, 1 cent. Kept on this computer until the next reading.",
+    "questions": 1,
+    "cost": "0.01"
+   }
+  },
+  "changef": {
+   "key": "changef",
+   "name": "Tax",
+   "short": "Tax",
+   "kind": "follows",
+   "tag": "Follows the rest",
+   "words": "Tax goes up when the rest does.",
+   "tool": "other",
+   "project": null,
+   "none": true,
+   "amount": "11.20",
+   "before": "9.60",
+   "change": "1.60",
+   "means": "Nothing to do.",
+   "month": "December",
+   "before_month": "November",
+   "span": "Dec 1 to 22",
+   "before_span": "Nov 1 to 22",
+   "days": [
+    {
+     "day": "2026-12-01",
+     "amount": "0.54",
+     "before_day": "2026-11-01",
+     "before": "0.47"
+    },
+    {
+     "day": "2026-12-02",
+     "amount": "0.54",
+     "before_day": "2026-11-02",
+     "before": "0.46"
+    },
+    {
+     "day": "2026-12-03",
+     "amount": "0.53",
+     "before_day": "2026-11-03",
+     "before": "0.45"
+    },
+    {
+     "day": "2026-12-04",
+     "amount": "0.41",
+     "before_day": "2026-11-04",
+     "before": "0.35"
+    },
+    {
+     "day": "2026-12-05",
+     "amount": "0.58",
+     "before_day": "2026-11-05",
+     "before": "0.49"
+    },
+    {
+     "day": "2026-12-06",
+     "amount": "0.53",
+     "before_day": "2026-11-06",
+     "before": "0.45"
+    },
+    {
+     "day": "2026-12-07",
+     "amount": "0.50",
+     "before_day": "2026-11-07",
+     "before": "0.43"
+    },
+    {
+     "day": "2026-12-08",
+     "amount": "0.43",
+     "before_day": "2026-11-08",
+     "before": "0.37"
+    },
+    {
+     "day": "2026-12-09",
+     "amount": "0.60",
+     "before_day": "2026-11-09",
+     "before": "0.51"
+    },
+    {
+     "day": "2026-12-10",
+     "amount": "0.50",
+     "before_day": "2026-11-10",
+     "before": "0.43"
+    },
+    {
+     "day": "2026-12-11",
+     "amount": "0.48",
+     "before_day": "2026-11-11",
+     "before": "0.41"
+    },
+    {
+     "day": "2026-12-12",
+     "amount": "0.47",
+     "before_day": "2026-11-12",
+     "before": "0.40"
+    },
+    {
+     "day": "2026-12-13",
+     "amount": "0.61",
+     "before_day": "2026-11-13",
+     "before": "0.52"
+    },
+    {
+     "day": "2026-12-14",
+     "amount": "0.47",
+     "before_day": "2026-11-14",
+     "before": "0.40"
+    },
+    {
+     "day": "2026-12-15",
+     "amount": "0.47",
+     "before_day": "2026-11-15",
+     "before": "0.41"
+    },
+    {
+     "day": "2026-12-16",
+     "amount": "0.50",
+     "before_day": "2026-11-16",
+     "before": "0.43"
+    },
+    {
+     "day": "2026-12-17",
+     "amount": "0.59",
+     "before_day": "2026-11-17",
+     "before": "0.51"
+    },
+    {
+     "day": "2026-12-18",
+     "amount": "0.44",
+     "before_day": "2026-11-18",
+     "before": "0.38"
+    },
+    {
+     "day": "2026-12-19",
+     "amount": "0.49",
+     "before_day": "2026-11-19",
+     "before": "0.42"
+    },
+    {
+     "day": "2026-12-20",
+     "amount": "0.53",
+     "before_day": "2026-11-20",
+     "before": "0.46"
+    },
+    {
+     "day": "2026-12-21",
+     "amount": "0.57",
+     "before_day": "2026-11-21",
+     "before": "0.49"
+    },
+    {
+     "day": "2026-12-22",
+     "amount": "0.43",
+     "before_day": "2026-11-22",
+     "before": "0.36"
+    }
+   ],
+   "ask": null,
+   "answer": null
+  },
+  "changeg": {
+   "key": "changeg",
+   "name": "Amazon S3",
+   "short": "S3",
+   "kind": "slowly",
+   "tag": "Slowly",
+   "words": "A little more on every day of the month, with no jump.",
+   "tool": "s3",
+   "project": "reports",
+   "none": false,
+   "amount": "14.20",
+   "before": "12.90",
+   "change": "1.30",
+   "means": "Too small to act on.",
+   "month": "December",
+   "before_month": "November",
+   "span": "Dec 1 to 22",
+   "before_span": "Nov 1 to 22",
+   "days": [
+    {
+     "day": "2026-12-01",
+     "amount": "0.69",
+     "before_day": "2026-11-01",
+     "before": "0.63"
+    },
+    {
+     "day": "2026-12-02",
+     "amount": "0.68",
+     "before_day": "2026-11-02",
+     "before": "0.62"
+    },
+    {
+     "day": "2026-12-03",
+     "amount": "0.67",
+     "before_day": "2026-11-03",
+     "before": "0.61"
+    },
+    {
+     "day": "2026-12-04",
+     "amount": "0.52",
+     "before_day": "2026-11-04",
+     "before": "0.47"
+    },
+    {
+     "day": "2026-12-05",
+     "amount": "0.73",
+     "before_day": "2026-11-05",
+     "before": "0.66"
+    },
+    {
+     "day": "2026-12-06",
+     "amount": "0.67",
+     "before_day": "2026-11-06",
+     "before": "0.61"
+    },
+    {
+     "day": "2026-12-07",
+     "amount": "0.63",
+     "before_day": "2026-11-07",
+     "before": "0.57"
+    },
+    {
+     "day": "2026-12-08",
+     "amount": "0.55",
+     "before_day": "2026-11-08",
+     "before": "0.50"
+    },
+    {
+     "day": "2026-12-09",
+     "amount": "0.76",
+     "before_day": "2026-11-09",
+     "before": "0.69"
+    },
+    {
+     "day": "2026-12-10",
+     "amount": "0.64",
+     "before_day": "2026-11-10",
+     "before": "0.58"
+    },
+    {
+     "day": "2026-12-11",
+     "amount": "0.61",
+     "before_day": "2026-11-11",
+     "before": "0.55"
+    },
+    {
+     "day": "2026-12-12",
+     "amount": "0.59",
+     "before_day": "2026-11-12",
+     "before": "0.54"
+    },
+    {
+     "day": "2026-12-13",
+     "amount": "0.77",
+     "before_day": "2026-11-13",
+     "before": "0.70"
+    },
+    {
+     "day": "2026-12-14",
+     "amount": "0.60",
+     "before_day": "2026-11-14",
+     "before": "0.54"
+    },
+    {
+     "day": "2026-12-15",
+     "amount": "0.60",
+     "before_day": "2026-11-15",
+     "before": "0.55"
+    },
+    {
+     "day": "2026-12-16",
+     "amount": "0.64",
+     "before_day": "2026-11-16",
+     "before": "0.58"
+    },
+    {
+     "day": "2026-12-17",
+     "amount": "0.75",
+     "before_day": "2026-11-17",
+     "before": "0.68"
+    },
+    {
+     "day": "2026-12-18",
+     "amount": "0.56",
+     "before_day": "2026-11-18",
+     "before": "0.51"
+    },
+    {
+     "day": "2026-12-19",
+     "amount": "0.62",
+     "before_day": "2026-11-19",
+     "before": "0.56"
+    },
+    {
+     "day": "2026-12-20",
+     "amount": "0.68",
+     "before_day": "2026-11-20",
+     "before": "0.62"
+    },
+    {
+     "day": "2026-12-21",
+     "amount": "0.72",
+     "before_day": "2026-11-21",
+     "before": "0.65"
+    },
+    {
+     "day": "2026-12-22",
+     "amount": "0.54",
+     "before_day": "2026-11-22",
+     "before": "0.49"
+    }
+   ],
+   "ask": {
+    "title": "Want to know more?",
+    "button": "Ask AWS for 1 cent",
+    "may": true,
+    "words": "AWS can say whether more was used or the price went up. That is one question: 1 cent, at most 3.",
+    "stopped": "",
+    "questions": 1,
+    "cost": "0.01",
+    "at_most": 3,
+    "at_most_cost": "0.03"
+   },
+   "answer": {
+    "title": "What AWS adds",
+    "words": "More is stored. The price of a gigabyte is the same.",
+    "facts": [
+     {
+      "name": "Stored in November",
+      "value": "about 765 GB"
+     },
+     {
+      "name": "Stored in December",
+      "value": "about 840 GB"
+     }
+    ],
+    "note": "Asked Dec 24, 1 cent. Kept on this computer until the next reading.",
+    "questions": 1,
+    "cost": "0.01"
+   }
+  },
+  "changeh": {
+   "key": "changeh",
+   "name": "Amazon CloudWatch",
+   "short": "CloudWatch",
+   "kind": "slowly",
+   "tag": "Slowly",
+   "words": "A little more on every day of the month, with no jump.",
+   "tool": "other",
+   "project": null,
+   "none": true,
+   "amount": "6.40",
+   "before": "5.20",
+   "change": "1.20",
+   "means": "Too small to act on.",
+   "month": "December",
+   "before_month": "November",
+   "span": "Dec 1 to 22",
+   "before_span": "Nov 1 to 22",
+   "days": [
+    {
+     "day": "2026-12-01",
+     "amount": "0.31",
+     "before_day": "2026-11-01",
+     "before": "0.25"
+    },
+    {
+     "day": "2026-12-02",
+     "amount": "0.31",
+     "before_day": "2026-11-02",
+     "before": "0.25"
+    },
+    {
+     "day": "2026-12-03",
+     "amount": "0.30",
+     "before_day": "2026-11-03",
+     "before": "0.24"
+    },
+    {
+     "day": "2026-12-04",
+     "amount": "0.24",
+     "before_day": "2026-11-04",
+     "before": "0.19"
+    },
+    {
+     "day": "2026-12-05",
+     "amount": "0.33",
+     "before_day": "2026-11-05",
+     "before": "0.27"
+    },
+    {
+     "day": "2026-12-06",
+     "amount": "0.30",
+     "before_day": "2026-11-06",
+     "before": "0.24"
+    },
+    {
+     "day": "2026-12-07",
+     "amount": "0.28",
+     "before_day": "2026-11-07",
+     "before": "0.23"
+    },
+    {
+     "day": "2026-12-08",
+     "amount": "0.25",
+     "before_day": "2026-11-08",
+     "before": "0.20"
+    },
+    {
+     "day": "2026-12-09",
+     "amount": "0.34",
+     "before_day": "2026-11-09",
+     "before": "0.28"
+    },
+    {
+     "day": "2026-12-10",
+     "amount": "0.29",
+     "before_day": "2026-11-10",
+     "before": "0.23"
+    },
+    {
+     "day": "2026-12-11",
+     "amount": "0.27",
+     "before_day": "2026-11-11",
+     "before": "0.22"
+    },
+    {
+     "day": "2026-12-12",
+     "amount": "0.27",
+     "before_day": "2026-11-12",
+     "before": "0.22"
+    },
+    {
+     "day": "2026-12-13",
+     "amount": "0.35",
+     "before_day": "2026-11-13",
+     "before": "0.28"
+    },
+    {
+     "day": "2026-12-14",
+     "amount": "0.27",
+     "before_day": "2026-11-14",
+     "before": "0.22"
+    },
+    {
+     "day": "2026-12-15",
+     "amount": "0.27",
+     "before_day": "2026-11-15",
+     "before": "0.22"
+    },
+    {
+     "day": "2026-12-16",
+     "amount": "0.29",
+     "before_day": "2026-11-16",
+     "before": "0.23"
+    },
+    {
+     "day": "2026-12-17",
+     "amount": "0.34",
+     "before_day": "2026-11-17",
+     "before": "0.28"
+    },
+    {
+     "day": "2026-12-18",
+     "amount": "0.25",
+     "before_day": "2026-11-18",
+     "before": "0.21"
+    },
+    {
+     "day": "2026-12-19",
+     "amount": "0.28",
+     "before_day": "2026-11-19",
+     "before": "0.23"
+    },
+    {
+     "day": "2026-12-20",
+     "amount": "0.31",
+     "before_day": "2026-11-20",
+     "before": "0.25"
+    },
+    {
+     "day": "2026-12-21",
+     "amount": "0.32",
+     "before_day": "2026-11-21",
+     "before": "0.26"
+    },
+    {
+     "day": "2026-12-22",
+     "amount": "0.24",
+     "before_day": "2026-11-22",
+     "before": "0.20"
+    }
+   ],
+   "ask": {
+    "title": "Want to know more?",
+    "button": "Ask AWS for 1 cent",
+    "may": true,
+    "words": "AWS can say whether more was used or the price went up. That is one question: 1 cent, at most 3.",
+    "stopped": "",
+    "questions": 1,
+    "cost": "0.01",
+    "at_most": 3,
+    "at_most_cost": "0.03"
+   },
+   "answer": {
+    "title": "What AWS adds",
+    "words": "More log lines were kept.",
+    "facts": [
+     {
+      "name": "Logs taken in, November",
+      "value": "about 10 GB"
+     },
+     {
+      "name": "Logs taken in, December",
+      "value": "about 13 GB"
+     }
+    ],
+    "note": "Asked Dec 24, 1 cent. Kept on this computer until the next reading.",
+    "questions": 1,
+    "cost": "0.01"
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+# The sample copy of the console (README.md beside this file): the installed console started a second time with
+# made-up people and data. It shares nothing with the real console and cannot reach AWS or any other machine.
+# Never started by itself: tidewater-console-sample.socket starts it when someone opens it.
+[Unit]
+Description=Tidewater sample console: made-up data, cannot reach AWS
+Requires=tidewater-console-sample.socket
+After=tidewater-console-sample.socket
+
+[Service]
+Type=simple
+ExecStart=/opt/tidewater/console/bin/tidewater-console
+Restart=no
+# Longer than the console itself waits for work to finish (STOP_SECONDS in tidewater_console/server.py).
+TimeoutStopSec=90
+UMask=0077
+
+# The console and every tool's sample together, so a copy that runs away cannot take the computer down: above MemoryHigh it
+# is slowed, at MemoryMax all of it is stopped at once, and the next visit starts it again. Keep the two about 24 MB apart.
+# To set your own: sudo systemctl edit tidewater-console-sample (an update keeps it).
+MemoryHigh=744M
+MemoryMax=768M
+OOMPolicy=kill
+# Says in the log when it was the memory limit.
+ExecStopPost=/opt/tidewater/console/bin/tidewater-console sample-stopped
+
+# A user of its own, made at each start and gone at each stop. It owns nothing on this machine.
+DynamicUser=yes
+# Its only folder, in memory: made at each start, deleted at each stop. So every start is a fresh sample, and
+# removing the package leaves nothing behind.
+RuntimeDirectory=tidewater-console-sample
+RuntimeDirectoryMode=0700
+Environment=HOME=%t/tidewater-console-sample
+Environment=TIDEWATER_CONSOLE_STATE_DIR=%t/tidewater-console-sample/state
+Environment=TIDEWATER_CONSOLE_SESSION_KEY_FILE=%t/tidewater-console-sample/session.key
+
+# A sample, with only the installed tools' own samples shown, and nothing asked of any address. The console starts each
+# tool's program itself, inside this service: the same user, the same locks, and it goes when the copy stops.
+Environment=TIDEWATER_CONSOLE_MODE=sample
+Environment=TIDEWATER_CONSOLE_SAMPLE_TOOL=off
+Environment=TIDEWATER_CONSOLE_SAMPLE_PROGRAMS=/opt/tidewater
+Environment=TIDEWATER_CONSOLE_PORT=21190
+Environment=TIDEWATER_CONSOLE_UPDATE_CHECK=off
+Environment=TIDEWATER_CONSOLE_UPDATE_URL=off
+# Stops itself when no request has been at work for this long; the socket starts it again.
+Environment=TIDEWATER_CONSOLE_IDLE_STOP_MINUTES=15
+
+# No network of its own: only the connections the socket hands it, and its own loopback. Whatever the code does, no
+# address on another machine, AWS or the cloud metadata address can be reached.
+PrivateNetwork=yes
+IPAddressDeny=any
+IPAddressAllow=localhost
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+# The real console's and the tools' settings and data cannot be seen at all.
+InaccessiblePaths=-/etc/tidewater
+InaccessiblePaths=-/var/lib/tidewater
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+SystemCallArchitectures=native

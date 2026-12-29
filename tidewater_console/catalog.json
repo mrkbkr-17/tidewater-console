@@ -1,0 +1,281 @@
+{
+  "updates_from": "https://github.com/mrkbkr-17/tidewater-console/releases/latest/download/plugins.json",
+  "tools": [
+    {
+      "id": "s3",
+      "ids": [
+        "s3",
+        "buckets"
+      ],
+      "name": "Tidewater for Amazon S3",
+      "what": "Ask for S3 buckets that are set up right from the start (encrypted, private, tagged, kept for as long as you choose), and check every bucket each night.",
+      "state": "available",
+      "steps": [
+        {
+          "say": "In a copy of Tidewater for Amazon S3, install its command:",
+          "command": "uv tool install ."
+        },
+        {
+          "say": "Plug it into this console (it finds the console and registers itself):",
+          "command": "tw-s3 install --apply"
+        }
+      ],
+      "version": "0.8.0",
+      "apt": "tidewater-s3",
+      "page": {
+        "name": "Amazon S3",
+        "line": "Buckets, what they cost and who can open them"
+      }
+    },
+    {
+      "id": "ec2",
+      "name": "Tidewater for Amazon EC2",
+      "what": "See every EC2 machine with its cost per hour, run office-hours schedules, and stop machines that sit idle.",
+      "state": "available",
+      "page": {
+        "name": "Amazon EC2",
+        "line": "Servers: start, stop, costs and open ports"
+      },
+      "apt": "tidewater-ec2",
+      "version": "0.33.0"
+    },
+    {
+      "id": "redshift",
+      "name": "Tidewater for Amazon Redshift",
+      "what": "Start and pause the Redshift warehouses you already have, with a cap on monthly hours and spend.",
+      "state": "available",
+      "page": {
+        "name": "Amazon Redshift",
+        "line": "Your data warehouse: queries, people and costs",
+        "does": [
+          {
+            "title": "See your warehouse and what it costs",
+            "text": "Hours, spend and what runs just now."
+          },
+          {
+            "title": "Start and pause it",
+            "text": "With a cap on monthly hours and spend."
+          },
+          {
+            "title": "See the queries that run",
+            "text": "Who runs them, and how long they take."
+          },
+          {
+            "title": "See who can use it",
+            "text": "The people and groups inside the warehouse."
+          }
+        ]
+      },
+      "apt": "tidewater-redshift",
+      "version": "0.5.0"
+    },
+    {
+      "id": "ledger",
+      "name": "Ledger",
+      "what": "See what AWS costs you, and get an email before it goes over your limit.",
+      "state": "available",
+      "page": {
+        "name": "Ledger",
+        "line": "See what AWS costs you, and get an email before it goes over your limit.",
+        "does": [
+          {
+            "title": "See what you spent this month",
+            "text": "And what the whole month is likely to come to."
+          },
+          {
+            "title": "See where it goes",
+            "text": "By tool, by project and by owner."
+          },
+          {
+            "title": "Find what you pay for but do not use",
+            "text": "In one list, with what each thing costs a month."
+          },
+          {
+            "title": "Only read, never change",
+            "text": "AWS charges 1 cent for each question. Read every morning, that is about $1.50 a month."
+          }
+        ]
+      },
+      "apt": "tidewater-ledger",
+      "version": "0.1.0"
+    },
+    {
+      "id": "athena",
+      "name": "Tidewater for Amazon Athena",
+      "what": "Ask questions, in SQL, of the files in your S3 buckets, and see the most each one can cost before it runs.",
+      "state": "available",
+      "page": {
+        "name": "Amazon Athena",
+        "line": "Questions about your files, and what each one costs",
+        "does": [
+          {
+            "title": "See what your queries cost",
+            "text": "Every query of the last 45 days, with its size and cost."
+          },
+          {
+            "title": "Run a query, if you let it",
+            "text": "With the most it can cost shown first, and a limit that AWS itself enforces."
+          },
+          {
+            "title": "Say in plain words why a query failed",
+            "text": "And what to change."
+          }
+        ]
+      },
+      "apt": "tidewater-athena",
+      "version": "0.1.0",
+      "setup": {
+        "look": true,
+        "query": true,
+        "limits": true
+      }
+    },
+    {
+      "id": "rds",
+      "name": "Tidewater for Amazon RDS",
+      "what": "See every database, whether it is backed up, how fast its disk fills and what it costs a month.",
+      "state": "available",
+      "page": {
+        "name": "Amazon RDS",
+        "line": "Databases: backups, disks and costs",
+        "does": [
+          {
+            "title": "See every database",
+            "text": "How busy it is, how full, and what it costs a month."
+          },
+          {
+            "title": "Warn you early",
+            "text": "No backups, a disk that fills up, or a version that gets old."
+          },
+          {
+            "title": "Start, stop and back up, if you let it",
+            "text": "When you press the button. You see first what will happen."
+          }
+        ]
+      },
+      "apt": "tidewater-rds",
+      "version": "0.1.0",
+      "setup": {
+        "look": true,
+        "start-stop-backup": true,
+        "everything": true
+      }
+    },
+    {
+      "id": "lambda",
+      "name": "Tidewater for AWS Lambda",
+      "what": "See the small programs that run in your AWS account: which ones fail and why, and what each one costs.",
+      "state": "available",
+      "page": {
+        "name": "AWS Lambda",
+        "line": "Functions: which ones fail, and what they cost",
+        "does": [
+          {
+            "title": "See every function",
+            "text": "What starts it, how often it runs, how often it fails."
+          },
+          {
+            "title": "Say what each one costs",
+            "text": "From how often and how long it ran."
+          },
+          {
+            "title": "Run and stop them, if you let it",
+            "text": "When you press the button. You see first what will happen."
+          }
+        ]
+      },
+      "apt": "tidewater-lambda",
+      "version": "0.1.0",
+      "setup": {
+        "look": true,
+        "run-stop": true,
+        "limits": true
+      }
+    },
+    {
+      "id": "glue",
+      "name": "Tidewater for AWS Glue",
+      "what": "See your Glue catalog of databases and tables, run and schedule crawlers and ETL jobs, and watch their runs and cost.",
+      "state": "available",
+      "page": {
+        "name": "AWS Glue",
+        "line": "Databases, tables, crawlers and jobs",
+        "does": [
+          {
+            "title": "See your databases, tables, crawlers and jobs",
+            "text": "With their runs and what they cost."
+          },
+          {
+            "title": "Start and stop crawlers and jobs, if you let it",
+            "text": "When you press the button. You see first what will happen."
+          },
+          {
+            "title": "Make, change and remove them, only with “Manage”",
+            "text": "You see each change first, and type the name before something is removed."
+          }
+        ]
+      },
+      "apt": "tidewater-glue",
+      "version": "0.12.0",
+      "setup": {
+        "look": true,
+        "basic": true,
+        "full": true
+      }
+    },
+    {
+      "id": "cloudtrail",
+      "name": "Tidewater for AWS CloudTrail",
+      "what": "See who changed what in AWS, across every service and region, and get a flag when a change looks risky.",
+      "state": "available",
+      "page": {
+        "name": "AWS CloudTrail",
+        "line": "Who changed what in your account",
+        "does": [
+          {
+            "title": "See who changed what",
+            "text": "In every region of the account, for the last 90 days."
+          },
+          {
+            "title": "See your trails",
+            "text": "What each one records, and whether it has stopped."
+          }
+        ]
+      },
+      "apt": "tidewater-cloudtrail",
+      "version": "0.1.0",
+      "setup": {
+        "look": true,
+        "basic": false,
+        "full": false
+      }
+    },
+    {
+      "id": "bedrock",
+      "name": "Tidewater for Amazon Bedrock",
+      "what": "See the models you can use, how much they are used, what they cost and how close you are to a limit.",
+      "state": "available",
+      "page": {
+        "name": "Amazon Bedrock",
+        "line": "AI models: use, limits and costs",
+        "does": [
+          {
+            "title": "See your models, their use and their cost",
+            "text": "In every region where AWS offers Bedrock."
+          }
+        ]
+      },
+      "apt": "tidewater-bedrock",
+      "version": "0.1.0",
+      "setup": {
+        "look": true
+      }
+    },
+    {
+      "id": "catalog",
+      "name": "Tidewater Catalog",
+      "what": "Find the right table or bucket, and who to ask about it.",
+      "state": "coming"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+
+# The install helper (docs/install-helper.md). Its socket starts with the computer, and now. Enabled on the first install;
+# after that the admin's own choice stands: masked or disabled, it stays off.
+if [ "$1" = configure ]; then
+    if deb-systemd-helper --quiet was-enabled tidewater-installer.socket; then
+        deb-systemd-helper enable tidewater-installer.socket >/dev/null || true
+    else
+        deb-systemd-helper update-state tidewater-installer.socket >/dev/null || true
+    fi
+    if [ -d /run/systemd/system ]; then
+        systemctl --system daemon-reload >/dev/null || true
+        deb-systemd-invoke restart tidewater-installer.socket >/dev/null 2>&1 || true
+    fi
+fi

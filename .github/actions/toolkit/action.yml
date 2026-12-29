@@ -1,0 +1,22 @@
+# The toolkit (pyproject.toml names its commit) for the jobs that run the console. It comes from its repository and not from a package
+# index, so it is the one part that is built here, before the job, which installs only finished wheels (UV_NO_BUILD) and finds this one.
+name: The toolkit
+description: Makes the toolkit's wheel, so that a job with UV_NO_BUILD can use it
+inputs:
+  token:
+    description: May read the toolkit while its repository is private; empty when it is public
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        KIT_READ_TOKEN: ${{ inputs.token }}
+        UV_NO_BUILD: "0"
+      run: |
+        if [ -n "$KIT_READ_TOKEN" ]; then
+          kit="github.com/$GITHUB_REPOSITORY_OWNER/tidewater-toolkit.git"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_VALUE_0="https://$kit"
+          export GIT_CONFIG_KEY_0="url.https://x-access-token:${KIT_READ_TOKEN}@$kit.insteadOf"
+        fi
+        uv run --no-project --with "$(grep '^tidewater-toolkit @ ' requirements-dev.txt)" python -c "import tidewater_toolkit"

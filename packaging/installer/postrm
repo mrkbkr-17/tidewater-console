@@ -1,0 +1,7 @@
+
+if [ "$1" = purge ]; then
+    if command -v deb-systemd-helper >/dev/null; then
+        deb-systemd-helper purge tidewater-installer.socket >/dev/null || true
+    fi
+    rm -rf /var/lib/tidewater-installer /var/cache/tidewater-installer
+fi

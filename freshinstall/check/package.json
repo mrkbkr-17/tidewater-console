@@ -1,0 +1,14 @@
+{
+  "name": "tidewater-freshinstall-check",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The fresh-install browser check: drives the console like a person and writes a pass/fail report with screenshots.",
+  "license": "FSL-1.1-ALv2",
+  "type": "module",
+  "scripts": {
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

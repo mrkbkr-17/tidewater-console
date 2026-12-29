@@ -1,0 +1,19 @@
+# Server and test pins (the same as pyproject.toml). opentelemetry-api: fastapi 0.165 calls get_logger positionally.
+fastapi==0.165.0
+starlette==1.10.0
+uvicorn==0.54.0
+python-multipart==0.0.34
+pydantic==2.14.4
+opentelemetry-api==1.45.3
+signxml==5.4.0
+lxml==6.2.1
+cryptography==51.0.1
+segno==1.6.6
+tidewater-toolkit @ git+https://github.com/mrkbkr-17/tidewater-toolkit.git@d4fb957d2ea8b4dcb63edee5ba0d1543be2a00d4
+pytest==9.2.0
+httpx==0.29.0
+# Line coverage of the server (scripts/check.sh fails under 95%).
+pytest-cov==7.1.0
+coverage==7.18.0
+# Reads the authenticator app's QR code back in the tests; in no package.
+zxing-cpp==3.2.2

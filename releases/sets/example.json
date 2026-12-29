@@ -1,0 +1,20 @@
+{
+  "set": "2026.12.2",
+  "channel": "edge",
+  "contract": "v1",
+  "min_upgrade_from": "2026.12.1",
+  "parts": {
+    "tidewater-console": "0.1.0",
+    "tidewater-toolkit": "0.6.1",
+    "example-tool": "1.2.3"
+  },
+  "requires": {
+    "tidewater-console": {"contracts": ["v1"]},
+    "example-tool": {"contract": "v1", "toolkit": ">=0.6,<0.7"}
+  },
+  "sha256": {
+    "tidewater-console": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "tidewater-toolkit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "example-tool": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  }
+}

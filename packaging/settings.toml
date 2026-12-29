@@ -1,0 +1,21 @@
+# Settings of the Tidewater console. Upgrades never change this file. After a change, restart the console:
+#   sudo systemctl restart tidewater-console
+#
+# Each line is a setting from tidewater_console/settings.py without TIDEWATER_CONSOLE_, in small letters. Text goes in
+# quotes. Without the three lines below the console is a sample: made-up people and tools, on this machine only, no cloud.
+
+mode = "live"                         # real sign-in and the tools installed here
+local_signin = "on"                   # the owner's own name and password, made in the first run with the setup code
+listen = "lan"                        # HTTPS on this machine's addresses; "loopback": plain HTTP on 127.0.0.1 only
+
+# url = "https://console.example.com" # the address people open, when a proxy stands in front
+# port = 21090
+# environment = "dev"                 # a label on every page, when you run more than one; "prod" shows in red
+# admin_group = "console-admins"      # the directory group that runs the console
+
+# IAM Identity Center is set up from the console's own page (Settings > Sign-in). Or here, by hand:
+# saml_idp_sso_url = "https://portal.sso.us-east-1.amazonaws.com/saml/assertion/EXAMPLE"
+# saml_idp_entity_id = "https://portal.sso.us-east-1.amazonaws.com/saml/metadata/EXAMPLE"
+# saml_idp_cert = "/etc/tidewater/console/idp.crt"
+# saml_sp_entity_id = "tidewater-console"
+# saml_acs_url = "https://console.example.com/signin/saml/acs"

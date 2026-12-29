@@ -1,0 +1,2378 @@
+{
+ "head": {
+  "contract": "costs-1",
+  "example": true,
+  "state": "ok",
+  "words": "",
+  "read_at": "2026-12-24T06:10:00+00:00",
+  "counted_to": "2026-12-22",
+  "currency": "USD",
+  "tags": {
+   "project": true,
+   "owner": true
+  },
+  "paid": {
+   "questions": 7,
+   "cost": "0.07",
+   "limit": "3.00"
+  },
+  "daily": {
+   "last": "2026-12-24T06:10:00+00:00",
+   "next": "2026-12-25T06:00:00+00:00",
+   "words": "Next reading: Dec 25 06:00 UTC.",
+   "needs_yes": false,
+   "most": "3.00",
+   "new_yes": null
+  }
+ },
+ "screens": {
+  "overview": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "so_far": {
+    "amount": "474.10",
+    "before": "412.00",
+    "change": "62.10"
+   },
+   "likely": {
+    "amount": "668.05",
+    "so_far": "474.10",
+    "guess": "193.95",
+    "guess_from": "2026-12-24",
+    "guess_to": "2026-12-31",
+    "days_missing": [
+     "2026-12-23"
+    ],
+    "budget": "600.00",
+    "over": "68.05"
+   },
+   "idle": {
+    "amount": "162.03",
+    "count": 6,
+    "not_known": 0,
+    "first": [
+     {
+      "project": "research",
+      "owner": "Lena K.",
+      "region": "us-east-1",
+      "from_name": "Amazon EC2",
+      "id": "ec2:forecast-lab",
+      "name": "forecast-lab",
+      "kind": "Server",
+      "from": "ec2",
+      "why": "Less than 5% busy for 9 days",
+      "amount": "70.08"
+     },
+     {
+      "project": "shop",
+      "owner": "Sam O.",
+      "region": "us-east-1",
+      "from_name": "Other AWS services",
+      "id": "aws:nat-shop-old",
+      "name": "nat-shop-old",
+      "kind": "NAT gateway",
+      "from": "aws",
+      "why": "No traffic for 32 days",
+      "amount": "32.85"
+     },
+     {
+      "project": "crm",
+      "owner": "Sam O.",
+      "region": "us-east-1",
+      "from_name": "Other AWS services",
+      "id": "aws:crm-old-db",
+      "name": "crm-old-db",
+      "kind": "Database",
+      "from": "aws",
+      "why": "No one connected for 14 days",
+      "amount": "24.82"
+     },
+     {
+      "project": null,
+      "owner": null,
+      "region": "us-east-1",
+      "from_name": "Amazon EC2",
+      "id": "ec2:data-old-01",
+      "name": "data-old-01",
+      "kind": "Loose disk, 200 GB",
+      "from": "ec2",
+      "why": "Attached to nothing for 63 days",
+      "amount": "16.00"
+     }
+    ]
+   },
+   "untagged": {
+    "amount": "42.10",
+    "share": 9,
+    "fixable": "29.80"
+   },
+   "usual_day": "21.55",
+   "biggest": {
+    "tool": "redshift",
+    "tool_name": "Amazon Redshift",
+    "project": "reports",
+    "none": false,
+    "change": "31.20"
+   },
+   "days": [
+    {
+     "day": "2026-11-23",
+     "amount": "22.90",
+     "not_final": false,
+     "tools": {
+      "ec2": "12.45",
+      "redshift": "4.96",
+      "s3": "2.71",
+      "other": "2.78"
+     }
+    },
+    {
+     "day": "2026-11-24",
+     "amount": "19.19",
+     "not_final": false,
+     "tools": {
+      "ec2": "10.43",
+      "redshift": "4.16",
+      "s3": "2.27",
+      "other": "2.33"
+     }
+    },
+    {
+     "day": "2026-11-25",
+     "amount": "18.27",
+     "not_final": false,
+     "tools": {
+      "ec2": "9.93",
+      "redshift": "3.96",
+      "s3": "2.16",
+      "other": "2.22"
+     }
+    },
+    {
+     "day": "2026-11-26",
+     "amount": "17.85",
+     "not_final": false,
+     "tools": {
+      "ec2": "9.70",
+      "redshift": "3.87",
+      "s3": "2.11",
+      "other": "2.17"
+     }
+    },
+    {
+     "day": "2026-11-27",
+     "amount": "23.17",
+     "not_final": false,
+     "tools": {
+      "ec2": "12.60",
+      "redshift": "5.02",
+      "s3": "2.74",
+      "other": "2.81"
+     }
+    },
+    {
+     "day": "2026-11-28",
+     "amount": "18.00",
+     "not_final": false,
+     "tools": {
+      "ec2": "9.79",
+      "redshift": "3.90",
+      "s3": "2.13",
+      "other": "2.18"
+     }
+    },
+    {
+     "day": "2026-11-29",
+     "amount": "18.12",
+     "not_final": false,
+     "tools": {
+      "ec2": "9.85",
+      "redshift": "3.93",
+      "s3": "2.14",
+      "other": "2.20"
+     }
+    },
+    {
+     "day": "2026-11-30",
+     "amount": "19.26",
+     "not_final": false,
+     "tools": {
+      "ec2": "10.47",
+      "redshift": "4.17",
+      "s3": "2.28",
+      "other": "2.34"
+     }
+    },
+    {
+     "day": "2026-12-01",
+     "amount": "23.01",
+     "not_final": true,
+     "tools": {
+      "ec2": "11.99",
+      "redshift": "5.77",
+      "s3": "2.66",
+      "other": "2.59"
+     }
+    },
+    {
+     "day": "2026-12-02",
+     "amount": "22.78",
+     "not_final": true,
+     "tools": {
+      "ec2": "11.87",
+      "redshift": "5.71",
+      "s3": "2.63",
+      "other": "2.57"
+     }
+    },
+    {
+     "day": "2026-12-03",
+     "amount": "22.30",
+     "not_final": true,
+     "tools": {
+      "ec2": "11.62",
+      "redshift": "5.59",
+      "s3": "2.58",
+      "other": "2.51"
+     }
+    },
+    {
+     "day": "2026-12-04",
+     "amount": "17.42",
+     "not_final": true,
+     "tools": {
+      "ec2": "9.08",
+      "redshift": "4.37",
+      "s3": "2.01",
+      "other": "1.96"
+     }
+    },
+    {
+     "day": "2026-12-05",
+     "amount": "24.39",
+     "not_final": true,
+     "tools": {
+      "ec2": "12.70",
+      "redshift": "6.12",
+      "s3": "2.82",
+      "other": "2.75"
+     }
+    },
+    {
+     "day": "2026-12-06",
+     "amount": "22.28",
+     "not_final": true,
+     "tools": {
+      "ec2": "11.61",
+      "redshift": "5.59",
+      "s3": "2.57",
+      "other": "2.51"
+     }
+    },
+    {
+     "day": "2026-12-07",
+     "amount": "21.02",
+     "not_final": true,
+     "tools": {
+      "ec2": "10.95",
+      "redshift": "5.27",
+      "s3": "2.43",
+      "other": "2.37"
+     }
+    },
+    {
+     "day": "2026-12-08",
+     "amount": "18.35",
+     "not_final": true,
+     "tools": {
+      "ec2": "9.56",
+      "redshift": "4.60",
+      "s3": "2.12",
+      "other": "2.07"
+     }
+    },
+    {
+     "day": "2026-12-09",
+     "amount": "25.34",
+     "not_final": true,
+     "tools": {
+      "ec2": "13.20",
+      "redshift": "6.36",
+      "s3": "2.93",
+      "other": "2.85"
+     }
+    },
+    {
+     "day": "2026-12-10",
+     "amount": "21.22",
+     "not_final": true,
+     "tools": {
+      "ec2": "11.06",
+      "redshift": "5.32",
+      "s3": "2.45",
+      "other": "2.39"
+     }
+    },
+    {
+     "day": "2026-12-11",
+     "amount": "20.22",
+     "not_final": true,
+     "tools": {
+      "ec2": "10.53",
+      "redshift": "5.07",
+      "s3": "2.34",
+      "other": "2.28"
+     }
+    },
+    {
+     "day": "2026-12-12",
+     "amount": "19.74",
+     "not_final": true,
+     "tools": {
+      "ec2": "10.29",
+      "redshift": "4.95",
+      "s3": "2.28",
+      "other": "2.22"
+     }
+    },
+    {
+     "day": "2026-12-13",
+     "amount": "25.64",
+     "not_final": true,
+     "tools": {
+      "ec2": "13.36",
+      "redshift": "6.43",
+      "s3": "2.96",
+      "other": "2.89"
+     }
+    },
+    {
+     "day": "2026-12-14",
+     "amount": "19.92",
+     "not_final": true,
+     "tools": {
+      "ec2": "10.38",
+      "redshift": "5.00",
+      "s3": "2.30",
+      "other": "2.24"
+     }
+    },
+    {
+     "day": "2026-12-15",
+     "amount": "20.06",
+     "not_final": true,
+     "tools": {
+      "ec2": "10.45",
+      "redshift": "5.03",
+      "s3": "2.32",
+      "other": "2.26"
+     }
+    },
+    {
+     "day": "2026-12-16",
+     "amount": "21.30",
+     "not_final": true,
+     "tools": {
+      "ec2": "11.10",
+      "redshift": "5.34",
+      "s3": "2.46",
+      "other": "2.40"
+     }
+    },
+    {
+     "day": "2026-12-17",
+     "amount": "25.16",
+     "not_final": true,
+     "tools": {
+      "ec2": "13.11",
+      "redshift": "6.31",
+      "s3": "2.91",
+      "other": "2.83"
+     }
+    },
+    {
+     "day": "2026-12-18",
+     "amount": "18.74",
+     "not_final": true,
+     "tools": {
+      "ec2": "9.76",
+      "redshift": "4.70",
+      "s3": "2.17",
+      "other": "2.11"
+     }
+    },
+    {
+     "day": "2026-12-19",
+     "amount": "20.58",
+     "not_final": true,
+     "tools": {
+      "ec2": "10.72",
+      "redshift": "5.16",
+      "s3": "2.38",
+      "other": "2.32"
+     }
+    },
+    {
+     "day": "2026-12-20",
+     "amount": "22.61",
+     "not_final": true,
+     "tools": {
+      "ec2": "11.78",
+      "redshift": "5.67",
+      "s3": "2.61",
+      "other": "2.55"
+     }
+    },
+    {
+     "day": "2026-12-21",
+     "amount": "24.01",
+     "not_final": true,
+     "tools": {
+      "ec2": "12.51",
+      "redshift": "6.02",
+      "s3": "2.78",
+      "other": "2.70"
+     }
+    },
+    {
+     "day": "2026-12-22",
+     "amount": "18.01",
+     "not_final": true,
+     "tools": {
+      "ec2": "9.38",
+      "redshift": "4.52",
+      "s3": "2.08",
+      "other": "2.03"
+     }
+    },
+    {
+     "day": "2026-12-23",
+     "amount": null,
+     "not_final": true,
+     "tools": null
+    },
+    {
+     "day": "2026-12-24",
+     "amount": null,
+     "not_final": true,
+     "tools": null
+    }
+   ],
+   "months": [
+    {
+     "month": "2025-12",
+     "amount": "210.21",
+     "not_final": false,
+     "tools": {
+      "ec2": "146.18",
+      "redshift": "0.00",
+      "s3": "32.43",
+      "other": "31.60"
+     },
+     "tagged": "0.00",
+     "untagged": "210.21",
+     "guess": null
+    },
+    {
+     "month": "2026-01",
+     "amount": "220.23",
+     "not_final": false,
+     "tools": {
+      "ec2": "153.14",
+      "redshift": "0.00",
+      "s3": "33.98",
+      "other": "33.11"
+     },
+     "tagged": "0.00",
+     "untagged": "220.23",
+     "guess": null
+    },
+    {
+     "month": "2026-02",
+     "amount": "235.24",
+     "not_final": false,
+     "tools": {
+      "ec2": "163.58",
+      "redshift": "0.00",
+      "s3": "36.29",
+      "other": "35.37"
+     },
+     "tagged": "0.00",
+     "untagged": "235.24",
+     "guess": null
+    },
+    {
+     "month": "2026-03",
+     "amount": "250.25",
+     "not_final": false,
+     "tools": {
+      "ec2": "174.02",
+      "redshift": "0.00",
+      "s3": "38.61",
+      "other": "37.62"
+     },
+     "tagged": "0.00",
+     "untagged": "250.25",
+     "guess": null
+    },
+    {
+     "month": "2026-04",
+     "amount": "260.26",
+     "not_final": false,
+     "tools": {
+      "ec2": "180.98",
+      "redshift": "0.00",
+      "s3": "40.15",
+      "other": "39.13"
+     },
+     "tagged": "0.00",
+     "untagged": "260.26",
+     "guess": null
+    },
+    {
+     "month": "2026-05",
+     "amount": "400.83",
+     "not_final": false,
+     "tools": {
+      "ec2": "208.83",
+      "redshift": "100.52",
+      "s3": "46.33",
+      "other": "45.15"
+     },
+     "tagged": "0.00",
+     "untagged": "400.83",
+     "guess": null
+    },
+    {
+     "month": "2026-06",
+     "amount": "420.87",
+     "not_final": false,
+     "tools": {
+      "ec2": "219.27",
+      "redshift": "105.55",
+      "s3": "48.65",
+      "other": "47.40"
+     },
+     "tagged": "0.00",
+     "untagged": "420.87",
+     "guess": null
+    },
+    {
+     "month": "2026-07",
+     "amount": "440.91",
+     "not_final": false,
+     "tools": {
+      "ec2": "229.71",
+      "redshift": "110.58",
+      "s3": "50.96",
+      "other": "49.66"
+     },
+     "tagged": "0.00",
+     "untagged": "440.91",
+     "guess": null
+    },
+    {
+     "month": "2026-08",
+     "amount": "474.30",
+     "not_final": false,
+     "tools": {
+      "ec2": "247.11",
+      "redshift": "118.95",
+      "s3": "54.82",
+      "other": "53.42"
+     },
+     "tagged": "0.00",
+     "untagged": "474.30",
+     "guess": null
+    },
+    {
+     "month": "2026-09",
+     "amount": "514.41",
+     "not_final": false,
+     "tools": {
+      "ec2": "268.00",
+      "redshift": "129.01",
+      "s3": "59.46",
+      "other": "57.94"
+     },
+     "tagged": "468.73",
+     "untagged": "45.68",
+     "guess": null
+    },
+    {
+     "month": "2026-10",
+     "amount": "547.80",
+     "not_final": false,
+     "tools": {
+      "ec2": "285.40",
+      "redshift": "137.38",
+      "s3": "63.32",
+      "other": "61.70"
+     },
+     "tagged": "499.16",
+     "untagged": "48.64",
+     "guess": null
+    },
+    {
+     "month": "2026-11",
+     "amount": "567.85",
+     "not_final": false,
+     "tools": {
+      "ec2": "295.84",
+      "redshift": "142.41",
+      "s3": "65.64",
+      "other": "63.96"
+     },
+     "tagged": "517.43",
+     "untagged": "50.42",
+     "guess": null
+    },
+    {
+     "month": "2026-12",
+     "amount": "474.10",
+     "not_final": true,
+     "tools": {
+      "ec2": "247.00",
+      "redshift": "118.90",
+      "s3": "54.80",
+      "other": "53.40"
+     },
+     "tagged": "432.00",
+     "untagged": "42.10",
+     "guess": "193.95"
+    }
+   ],
+   "by": {
+    "tool": [
+     {
+      "key": "ec2",
+      "name": "Amazon EC2",
+      "none": false,
+      "amount": "247.00",
+      "before": "224.00",
+      "change": "23.00",
+      "share": 52,
+      "open": "/v1/pages/one?by=tool&value=ec2"
+     },
+     {
+      "key": "redshift",
+      "name": "Amazon Redshift",
+      "none": false,
+      "amount": "118.90",
+      "before": "89.30",
+      "change": "29.60",
+      "share": 25,
+      "open": "/v1/pages/one?by=tool&value=redshift"
+     },
+     {
+      "key": "s3",
+      "name": "Amazon S3",
+      "none": false,
+      "amount": "54.80",
+      "before": "48.70",
+      "change": "6.10",
+      "share": 12,
+      "open": "/v1/pages/one?by=tool&value=s3"
+     },
+     {
+      "key": "other",
+      "name": "Other AWS services",
+      "none": false,
+      "amount": "53.40",
+      "before": "50.00",
+      "change": "3.40",
+      "share": 11,
+      "open": "/v1/pages/one?by=tool&value=other"
+     }
+    ],
+    "project": [
+     {
+      "key": "shop",
+      "name": "shop",
+      "none": false,
+      "amount": "166.90",
+      "before": "164.30",
+      "change": "2.60",
+      "share": 35,
+      "open": "/v1/pages/one?by=project&value=shop"
+     },
+     {
+      "key": "reports",
+      "name": "reports",
+      "none": false,
+      "amount": "139.10",
+      "before": "106.00",
+      "change": "33.10",
+      "share": 29,
+      "open": "/v1/pages/one?by=project&value=reports"
+     },
+     {
+      "key": "research",
+      "name": "research",
+      "none": false,
+      "amount": "78.60",
+      "before": "56.20",
+      "change": "22.40",
+      "share": 17,
+      "open": "/v1/pages/one?by=project&value=research"
+     },
+     {
+      "key": "crm",
+      "name": "crm",
+      "none": false,
+      "amount": "31.70",
+      "before": "31.10",
+      "change": "0.60",
+      "share": 7,
+      "open": "/v1/pages/one?by=project&value=crm"
+     },
+     {
+      "key": "website",
+      "name": "website",
+      "none": false,
+      "amount": "15.70",
+      "before": "15.40",
+      "change": "0.30",
+      "share": 3,
+      "open": "/v1/pages/one?by=project&value=website"
+     },
+     {
+      "key": null,
+      "name": "No project tag",
+      "none": true,
+      "amount": "42.10",
+      "before": "39.00",
+      "change": "3.10",
+      "share": 9,
+      "open": "/v1/pages/one?by=project&none=1"
+     }
+    ],
+    "owner": [
+     {
+      "key": "Data team",
+      "name": "Data team",
+      "none": false,
+      "amount": "123.30",
+      "before": "90.60",
+      "change": "32.70",
+      "share": 26,
+      "open": "/v1/pages/one?by=owner&value=Data%20team"
+     },
+     {
+      "key": "Lena K.",
+      "name": "Lena K.",
+      "none": false,
+      "amount": "107.00",
+      "before": "84.00",
+      "change": "23.00",
+      "share": 23,
+      "open": "/v1/pages/one?by=owner&value=Lena%20K."
+     },
+     {
+      "key": "Sam O.",
+      "name": "Sam O.",
+      "none": false,
+      "amount": "105.20",
+      "before": "103.40",
+      "change": "1.80",
+      "share": 22,
+      "open": "/v1/pages/one?by=owner&value=Sam%20O."
+     },
+     {
+      "key": "Priya N.",
+      "name": "Priya N.",
+      "none": false,
+      "amount": "93.40",
+      "before": "92.00",
+      "change": "1.40",
+      "share": 20,
+      "open": "/v1/pages/one?by=owner&value=Priya%20N."
+     },
+     {
+      "key": "Alex M.",
+      "name": "Alex M.",
+      "none": false,
+      "amount": "5.00",
+      "before": "4.80",
+      "change": "0.20",
+      "share": 1,
+      "open": "/v1/pages/one?by=owner&value=Alex%20M."
+     },
+     {
+      "key": null,
+      "name": "No owner tag",
+      "none": true,
+      "amount": "40.20",
+      "before": "37.20",
+      "change": "3.00",
+      "share": 8,
+      "open": "/v1/pages/one?by=owner&none=1"
+     }
+    ]
+   }
+  },
+  "idle": {
+   "amount": "162.03",
+   "not_known": 0,
+   "rows": [
+    {
+     "project": "research",
+     "owner": "Lena K.",
+     "region": "us-east-1",
+     "from_name": "Amazon EC2",
+     "id": "ec2:forecast-lab",
+     "name": "forecast-lab",
+     "kind": "Server",
+     "from": "ec2",
+     "why": "Less than 5% busy for 9 days",
+     "amount": "70.08"
+    },
+    {
+     "project": "shop",
+     "owner": "Sam O.",
+     "region": "us-east-1",
+     "from_name": "Other AWS services",
+     "id": "aws:nat-shop-old",
+     "name": "nat-shop-old",
+     "kind": "NAT gateway",
+     "from": "aws",
+     "why": "No traffic for 32 days",
+     "amount": "32.85"
+    },
+    {
+     "project": "crm",
+     "owner": "Sam O.",
+     "region": "us-east-1",
+     "from_name": "Other AWS services",
+     "id": "aws:crm-old-db",
+     "name": "crm-old-db",
+     "kind": "Database",
+     "from": "aws",
+     "why": "No one connected for 14 days",
+     "amount": "24.82"
+    },
+    {
+     "project": null,
+     "owner": null,
+     "region": "us-east-1",
+     "from_name": "Amazon EC2",
+     "id": "ec2:data-old-01",
+     "name": "data-old-01",
+     "kind": "Loose disk, 200 GB",
+     "from": "ec2",
+     "why": "Attached to nothing for 63 days",
+     "amount": "16.00"
+    },
+    {
+     "project": "reports",
+     "owner": "Lena K.",
+     "region": "us-east-1",
+     "from_name": "Amazon EC2",
+     "id": "ec2:export-worker",
+     "name": "export-worker",
+     "kind": "Server",
+     "from": "ec2",
+     "why": "Less than 5% busy for 12 days",
+     "amount": "15.18"
+    },
+    {
+     "project": "reports",
+     "owner": "Data team",
+     "region": "us-east-1",
+     "from_name": "Amazon S3",
+     "id": "s3:ledger-old-use1-q2w8",
+     "name": "ledger-old-use1-q2w8",
+     "kind": "Bucket, 135 GB",
+     "from": "s3",
+     "why": "Nothing read it for 140 days",
+     "amount": "3.10"
+    }
+   ],
+   "hidden": [],
+   "sources": [
+    {
+     "key": "ec2",
+     "name": "Amazon EC2",
+     "state": "ok",
+     "words": "",
+     "read_at": null
+    },
+    {
+     "key": "redshift",
+     "name": "Amazon Redshift",
+     "state": "ok",
+     "words": "",
+     "read_at": null
+    },
+    {
+     "key": "s3",
+     "name": "Amazon S3",
+     "state": "ok",
+     "words": "",
+     "read_at": null
+    },
+    {
+     "key": "aws",
+     "name": "AWS",
+     "state": "ok",
+     "words": "",
+     "read_at": null
+    }
+   ],
+   "asked_about": "AWS was asked about us-east-1 only. What is in other regions is not in its list."
+  },
+  "settings": {
+   "values": {
+    "read": "day",
+    "limit": "3.00",
+    "budget": "600.00",
+    "aws_idle": true
+   },
+   "defaults": {
+    "read": "day",
+    "limit": "3.00",
+    "budget": null,
+    "aws_idle": false
+   },
+   "choices": [
+    {
+     "key": "day",
+     "questions": 155,
+     "cost": "1.55"
+    },
+    {
+     "key": "week",
+     "questions": 25,
+     "cost": "0.25"
+    },
+    {
+     "key": "hand",
+     "questions": 5,
+     "cost": "0.05"
+    }
+   ]
+  },
+  "again": {
+   "questions": 5,
+   "cost": "0.05",
+   "at_most": 15,
+   "at_most_cost": "0.15",
+   "asked_today": true,
+   "may": true,
+   "words": ""
+  },
+  "change": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "total": "62.10",
+   "smaller": "2.50",
+   "rows": [
+    {
+     "service": "Amazon Redshift",
+     "tool": "redshift",
+     "project": "reports",
+     "none": false,
+     "change": "31.20"
+    },
+    {
+     "service": "Amazon Elastic Compute Cloud - Compute",
+     "tool": "ec2",
+     "project": "research",
+     "none": false,
+     "change": "18.50"
+    },
+    {
+     "service": "Amazon Simple Storage Service",
+     "tool": "s3",
+     "project": "research",
+     "none": false,
+     "change": "3.90"
+    },
+    {
+     "service": "Amazon Elastic Compute Cloud - Compute",
+     "tool": "ec2",
+     "project": "shop",
+     "none": false,
+     "change": "3.50"
+    },
+    {
+     "service": "Tax",
+     "tool": "other",
+     "project": null,
+     "none": true,
+     "change": "1.60"
+    },
+    {
+     "service": "Amazon Redshift",
+     "tool": "redshift",
+     "project": "shop",
+     "none": false,
+     "change": "-1.60"
+    },
+    {
+     "service": "Amazon Simple Storage Service",
+     "tool": "s3",
+     "project": "reports",
+     "none": false,
+     "change": "1.30"
+    },
+    {
+     "service": "AmazonCloudWatch",
+     "tool": "other",
+     "project": null,
+     "none": true,
+     "change": "1.20"
+    }
+   ]
+  },
+  "untagged": {
+   "amount": "42.10",
+   "fixable": {
+    "amount": "29.80",
+    "rows": [
+     {
+      "service": "Amazon Elastic Compute Cloud - Compute",
+      "tool": "ec2",
+      "amount": "14.30"
+     },
+     {
+      "service": "AmazonCloudWatch",
+      "tool": "other",
+      "amount": "6.40"
+     },
+     {
+      "service": "Amazon Simple Storage Service",
+      "tool": "s3",
+      "amount": "6.10"
+     },
+     {
+      "service": "AWS Key Management Service",
+      "tool": "other",
+      "amount": "3.00"
+     }
+    ]
+   },
+   "never": {
+    "amount": "12.30",
+    "rows": [
+     {
+      "service": "Tax",
+      "tool": "other",
+      "amount": "11.20"
+     },
+     {
+      "service": "AWS Cost Explorer",
+      "tool": "other",
+      "amount": "1.10"
+     }
+    ]
+   }
+  },
+  "where/tool": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "by": "tool",
+   "total": "474.10",
+   "before": "412.00",
+   "rows": [
+    {
+     "key": "ec2",
+     "name": "Amazon EC2",
+     "none": false,
+     "amount": "247.00",
+     "before": "224.00",
+     "change": "23.00",
+     "share": 52,
+     "open": "/v1/pages/one?by=tool&value=ec2"
+    },
+    {
+     "key": "redshift",
+     "name": "Amazon Redshift",
+     "none": false,
+     "amount": "118.90",
+     "before": "89.30",
+     "change": "29.60",
+     "share": 25,
+     "open": "/v1/pages/one?by=tool&value=redshift"
+    },
+    {
+     "key": "s3",
+     "name": "Amazon S3",
+     "none": false,
+     "amount": "54.80",
+     "before": "48.70",
+     "change": "6.10",
+     "share": 12,
+     "open": "/v1/pages/one?by=tool&value=s3"
+    },
+    {
+     "key": "other",
+     "name": "Other AWS services",
+     "none": false,
+     "amount": "53.40",
+     "before": "50.00",
+     "change": "3.40",
+     "share": 11,
+     "open": "/v1/pages/one?by=tool&value=other"
+    }
+   ]
+  },
+  "one/tool/ec2": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "by": "tool",
+   "key": "ec2",
+   "name": "Amazon EC2",
+   "none": false,
+   "amount": "247.00",
+   "before": "224.00",
+   "change": "23.00",
+   "share": 52,
+   "open": "/v1/pages/one?by=tool&value=ec2",
+   "tools": null,
+   "services": null,
+   "projects": [
+    {
+     "key": "shop",
+     "name": "shop",
+     "none": false,
+     "amount": "134.70"
+    },
+    {
+     "key": "research",
+     "name": "research",
+     "none": false,
+     "amount": "57.00"
+    },
+    {
+     "key": "reports",
+     "name": "reports",
+     "none": false,
+     "amount": "28.40"
+    },
+    {
+     "key": null,
+     "name": "No project tag",
+     "none": true,
+     "amount": "14.30"
+    },
+    {
+     "key": "website",
+     "name": "website",
+     "none": false,
+     "amount": "12.60"
+    }
+   ],
+   "owners": [
+    {
+     "key": "Lena K.",
+     "name": "Lena K.",
+     "none": false,
+     "amount": "85.40"
+    },
+    {
+     "key": "Sam O.",
+     "name": "Sam O.",
+     "none": false,
+     "amount": "73.50"
+    },
+    {
+     "key": "Priya N.",
+     "name": "Priya N.",
+     "none": false,
+     "amount": "61.20"
+    },
+    {
+     "key": null,
+     "name": "No owner tag",
+     "none": true,
+     "amount": "14.30"
+    },
+    {
+     "key": "Data team",
+     "name": "Data team",
+     "none": false,
+     "amount": "12.60"
+    }
+   ],
+   "idle": [
+    {
+     "project": "research",
+     "owner": "Lena K.",
+     "region": "us-east-1",
+     "from_name": "Amazon EC2",
+     "id": "ec2:forecast-lab",
+     "name": "forecast-lab",
+     "kind": "Server",
+     "from": "ec2",
+     "why": "Less than 5% busy for 9 days",
+     "amount": "70.08"
+    },
+    {
+     "project": null,
+     "owner": null,
+     "region": "us-east-1",
+     "from_name": "Amazon EC2",
+     "id": "ec2:data-old-01",
+     "name": "data-old-01",
+     "kind": "Loose disk, 200 GB",
+     "from": "ec2",
+     "why": "Attached to nothing for 63 days",
+     "amount": "16.00"
+    },
+    {
+     "project": "reports",
+     "owner": "Lena K.",
+     "region": "us-east-1",
+     "from_name": "Amazon EC2",
+     "id": "ec2:export-worker",
+     "name": "export-worker",
+     "kind": "Server",
+     "from": "ec2",
+     "why": "Less than 5% busy for 12 days",
+     "amount": "15.18"
+    }
+   ]
+  },
+  "one/tool/redshift": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "by": "tool",
+   "key": "redshift",
+   "name": "Amazon Redshift",
+   "none": false,
+   "amount": "118.90",
+   "before": "89.30",
+   "change": "29.60",
+   "share": 25,
+   "open": "/v1/pages/one?by=tool&value=redshift",
+   "tools": null,
+   "services": null,
+   "projects": [
+    {
+     "key": "reports",
+     "name": "reports",
+     "none": false,
+     "amount": "96.50"
+    },
+    {
+     "key": "shop",
+     "name": "shop",
+     "none": false,
+     "amount": "22.40"
+    }
+   ],
+   "owners": [
+    {
+     "key": "Data team",
+     "name": "Data team",
+     "none": false,
+     "amount": "96.50"
+    },
+    {
+     "key": "Priya N.",
+     "name": "Priya N.",
+     "none": false,
+     "amount": "22.40"
+    }
+   ],
+   "idle": []
+  },
+  "one/tool/s3": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "by": "tool",
+   "key": "s3",
+   "name": "Amazon S3",
+   "none": false,
+   "amount": "54.80",
+   "before": "48.70",
+   "change": "6.10",
+   "share": 12,
+   "open": "/v1/pages/one?by=tool&value=s3",
+   "tools": null,
+   "services": null,
+   "projects": [
+    {
+     "key": "research",
+     "name": "research",
+     "none": false,
+     "amount": "21.60"
+    },
+    {
+     "key": "reports",
+     "name": "reports",
+     "none": false,
+     "amount": "14.20"
+    },
+    {
+     "key": "shop",
+     "name": "shop",
+     "none": false,
+     "amount": "9.80"
+    },
+    {
+     "key": null,
+     "name": "No project tag",
+     "none": true,
+     "amount": "6.10"
+    },
+    {
+     "key": "website",
+     "name": "website",
+     "none": false,
+     "amount": "3.10"
+    }
+   ],
+   "owners": [
+    {
+     "key": "Lena K.",
+     "name": "Lena K.",
+     "none": false,
+     "amount": "21.60"
+    },
+    {
+     "key": "Data team",
+     "name": "Data team",
+     "none": false,
+     "amount": "14.20"
+    },
+    {
+     "key": "Priya N.",
+     "name": "Priya N.",
+     "none": false,
+     "amount": "9.80"
+    },
+    {
+     "key": "Alex M.",
+     "name": "Alex M.",
+     "none": false,
+     "amount": "5.00"
+    },
+    {
+     "key": null,
+     "name": "No owner tag",
+     "none": true,
+     "amount": "4.20"
+    }
+   ],
+   "idle": [
+    {
+     "project": "reports",
+     "owner": "Data team",
+     "region": "us-east-1",
+     "from_name": "Amazon S3",
+     "id": "s3:ledger-old-use1-q2w8",
+     "name": "ledger-old-use1-q2w8",
+     "kind": "Bucket, 135 GB",
+     "from": "s3",
+     "why": "Nothing read it for 140 days",
+     "amount": "3.10"
+    }
+   ]
+  },
+  "one/tool/other": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "by": "tool",
+   "key": "other",
+   "name": "Other AWS services",
+   "none": false,
+   "amount": "53.40",
+   "before": "50.00",
+   "change": "3.40",
+   "share": 11,
+   "open": "/v1/pages/one?by=tool&value=other",
+   "tools": null,
+   "services": [
+    {
+     "key": "Amazon Relational Database Service",
+     "name": "Amazon Relational Database Service",
+     "none": false,
+     "amount": "31.70"
+    },
+    {
+     "key": "Tax",
+     "name": "Tax",
+     "none": false,
+     "amount": "11.20"
+    },
+    {
+     "key": "AmazonCloudWatch",
+     "name": "AmazonCloudWatch",
+     "none": false,
+     "amount": "6.40"
+    },
+    {
+     "key": "AWS Key Management Service",
+     "name": "AWS Key Management Service",
+     "none": false,
+     "amount": "3.00"
+    },
+    {
+     "key": "AWS Cost Explorer",
+     "name": "AWS Cost Explorer",
+     "none": false,
+     "amount": "1.10"
+    }
+   ],
+   "projects": [
+    {
+     "key": "crm",
+     "name": "crm",
+     "none": false,
+     "amount": "31.70"
+    },
+    {
+     "key": null,
+     "name": "No project tag",
+     "none": true,
+     "amount": "21.70"
+    }
+   ],
+   "owners": [
+    {
+     "key": "Sam O.",
+     "name": "Sam O.",
+     "none": false,
+     "amount": "31.70"
+    },
+    {
+     "key": null,
+     "name": "No owner tag",
+     "none": true,
+     "amount": "21.70"
+    }
+   ],
+   "idle": [
+    {
+     "project": "shop",
+     "owner": "Sam O.",
+     "region": "us-east-1",
+     "from_name": "Other AWS services",
+     "id": "aws:nat-shop-old",
+     "name": "nat-shop-old",
+     "kind": "NAT gateway",
+     "from": "aws",
+     "why": "No traffic for 32 days",
+     "amount": "32.85"
+    },
+    {
+     "project": "crm",
+     "owner": "Sam O.",
+     "region": "us-east-1",
+     "from_name": "Other AWS services",
+     "id": "aws:crm-old-db",
+     "name": "crm-old-db",
+     "kind": "Database",
+     "from": "aws",
+     "why": "No one connected for 14 days",
+     "amount": "24.82"
+    }
+   ]
+  },
+  "where/project": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "by": "project",
+   "total": "474.10",
+   "before": "412.00",
+   "rows": [
+    {
+     "key": "shop",
+     "name": "shop",
+     "none": false,
+     "amount": "166.90",
+     "before": "164.30",
+     "change": "2.60",
+     "share": 35,
+     "open": "/v1/pages/one?by=project&value=shop"
+    },
+    {
+     "key": "reports",
+     "name": "reports",
+     "none": false,
+     "amount": "139.10",
+     "before": "106.00",
+     "change": "33.10",
+     "share": 29,
+     "open": "/v1/pages/one?by=project&value=reports"
+    },
+    {
+     "key": "research",
+     "name": "research",
+     "none": false,
+     "amount": "78.60",
+     "before": "56.20",
+     "change": "22.40",
+     "share": 17,
+     "open": "/v1/pages/one?by=project&value=research"
+    },
+    {
+     "key": "crm",
+     "name": "crm",
+     "none": false,
+     "amount": "31.70",
+     "before": "31.10",
+     "change": "0.60",
+     "share": 7,
+     "open": "/v1/pages/one?by=project&value=crm"
+    },
+    {
+     "key": "website",
+     "name": "website",
+     "none": false,
+     "amount": "15.70",
+     "before": "15.40",
+     "change": "0.30",
+     "share": 3,
+     "open": "/v1/pages/one?by=project&value=website"
+    },
+    {
+     "key": null,
+     "name": "No project tag",
+     "none": true,
+     "amount": "42.10",
+     "before": "39.00",
+     "change": "3.10",
+     "share": 9,
+     "open": "/v1/pages/one?by=project&none=1"
+    }
+   ]
+  },
+  "one/project/shop": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "by": "project",
+   "key": "shop",
+   "name": "shop",
+   "none": false,
+   "amount": "166.90",
+   "before": "164.30",
+   "change": "2.60",
+   "share": 35,
+   "open": "/v1/pages/one?by=project&value=shop",
+   "tools": [
+    {
+     "key": "ec2",
+     "name": "Amazon EC2",
+     "none": false,
+     "amount": "134.70"
+    },
+    {
+     "key": "redshift",
+     "name": "Amazon Redshift",
+     "none": false,
+     "amount": "22.40"
+    },
+    {
+     "key": "s3",
+     "name": "Amazon S3",
+     "none": false,
+     "amount": "9.80"
+    }
+   ],
+   "services": null,
+   "projects": null,
+   "owners": [
+    {
+     "key": "Priya N.",
+     "name": "Priya N.",
+     "none": false,
+     "amount": "93.40"
+    },
+    {
+     "key": "Sam O.",
+     "name": "Sam O.",
+     "none": false,
+     "amount": "73.50"
+    }
+   ],
+   "idle": [
+    {
+     "project": "shop",
+     "owner": "Sam O.",
+     "region": "us-east-1",
+     "from_name": "Other AWS services",
+     "id": "aws:nat-shop-old",
+     "name": "nat-shop-old",
+     "kind": "NAT gateway",
+     "from": "aws",
+     "why": "No traffic for 32 days",
+     "amount": "32.85"
+    }
+   ]
+  },
+  "one/project/reports": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "by": "project",
+   "key": "reports",
+   "name": "reports",
+   "none": false,
+   "amount": "139.10",
+   "before": "106.00",
+   "change": "33.10",
+   "share": 29,
+   "open": "/v1/pages/one?by=project&value=reports",
+   "tools": [
+    {
+     "key": "redshift",
+     "name": "Amazon Redshift",
+     "none": false,
+     "amount": "96.50"
+    },
+    {
+     "key": "ec2",
+     "name": "Amazon EC2",
+     "none": false,
+     "amount": "28.40"
+    },
+    {
+     "key": "s3",
+     "name": "Amazon S3",
+     "none": false,
+     "amount": "14.20"
+    }
+   ],
+   "services": null,
+   "projects": null,
+   "owners": [
+    {
+     "key": "Data team",
+     "name": "Data team",
+     "none": false,
+     "amount": "110.70"
+    },
+    {
+     "key": "Lena K.",
+     "name": "Lena K.",
+     "none": false,
+     "amount": "28.40"
+    }
+   ],
+   "idle": [
+    {
+     "project": "reports",
+     "owner": "Lena K.",
+     "region": "us-east-1",
+     "from_name": "Amazon EC2",
+     "id": "ec2:export-worker",
+     "name": "export-worker",
+     "kind": "Server",
+     "from": "ec2",
+     "why": "Less than 5% busy for 12 days",
+     "amount": "15.18"
+    },
+    {
+     "project": "reports",
+     "owner": "Data team",
+     "region": "us-east-1",
+     "from_name": "Amazon S3",
+     "id": "s3:ledger-old-use1-q2w8",
+     "name": "ledger-old-use1-q2w8",
+     "kind": "Bucket, 135 GB",
+     "from": "s3",
+     "why": "Nothing read it for 140 days",
+     "amount": "3.10"
+    }
+   ]
+  },
+  "one/project/research": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "by": "project",
+   "key": "research",
+   "name": "research",
+   "none": false,
+   "amount": "78.60",
+   "before": "56.20",
+   "change": "22.40",
+   "share": 17,
+   "open": "/v1/pages/one?by=project&value=research",
+   "tools": [
+    {
+     "key": "ec2",
+     "name": "Amazon EC2",
+     "none": false,
+     "amount": "57.00"
+    },
+    {
+     "key": "s3",
+     "name": "Amazon S3",
+     "none": false,
+     "amount": "21.60"
+    }
+   ],
+   "services": null,
+   "projects": null,
+   "owners": [
+    {
+     "key": "Lena K.",
+     "name": "Lena K.",
+     "none": false,
+     "amount": "78.60"
+    }
+   ],
+   "idle": [
+    {
+     "project": "research",
+     "owner": "Lena K.",
+     "region": "us-east-1",
+     "from_name": "Amazon EC2",
+     "id": "ec2:forecast-lab",
+     "name": "forecast-lab",
+     "kind": "Server",
+     "from": "ec2",
+     "why": "Less than 5% busy for 9 days",
+     "amount": "70.08"
+    }
+   ]
+  },
+  "one/project/crm": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "by": "project",
+   "key": "crm",
+   "name": "crm",
+   "none": false,
+   "amount": "31.70",
+   "before": "31.10",
+   "change": "0.60",
+   "share": 7,
+   "open": "/v1/pages/one?by=project&value=crm",
+   "tools": [
+    {
+     "key": "other",
+     "name": "Other AWS services",
+     "none": false,
+     "amount": "31.70"
+    }
+   ],
+   "services": null,
+   "projects": null,
+   "owners": [
+    {
+     "key": "Sam O.",
+     "name": "Sam O.",
+     "none": false,
+     "amount": "31.70"
+    }
+   ],
+   "idle": [
+    {
+     "project": "crm",
+     "owner": "Sam O.",
+     "region": "us-east-1",
+     "from_name": "Other AWS services",
+     "id": "aws:crm-old-db",
+     "name": "crm-old-db",
+     "kind": "Database",
+     "from": "aws",
+     "why": "No one connected for 14 days",
+     "amount": "24.82"
+    }
+   ]
+  },
+  "one/project/website": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "by": "project",
+   "key": "website",
+   "name": "website",
+   "none": false,
+   "amount": "15.70",
+   "before": "15.40",
+   "change": "0.30",
+   "share": 3,
+   "open": "/v1/pages/one?by=project&value=website",
+   "tools": [
+    {
+     "key": "ec2",
+     "name": "Amazon EC2",
+     "none": false,
+     "amount": "12.60"
+    },
+    {
+     "key": "s3",
+     "name": "Amazon S3",
+     "none": false,
+     "amount": "3.10"
+    }
+   ],
+   "services": null,
+   "projects": null,
+   "owners": [
+    {
+     "key": "Data team",
+     "name": "Data team",
+     "none": false,
+     "amount": "12.60"
+    },
+    {
+     "key": "Alex M.",
+     "name": "Alex M.",
+     "none": false,
+     "amount": "3.10"
+    }
+   ],
+   "idle": []
+  },
+  "one/project/": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "by": "project",
+   "key": null,
+   "name": "No project tag",
+   "none": true,
+   "amount": "42.10",
+   "before": "39.00",
+   "change": "3.10",
+   "share": 9,
+   "open": "/v1/pages/one?by=project&none=1",
+   "tools": [
+    {
+     "key": "other",
+     "name": "Other AWS services",
+     "none": false,
+     "amount": "21.70"
+    },
+    {
+     "key": "ec2",
+     "name": "Amazon EC2",
+     "none": false,
+     "amount": "14.30"
+    },
+    {
+     "key": "s3",
+     "name": "Amazon S3",
+     "none": false,
+     "amount": "6.10"
+    }
+   ],
+   "services": null,
+   "projects": null,
+   "owners": [
+    {
+     "key": null,
+     "name": "No owner tag",
+     "none": true,
+     "amount": "40.20"
+    },
+    {
+     "key": "Alex M.",
+     "name": "Alex M.",
+     "none": false,
+     "amount": "1.90"
+    }
+   ],
+   "idle": [
+    {
+     "project": null,
+     "owner": null,
+     "region": "us-east-1",
+     "from_name": "Amazon EC2",
+     "id": "ec2:data-old-01",
+     "name": "data-old-01",
+     "kind": "Loose disk, 200 GB",
+     "from": "ec2",
+     "why": "Attached to nothing for 63 days",
+     "amount": "16.00"
+    }
+   ]
+  },
+  "where/owner": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "by": "owner",
+   "total": "474.10",
+   "before": "412.00",
+   "rows": [
+    {
+     "key": "Data team",
+     "name": "Data team",
+     "none": false,
+     "amount": "123.30",
+     "before": "90.60",
+     "change": "32.70",
+     "share": 26,
+     "open": "/v1/pages/one?by=owner&value=Data%20team"
+    },
+    {
+     "key": "Lena K.",
+     "name": "Lena K.",
+     "none": false,
+     "amount": "107.00",
+     "before": "84.00",
+     "change": "23.00",
+     "share": 23,
+     "open": "/v1/pages/one?by=owner&value=Lena%20K."
+    },
+    {
+     "key": "Sam O.",
+     "name": "Sam O.",
+     "none": false,
+     "amount": "105.20",
+     "before": "103.40",
+     "change": "1.80",
+     "share": 22,
+     "open": "/v1/pages/one?by=owner&value=Sam%20O."
+    },
+    {
+     "key": "Priya N.",
+     "name": "Priya N.",
+     "none": false,
+     "amount": "93.40",
+     "before": "92.00",
+     "change": "1.40",
+     "share": 20,
+     "open": "/v1/pages/one?by=owner&value=Priya%20N."
+    },
+    {
+     "key": "Alex M.",
+     "name": "Alex M.",
+     "none": false,
+     "amount": "5.00",
+     "before": "4.80",
+     "change": "0.20",
+     "share": 1,
+     "open": "/v1/pages/one?by=owner&value=Alex%20M."
+    },
+    {
+     "key": null,
+     "name": "No owner tag",
+     "none": true,
+     "amount": "40.20",
+     "before": "37.20",
+     "change": "3.00",
+     "share": 8,
+     "open": "/v1/pages/one?by=owner&none=1"
+    }
+   ]
+  },
+  "one/owner/Data team": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "by": "owner",
+   "key": "Data team",
+   "name": "Data team",
+   "none": false,
+   "amount": "123.30",
+   "before": "90.60",
+   "change": "32.70",
+   "share": 26,
+   "open": "/v1/pages/one?by=owner&value=Data%20team",
+   "tools": [
+    {
+     "key": "redshift",
+     "name": "Amazon Redshift",
+     "none": false,
+     "amount": "96.50"
+    },
+    {
+     "key": "s3",
+     "name": "Amazon S3",
+     "none": false,
+     "amount": "14.20"
+    },
+    {
+     "key": "ec2",
+     "name": "Amazon EC2",
+     "none": false,
+     "amount": "12.60"
+    }
+   ],
+   "services": null,
+   "projects": [
+    {
+     "key": "reports",
+     "name": "reports",
+     "none": false,
+     "amount": "110.70"
+    },
+    {
+     "key": "website",
+     "name": "website",
+     "none": false,
+     "amount": "12.60"
+    }
+   ],
+   "owners": null,
+   "idle": [
+    {
+     "project": "reports",
+     "owner": "Data team",
+     "region": "us-east-1",
+     "from_name": "Amazon S3",
+     "id": "s3:ledger-old-use1-q2w8",
+     "name": "ledger-old-use1-q2w8",
+     "kind": "Bucket, 135 GB",
+     "from": "s3",
+     "why": "Nothing read it for 140 days",
+     "amount": "3.10"
+    }
+   ]
+  },
+  "one/owner/Lena K.": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "by": "owner",
+   "key": "Lena K.",
+   "name": "Lena K.",
+   "none": false,
+   "amount": "107.00",
+   "before": "84.00",
+   "change": "23.00",
+   "share": 23,
+   "open": "/v1/pages/one?by=owner&value=Lena%20K.",
+   "tools": [
+    {
+     "key": "ec2",
+     "name": "Amazon EC2",
+     "none": false,
+     "amount": "85.40"
+    },
+    {
+     "key": "s3",
+     "name": "Amazon S3",
+     "none": false,
+     "amount": "21.60"
+    }
+   ],
+   "services": null,
+   "projects": [
+    {
+     "key": "research",
+     "name": "research",
+     "none": false,
+     "amount": "78.60"
+    },
+    {
+     "key": "reports",
+     "name": "reports",
+     "none": false,
+     "amount": "28.40"
+    }
+   ],
+   "owners": null,
+   "idle": [
+    {
+     "project": "research",
+     "owner": "Lena K.",
+     "region": "us-east-1",
+     "from_name": "Amazon EC2",
+     "id": "ec2:forecast-lab",
+     "name": "forecast-lab",
+     "kind": "Server",
+     "from": "ec2",
+     "why": "Less than 5% busy for 9 days",
+     "amount": "70.08"
+    },
+    {
+     "project": "reports",
+     "owner": "Lena K.",
+     "region": "us-east-1",
+     "from_name": "Amazon EC2",
+     "id": "ec2:export-worker",
+     "name": "export-worker",
+     "kind": "Server",
+     "from": "ec2",
+     "why": "Less than 5% busy for 12 days",
+     "amount": "15.18"
+    }
+   ]
+  },
+  "one/owner/Sam O.": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "by": "owner",
+   "key": "Sam O.",
+   "name": "Sam O.",
+   "none": false,
+   "amount": "105.20",
+   "before": "103.40",
+   "change": "1.80",
+   "share": 22,
+   "open": "/v1/pages/one?by=owner&value=Sam%20O.",
+   "tools": [
+    {
+     "key": "ec2",
+     "name": "Amazon EC2",
+     "none": false,
+     "amount": "73.50"
+    },
+    {
+     "key": "other",
+     "name": "Other AWS services",
+     "none": false,
+     "amount": "31.70"
+    }
+   ],
+   "services": null,
+   "projects": [
+    {
+     "key": "shop",
+     "name": "shop",
+     "none": false,
+     "amount": "73.50"
+    },
+    {
+     "key": "crm",
+     "name": "crm",
+     "none": false,
+     "amount": "31.70"
+    }
+   ],
+   "owners": null,
+   "idle": [
+    {
+     "project": "shop",
+     "owner": "Sam O.",
+     "region": "us-east-1",
+     "from_name": "Other AWS services",
+     "id": "aws:nat-shop-old",
+     "name": "nat-shop-old",
+     "kind": "NAT gateway",
+     "from": "aws",
+     "why": "No traffic for 32 days",
+     "amount": "32.85"
+    },
+    {
+     "project": "crm",
+     "owner": "Sam O.",
+     "region": "us-east-1",
+     "from_name": "Other AWS services",
+     "id": "aws:crm-old-db",
+     "name": "crm-old-db",
+     "kind": "Database",
+     "from": "aws",
+     "why": "No one connected for 14 days",
+     "amount": "24.82"
+    }
+   ]
+  },
+  "one/owner/Priya N.": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "by": "owner",
+   "key": "Priya N.",
+   "name": "Priya N.",
+   "none": false,
+   "amount": "93.40",
+   "before": "92.00",
+   "change": "1.40",
+   "share": 20,
+   "open": "/v1/pages/one?by=owner&value=Priya%20N.",
+   "tools": [
+    {
+     "key": "ec2",
+     "name": "Amazon EC2",
+     "none": false,
+     "amount": "61.20"
+    },
+    {
+     "key": "redshift",
+     "name": "Amazon Redshift",
+     "none": false,
+     "amount": "22.40"
+    },
+    {
+     "key": "s3",
+     "name": "Amazon S3",
+     "none": false,
+     "amount": "9.80"
+    }
+   ],
+   "services": null,
+   "projects": [
+    {
+     "key": "shop",
+     "name": "shop",
+     "none": false,
+     "amount": "93.40"
+    }
+   ],
+   "owners": null,
+   "idle": []
+  },
+  "one/owner/Alex M.": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "by": "owner",
+   "key": "Alex M.",
+   "name": "Alex M.",
+   "none": false,
+   "amount": "5.00",
+   "before": "4.80",
+   "change": "0.20",
+   "share": 1,
+   "open": "/v1/pages/one?by=owner&value=Alex%20M.",
+   "tools": [
+    {
+     "key": "s3",
+     "name": "Amazon S3",
+     "none": false,
+     "amount": "5.00"
+    }
+   ],
+   "services": null,
+   "projects": [
+    {
+     "key": "website",
+     "name": "website",
+     "none": false,
+     "amount": "3.10"
+    },
+    {
+     "key": null,
+     "name": "No project tag",
+     "none": true,
+     "amount": "1.90"
+    }
+   ],
+   "owners": null,
+   "idle": []
+  },
+  "one/owner/": {
+   "period": {
+    "start": "2026-12-01",
+    "end": "2026-12-22",
+    "before_start": "2026-11-01",
+    "before_end": "2026-11-22"
+   },
+   "by": "owner",
+   "key": null,
+   "name": "No owner tag",
+   "none": true,
+   "amount": "40.20",
+   "before": "37.20",
+   "change": "3.00",
+   "share": 8,
+   "open": "/v1/pages/one?by=owner&none=1",
+   "tools": [
+    {
+     "key": "other",
+     "name": "Other AWS services",
+     "none": false,
+     "amount": "21.70"
+    },
+    {
+     "key": "ec2",
+     "name": "Amazon EC2",
+     "none": false,
+     "amount": "14.30"
+    },
+    {
+     "key": "s3",
+     "name": "Amazon S3",
+     "none": false,
+     "amount": "4.20"
+    }
+   ],
+   "services": null,
+   "projects": [
+    {
+     "key": null,
+     "name": "No project tag",
+     "none": true,
+     "amount": "40.20"
+    }
+   ],
+   "owners": null,
+   "idle": [
+    {
+     "project": null,
+     "owner": null,
+     "region": "us-east-1",
+     "from_name": "Amazon EC2",
+     "id": "ec2:data-old-01",
+     "name": "data-old-01",
+     "kind": "Loose disk, 200 GB",
+     "from": "ec2",
+     "why": "Attached to nothing for 63 days",
+     "amount": "16.00"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,206 @@
+@import "@fontsource/geist-sans/400.css";
+@import "@fontsource/geist-sans/500.css";
+@import "@fontsource/geist-sans/600.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+@import "@fontsource/geist-mono/600.css";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "./tokens.css";
+@import "./display.css";
+@import "./print.css" print;
+@import "./contrast.css";
+@import "./states.css";
+@import "./direction.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* The top bar, and the phone's tab bar, lie over the page: what the keyboard reaches scrolls clear of them. */
+  /* The text is as large as the reader set it (text-size.js), but on a phone it stops growing where the page would be
+     narrower than 18.5rem (296 px at the usual size), the least every page is laid out for: past that, words are cut. Pinching
+     still enlarges more. 12pt is the usual 16 px, written so that the build does not turn it into the reader's size. */
+  html { font-size: min(100%, max(12pt, 5.4vw)); }
+  html { -webkit-text-size-adjust: 100%; scroll-padding: 72px 0 88px; }
+  @media (min-width: 768px) { html { scroll-padding-bottom: 16px; } }
+  body {
+    /* A plain warm page: no background wash. */
+    @apply bg-bg font-sans text-body text-fg antialiased;
+    /* A word too long for its line (an id, a digest, an address) breaks rather than running out of its box; words that
+       fit are never broken. */
+    overflow-wrap: break-word;
+  }
+  /* In a table that is too narrow a long word breaks in its cell, so the table keeps to its card and does not scroll. */
+  td { overflow-wrap: anywhere; }
+  /* A small tile's number stays whole (a number broken in two misreads); its tile is sized for it. */
+  .mini-value { overflow-wrap: normal; }
+  /* Hints in empty boxes: Tailwind's own grey is 2.5 to 1 on white. */
+  input::placeholder, textarea::placeholder { color: rgb(var(--faint)); opacity: 1; }
+  /* On a narrow screen a hint longer than its box ends in dots, not in half a word. */
+  input:placeholder-shown { text-overflow: ellipsis; }
+  /* The keyboard's ring lies 2 px outside its control. Where a control touches the edge of a box that scrolls or clips (a card's
+     rows, the phone's tab bar), it needs focus-visible:-outline-offset-2, or a side of the ring is cut off (e2e dimFocus finds these). */
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 6px; }
+  .mono, code, kbd { font-family: var(--font-mono); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@layer components {
+  /* The setting the search opened a page at: a thick frame for a moment, which does not move (shell/SettingMark.tsx). */
+  [data-found], [data-found]:focus-visible { outline: 3px solid rgb(var(--accent)); outline-offset: -3px; border-radius: 6px; }
+  /* The whole text of words trimmed with dots, shown beside them at a touch (lib/full-text.ts): a finger has no hover.
+     It takes no touch itself, so the next one anywhere puts it away. */
+  .full-text-tip {
+    @apply fixed z-[70] rounded-control border border-line-2 bg-panel px-3 py-2 text-[13px] leading-snug text-fg;
+    left: 8px; top: 8px;
+    max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); overflow: hidden;
+    overflow-wrap: anywhere; white-space: pre-line; pointer-events: none;
+    box-shadow: var(--shadow);
+  }
+  /* An iPhone answers a finger resting on a link with its own preview, over the note, and tells the page nothing it could stop. */
+  nav a.touch-44 { -webkit-touch-callout: none; }
+  /* The rest of a long card (blocks/fold.tsx): away on a screen until asked for, whole on paper. */
+  @media screen { .folded { display: none !important; } }
+  /* The pulsing green Live dot. It pulses only when the reader has not asked for less motion; still, the word Live beside
+     it says the same. */
+  .live-dot {
+    @apply inline-block size-2 rounded-full bg-ok;
+    box-shadow: 0 0 0 0 rgb(var(--ok-solid) / .6);
+  }
+  @media (prefers-reduced-motion: no-preference) { .live-dot { animation: live-pulse 2s infinite; } }
+  @keyframes live-pulse { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+  /* Page titles and big readouts: the serif (Newsreader), one weight on every page. */
+  .page-title { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.01em; }
+  .readout { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; }
+  /* Card titles: small uppercase labels. */
+  /* A tool's long words (an unbroken name or address) wrap inside their card instead of running out of it. */
+  .page-title, .readout, .card-label { overflow-wrap: anywhere; }
+  /* A unit follows its number with no space, so to the browser both are one word, and on a phone it broke inside the unit
+     ("c" / "ubic metres"). This mark, with no width, lets the line end between them. */
+  :is(.readout, .mini-value) > span:not(.whole-num)::before { content: "\200B"; }
+  /* A big number (ui/said.tsx, BigNumber) is as large as its card says, or as its box has room for: a letter of the serif is some
+     half as wide as it is high. */
+  .num-room { container-type: inline-size; }
+  .whole-num { white-space: nowrap; font-size: min(1em, calc(100cqi / (var(--letters) * .56))); }
+  .card-label { font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: rgb(var(--muted)); }
+}
+
+/* The dot of a state that is on its way (a list with columns); still for people who ask for less motion, the word says it. */
+@media (prefers-reduced-motion: no-preference) { .state-moving { animation: state-moving 1s infinite alternate; } }
+@keyframes state-moving { to { opacity: .3; } }
+
+/* A table header sorts its rows. A folded table hides its head on sight
+   below 1024 px, so there the words stay plain for the screen reader and the button is not reachable by Tab. */
+.sort-plain { display: none; }
+
+/* A table whose rows fold to cards below 1024 px (a phone, a tablet beside the menu): title and button on the first line, then one line per cell, its label in front. */
+@media (max-width: 1023px) {
+  .fold-table, .fold-table tbody { display: block; }
+  .fold-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fold-table .sort-button { display: none; }
+  .fold-table .sort-plain { display: inline; }
+  .fold-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 12px 18px; }
+  .fold-table tbody td { grid-column: 1 / -1; display: flex; gap: 12px; padding: 0; text-align: inherit; overflow-wrap: anywhere; }
+  .fold-table tbody td:first-child { grid-column: 1; }
+  .fold-table tbody td:last-child { grid-column: 2; grid-row: 1; }
+  .fold-table tbody td.fold-side { grid-column: 2; grid-row: 1; align-self: start; }
+  /* A state with a line of its own: under it, not beside it, so the name keeps its room. */
+  .list-table tbody td.fold-side:has(> :nth-child(2)) { flex-direction: column; align-items: flex-end; gap: 0; max-width: 50vw; text-align: end; white-space: normal; }
+  /* A last column that is a value, beside a state: the state has the corner, so the value gets a line like the others. */
+  .fold-table tbody tr:has(> .fold-side) > td:last-child[data-label] { grid-column: 1 / -1; grid-row: auto; }
+  /* A list whose rows have no buttons ends in a value: that one has its own line too. */
+  .list-table tbody td[data-label]:last-child:not(.fold-side) { grid-column: 1 / -1; grid-row: auto; }
+  /* An amount with its bar and grey words under it is too wide to stand beside a name. */
+  .list-table tbody td.fold-line { display: block; grid-column: 1 / -1; grid-row: auto; text-align: start; }
+  .fold-table tbody td.fold-acts { grid-column: 1 / -1; grid-row: auto; margin-top: 8px; }
+  /* A sentence or two: its label over it, and the whole width. */
+  .list-table .fold-table tbody td.fold-long[data-label], .fold-table.fold-table tbody td.fold-long[data-label] { display: block; text-align: start; }
+  .fold-table tbody td.fold-long[data-label]::before { display: block; }
+  .fold-table tbody td:empty { display: none; }
+  .fold-table tbody td[data-label]::before { content: attr(data-label); flex: 0 0 104px; font: 400 12px/1.6 var(--font-sans); color: rgb(var(--muted)); }
+}
+
+/* A tool's list with columns: less room between the columns, so that more of them fit. */
+@media (min-width: 1024px) {
+  .list-table :is(thead th, tbody td) { padding-inline: 8px; }
+  .list-table :is(thead th, tbody td):first-child { padding-inline-start: 18px; }
+  .list-table :is(thead th, tbody td):last-child { padding-inline-end: 14px; }
+  /* Only the sorted column has its arrow: the others' took the room of a whole column. */
+  .list-table th:not([aria-sort]) .sort-button > span { display: none; }
+}
+
+/* A tool's list on a phone: no card round the whole, each row is one, with its values at the right. */
+@media (max-width: 767px) {
+  .list-cards { overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .list-cards > * { padding-inline: 0; }
+  .list-cards > :first-child { padding-top: 0; }
+  .list-cards label:has(> input[type="search"]) { background: rgb(var(--panel)); }
+  .list-cards > [role="status"] { margin-inline: 0; padding-inline: 16px; }
+  .list-cards .fold-table tbody tr, .list-cards > ul > li {
+    margin-bottom: 10px; border: 1px solid rgb(var(--line)); border-radius: var(--radius-card); background: rgb(var(--panel)); box-shadow: var(--shadow);
+  }
+  .list-cards > ul > li { overflow: hidden; }
+  .list-cards > ul > li[data-testid="day-head"] { margin-bottom: 6px; padding: 6px 2px 0; border: 0; background: none; box-shadow: none; }
+  .list-cards > ul > li[data-from] { border-color: rgb(var(--accent)); background: rgb(var(--accent-soft)); }
+  .list-cards .fold-table tbody tr { padding: 14px 16px; }
+  .list-cards .fold-table tbody td[data-label] { justify-content: space-between; text-align: end; }
+  .list-cards .fold-table tbody td[data-label]::before { flex: 0 0 auto; }
+  .list-cards > [data-testid="list-foot"] { border-top: 0; padding-block: 4px 0; }
+}
+
+/* In a low window (a computer at 200% zoom, or large text) the card at the menu's foot would leave a few entries to
+   scroll through, so the whole menu scrolls as one. */
+@media (max-height: 640px) {
+  .side-menu { overflow-y: auto; }
+  .side-menu-list { flex: 1 0 auto; overflow: visible; }
+}
+
+/* A row of small board cards on a narrow screen: numbers sit side by side, a list or chart takes the whole line. */
+@media (max-width: 1023px) {
+  .board-small > :not(.board-stat):not(.board-tile) { grid-column: 1 / -1; }
+}
+
+/* The 24-hour timeline's idle time: hatched, so busy bars read at a glance (no fill colour of its own). */
+.tl-idle {
+  background-image: repeating-linear-gradient(135deg, rgb(var(--line-2) / 0.55) 0 1px, transparent 1px 6px);
+  background-color: rgb(var(--panel-2) / 0.5);
+}
+
+/* A control switched off: a grey fill and quieter words, still 4.5 to 1, never faded.
+   Written after the utilities and stronger than them, so it holds for every control whatever its own colours. */
+:root :is(button, select, textarea, input):disabled, :root button[aria-disabled="true"], :root label:has(> input:disabled) {
+  opacity: 1; color: rgb(var(--faint)); background-color: rgb(var(--panel-2));
+}
+:root :is(button:disabled, label:has(> input:disabled)) :is(.text-accent, .text-warn) { color: inherit; }
+/* The mark "Suggested" on such a control has a blue ground, on which these looks' faint words are under 4.5 to 1. */
+:root:is([data-theme="slate"], [data-theme="dark"], [data-theme="dim"], [data-theme="midnight"]) :is(button:disabled, label:has(> input:disabled)) .bg-accent-soft.text-accent { color: rgb(var(--muted)); }
+
+/* A page that could not be read again: what it last showed stays, but nothing on it spins as if it were still moving. */
+[data-unread] :is(.animate-spin, .state-moving) { animation: none; }
+
+/* On a touch screen everything to tap is at least 44 by 44 px: every button, folded
+   heading, list to pick from and menu entry by itself, a box to tick with its words, and a link that is not part of a
+   sentence by the class touch-44. Written after the utilities, as a control's own smaller size must not win here.
+   .tap-own is for the one control that cannot be that big, a bar of the 24-hour timeline: its lane takes the tap. */
+@media (pointer: coarse) {
+  .touch-44.touch-44, button:not(.tap-own), select:not(.tap-own), [role="menuitemcheckbox"]:not(.tap-own) { min-width: 44px; min-height: 44px; }
+  summary { min-height: 44px; padding-block: 13px; }
+  label:has(> input[type="checkbox"], > input[type="radio"]) { min-height: 44px; }
+  /* An iPhone zooms the page in on a box or list whose words are under 16 px when it is tapped, and does not zoom back out. So on a touch screen the words in every box to type in and every list to pick
+     from are 16 px, whatever size the box asks for itself; with a mouse they stay as drawn. */
+  :root :is(input, textarea, select) { font-size: 16px; }
+}
+
+/* Home, a tool's big number: what stands under it wraps, one word without end too, or it made Home itself wider than the screen
+   and pushed every other tool's card out of sight. */
+.hero-num, .hero-num + div { max-width: 100%; overflow-wrap: anywhere; }
+div:has(> .hero-num) { min-width: 0; }
+
+/* While the console does not answer (shell/AwayBar.tsx) its line stands at the top: an open card leaves room for it, so its title and
+   its buttons stay in sight. Not on a screen so low that nothing of the card would be left. */
+@media (min-height: 520px) {
+  html[data-away] .print-card[role="dialog"] { max-height: calc(100dvh - 13.5rem); }
+}

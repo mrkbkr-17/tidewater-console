@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.venv/
+build/
+dist/
+*.egg-info/
+web/node_modules/
+web/dist/
+web/e2e/test-results/
+web/e2e/tool-shots/
+web/e2e/playwright-report/
+# Secrets and local settings: never saved.
+.env
+.env.*
+*.key
+*.pem
+web/coverage/
+freshinstall/check/node_modules/
+freshinstall/check/report/
+# Crash files of the test browser (core.<number>), large and never wanted.
+core.*

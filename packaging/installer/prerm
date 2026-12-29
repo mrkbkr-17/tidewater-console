@@ -1,0 +1,5 @@
+
+# The install helper takes no request once the console goes. On an upgrade it stays: it may be what runs the upgrade.
+if [ "$1" = remove ] && [ -d /run/systemd/system ]; then
+    deb-systemd-invoke stop tidewater-installer.socket >/dev/null 2>&1 || true
+fi

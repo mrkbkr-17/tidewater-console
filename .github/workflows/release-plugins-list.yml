@@ -1,0 +1,24 @@
+# On each console release: check the list of released tools and attach it as plugins.json, the file every
+# console fetches once a day (tidewater_console/catalog.py). Releasing a tool = its line in catalog.json + a release.
+name: release-plugins-list
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the list the same way the console does
+        run: python3 -c "import json,sys; sys.path.insert(0,'.'); from tidewater_console import catalog; print(len(catalog.parse(json.load(open('tidewater_console/catalog.json')))), 'tools')"
+      - name: Attach it to the release as plugins.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          cp tidewater_console/catalog.json plugins.json
+          gh release upload "$TAG" plugins.json --clobber --repo "$GITHUB_REPOSITORY"

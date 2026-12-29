@@ -1,0 +1,123 @@
+# On a version tag (vX.Y.Z): build the console's release image and attach it, with its sha256, to a GitHub pre-release.
+# A pre-release is not the repository's latest, so consoles keep reading the last published list of sets until this
+# one has passed the gates and release-set.yml publishes it. The tag must match both places that hold the version.
+# The Debian packages (docs/apt.md) are added to it when the repository has the KIT_READ_TOKEN secret (the toolkit is private). They
+# also need the PRIVATE_NAMES secret: the list scripts/shipped_names.py looks for in each package, one name per line.
+name: image-release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The tag matches the version
+        id: version
+        run: |
+          v=$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
+          test "v$v" = "$GITHUB_REF_NAME"
+          grep -qx "__version__ = \"$v\"" tidewater_console/__init__.py
+          if ! grep -qxE 'TRY=("")?' scripts/deb.sh; then
+            echo "::error title=A test build::TRY in scripts/deb.sh is not empty, so the packages would be a test build. Empty it, then tag again."
+            exit 1
+          fi
+          python3 scripts/licence_owner.py LICENSE
+          echo "v=$v" >> "$GITHUB_OUTPUT"
+      # Nothing is written when the secret is not set: the toolkit is then public, or the build says that it can't be read.
+      - name: Access to the private toolkit, for the image's build only
+        env:
+          KIT_READ_TOKEN: ${{ secrets.KIT_READ_TOKEN }}
+        run: |
+          touch "$RUNNER_TEMP/gitconfig"
+          if [ -n "$KIT_READ_TOKEN" ]; then
+            kit=github.com/$GITHUB_REPOSITORY_OWNER/tidewater-toolkit.git
+            git config --file "$RUNNER_TEMP/gitconfig" "url.https://x-access-token:${KIT_READ_TOKEN}@$kit.insteadOf" "https://$kit"
+          fi
+      - name: Build the image and its release file
+        env:
+          V: ${{ steps.version.outputs.v }}
+        run: |
+          docker build --secret "id=gitconfig,src=$RUNNER_TEMP/gitconfig" -t "tidewater-console:$V" .
+          mkdir out
+          docker save "tidewater-console:$V" -o "out/tidewater-console-$V-image.tar"
+          (cd out && sha256sum "tidewater-console-$V-image.tar" > "tidewater-console-$V-image.tar.sha256")
+      - name: The pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.version.outputs.v }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" out/* --verify-tag --prerelease --repo "$GITHUB_REPOSITORY" \
+            --title "Tidewater console $V" --notes "Release image. See CHANGELOG.md."
+  debs:
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Access to the private toolkit
+        id: kit
+        env:
+          KIT_READ_TOKEN: ${{ secrets.KIT_READ_TOKEN }}
+        run: |
+          if [ -n "$KIT_READ_TOKEN" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "::warning title=No Debian packages::The KIT_READ_TOKEN secret is not set on this repository."; fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.kit.outputs.ok == 'true'
+        with:
+          path: console
+          persist-credentials: false
+      - name: The toolkit commit pyproject.toml names
+        if: steps.kit.outputs.ok == 'true'
+        id: rev
+        run: |
+          rev=$(sed -n 's/^tidewater-toolkit = { .*rev = "\([^"]*\)" }.*/\1/p' console/pyproject.toml)
+          if ! [[ "$rev" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error title=No toolkit commit::pyproject.toml does not name one full toolkit commit. No Debian package was built."
+            exit 1
+          fi
+          echo "rev=$rev" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.kit.outputs.ok == 'true'
+        with:
+          repository: ${{ github.repository_owner }}/tidewater-toolkit
+          token: ${{ secrets.KIT_READ_TOKEN }}
+          ref: ${{ steps.rev.outputs.rev }}
+          path: kit
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        if: steps.kit.outputs.ok == 'true'
+        with:
+          python-version: "3.13"
+      - name: nfpm, checked, and lintian
+        if: steps.kit.outputs.ok == 'true'
+        run: |
+          curl -sSfLo nfpm.tar.gz https://github.com/goreleaser/nfpm/releases/download/v2.49.2/nfpm_2.49.2_Linux_x86_64.tar.gz
+          echo "494554fc9105c0bcea5c5e8e6cb9b4ac155ff5b22f27501c9e9e8d8803ca1c15  nfpm.tar.gz" | sha256sum -c
+          tar xzf nfpm.tar.gz nfpm
+          sudo apt-get update -qq && sudo apt-get install -y -qq lintian
+      - name: The list of private names
+        if: steps.kit.outputs.ok == 'true'
+        env:
+          PRIVATE_NAMES: ${{ secrets.PRIVATE_NAMES }}
+        run: |
+          if [ -z "$PRIVATE_NAMES" ]; then
+            echo "::error title=No list of private names::The PRIVATE_NAMES secret is not set, so the packages can't be checked for them. No Debian package was built."
+            exit 1
+          fi
+          printf '%s\n' "$PRIVATE_NAMES" > "$RUNNER_TEMP/private-names.txt"
+      - name: Build, check and attach
+        if: steps.kit.outputs.ok == 'true'
+        env:
+          TIDEWATER_PRIVATE_NAMES: ${{ runner.temp }}/private-names.txt
+          GH_TOKEN: ${{ github.token }}
+          NFPM: ${{ github.workspace }}/nfpm
+          TIDEWATER_TOOLKIT: ${{ github.workspace }}/kit
+        run: |
+          console/scripts/deb.sh
+          cd console/dist/deb
+          uvx --quiet --from "$TIDEWATER_TOOLKIT" tw-deb check *.deb
+          for f in *.deb; do sha256sum "$f" > "$f.sha256"; done
+          gh release upload "$GITHUB_REF_NAME" *.deb *.deb.sha256 --repo "$GITHUB_REPOSITORY"

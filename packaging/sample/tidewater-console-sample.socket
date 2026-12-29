@@ -1,0 +1,13 @@
+# The sample copy of the console (README.md beside this file). systemd listens here and starts the sample console at the
+# first connection; the console stops itself when nobody uses it, and this socket stays.
+[Unit]
+Description=Tidewater sample console: starts when someone opens it
+
+[Socket]
+ListenStream=21190
+BindIPv6Only=both
+# Who can open it: whoever can reach this machine, as with the real console (most installs have no screen of their
+# own). One line to change: with ListenStream=127.0.0.1:21190 it is this machine only.
+
+[Install]
+WantedBy=sockets.target

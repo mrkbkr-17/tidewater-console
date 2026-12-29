@@ -1,0 +1,44 @@
+/* On paper and in a saved PDF. Imported for print only (index.css). What a page says
+   stays: its title, cards, charts, tables and the sample banner. What only works on a screen goes: the menu, the top bar,
+   page tabs, buttons that do something, messages that come and go. Always the light look: the dark looks in tokens.css
+   are for screens only. */
+
+@page { margin: 12mm; }
+
+/* White paper, dark words, whatever a buyer's own theme file says. */
+:root {
+  --bg: 255 255 255 !important; --panel: 255 255 255 !important; --panel-2: 239 238 233 !important;
+  --line: 211 208 199 !important; --line-2: 190 187 178 !important;
+  --fg: 22 23 26 !important; --muted: 80 82 90 !important; --faint: 100 102 110 !important;
+  --shadow: none !important; color-scheme: light !important;
+}
+
+/* Bars, dots and the banner are drawn with fills, which browsers leave out on paper unless told. */
+*, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; animation: none !important; transition: none !important; }
+
+/* An open pop-up locks the page's scrolling, which would cut the print after one sheet. */
+html, body { height: auto !important; overflow: visible !important; }
+body { margin: 0 !important; }
+.min-h-screen { min-height: 0 !important; }
+
+.no-print, body > [data-radix-popper-content-wrapper] { display: none !important; }
+.print-page { padding: 0 !important; }
+#content { max-width: none !important; padding: 16px 0 0 !important; }
+.sample-banner { border: 1px solid rgb(var(--info) / .4) !important; border-radius: 8px; }
+
+/* With a pop-up card open, the card is what is printed: whole, in the flow of the paper, under the sample banner. */
+body:has(> .print-card) #content { display: none !important; }
+.print-card { position: static !important; transform: none !important; display: block !important; width: auto !important; max-width: none !important;
+  max-height: none !important; overflow: visible !important; margin-top: 16px; break-inside: auto !important; }
+.print-card-foot { padding: 0 !important; border: 0 !important; }
+
+/* Nothing can be scrolled or pointed at on paper: boxes open up, and shortened words are written out
+   (but a name beside a chart's fixed row, .print-dots, which would run into the next one). */
+.overflow-auto, .overflow-x-auto, .overflow-y-auto { overflow: visible !important; max-height: none !important; }
+pre, code { white-space: pre-wrap !important; overflow-wrap: anywhere !important; }
+.truncate:not(.print-dots) { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; }
+
+/* A card, a row or a chart stays on one sheet when it fits on one; a title stays with what it names. */
+.rounded-card, .rounded-tile, tr, li, svg, dl > div { break-inside: avoid; }
+h1, h2, h3, .card-label, .page-head, .print-keep { break-after: avoid; }
+p { orphans: 2; widows: 2; }

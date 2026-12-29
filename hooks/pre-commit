@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# The quick check before a save (CLAUDE.md): it builds, and no private details or secrets. No tests; those run before a release.
+# Turned on once with: git config core.hooksPath hooks
+set -euo pipefail
+exec "$(git rev-parse --show-toplevel)/scripts/check.sh" --quick

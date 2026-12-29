@@ -1,0 +1,387 @@
+{
+  "api": "end-user",
+  "version": 1,
+  "base": "/api/end-user/v1",
+  "about": [
+    "What the app of End user services (tidewater-end-user-services) and the console's server side say to each other. This file is the one description of it; tests/test_end_user_api.py holds the server to it.",
+    "Within version 1 only additions are made: a new call, a new field in an answer. The app leaves out what it doesn't know. Anything else is version 2, beside this one.",
+    "No address here names a computer. The app reads the console's address from its own settings, so that it can run on another computer later."
+  ],
+  "proof": {
+    "app": {
+      "header": "X-Tidewater-App",
+      "value": "v1-app.<payload>.<signature>",
+      "payload": "base64url (without =) of the JSON {\"sub\": \"tidewater-end-user-services\", \"aud\": \"tidewater-console\", \"iat\": now, \"exp\": at most 120 seconds after iat}",
+      "signature": "base64url (without =) of the HMAC-SHA256 over \"v1-app.<payload>\", with the text of the key file, its ends trimmed, as the key",
+      "key_file": "a file only its owner can read, with at least 32 characters. The console finds its own copy through token_file in end-user-app.json. The key itself is never sent.",
+      "when": "on every call"
+    },
+    "person": {
+      "header": "X-Tidewater-Pass",
+      "value": "made by the console from the person's sign-in. The console puts it on each request it passes on to the app; the app sends it back, unchanged, on the calls it makes for that request.",
+      "seconds": 120,
+      "rules": [
+        "The app never says who a person is. A name, an ID or a cookie it sends counts for nothing.",
+        "Without a sign-in the console sends no pass: the app then shows its sign-in page.",
+        "The pass stops working when the person signs out or their sign-in ends. It is never kept, logged or sent to the browser."
+      ],
+      "when": "on every call whose person is \"pass\""
+    }
+  },
+  "calls": [
+    {
+      "method": "GET",
+      "path": "/sign-in-page",
+      "does": "What the sign-in page needs, before anybody is known.",
+      "person": "nobody",
+      "also_while_off": true,
+      "answer": {
+        "on": "true or false: End user services is on",
+        "help": "who to ask, \"\" when nobody was named",
+        "start": "the address of the button Sign in with AWS, on the same address the page is on; add ?next=",
+        "console": "the address of the console's own sign-in, for admins"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/me",
+      "does": "Who is signed in. Also for the console's admin account, whom AWS does not know.",
+      "person": "pass",
+      "answer": {
+        "name": "text",
+        "username": "their sign-in name in AWS, or null",
+        "state": "ok; no_username: AWS sent no sign-in name; owner: signed in with the console's admin account, so the sign-in page asks for AWS; unknown",
+        "console": "true when they may open the console too"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/sign-out",
+      "does": "Ends the person's sign-in. The console removes its own cookies from the browser.",
+      "person": "pass",
+      "also_while_off": true,
+      "body": {},
+      "answer": {
+        "signed_out": "true",
+        "next": "where the browser goes now: a whole address at AWS, or one on this same address"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/page",
+      "does": "What an admin chose for everyone's page. Only plug-ins that are on are named.",
+      "person": "pass",
+      "answer": {
+        "help": "who to ask, or \"\"",
+        "message": "the line at the top, or \"\"",
+        "ask": "list of names who give access, when no help was named",
+        "plugins": "list of {id, name, line, switches: {<key>: true or false}}; id is the kind of the rows in can-use"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/can-use",
+      "does": "What the person can use in AWS, from each tool that says.",
+      "person": "pass",
+      "query": {
+        "again": "1: ask AWS again (Refresh)"
+      },
+      "answer": {
+        "person": "{state, username, no_groups?}",
+        "tools": "list of {answer: {state, rows, kinds?, ...}, id?, name?} (docs/console-plugins.md, section 5, \"End user services\")",
+        "not_answering": "list of {id?, name?, message?}, one for each tool that did not answer"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/kept",
+      "does": "The person's own pins and last folders.",
+      "person": "pass",
+      "answer": {
+        "pins": "list of \"<kind>/<key>\", at most 50",
+        "folders": "list of {bucket, prefix}, the last 3"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/kept/pin",
+      "does": "Pins something, or takes the pin away.",
+      "person": "pass",
+      "body": {
+        "pin": "<kind>/<key>",
+        "on": "true or false"
+      },
+      "answer": {
+        "pins": "list of \"<kind>/<key>\", at most 50",
+        "folders": "list of {bucket, prefix}, the last 3"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/kept/folder",
+      "does": "A folder they opened now.",
+      "person": "pass",
+      "plugin": "bucket",
+      "body": {
+        "bucket": "text",
+        "prefix": "\"\" or ending in /"
+      },
+      "answer": {
+        "pins": "list of \"<kind>/<key>\", at most 50",
+        "folders": "list of {bucket, prefix}, the last 3"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/kept/clear",
+      "does": "Forgets the folders.",
+      "person": "pass",
+      "body": {},
+      "answer": {
+        "pins": "list of \"<kind>/<key>\", at most 50",
+        "folders": "list of {bucket, prefix}, the last 3"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/buckets/{bucket}/files",
+      "does": "One folder of a bucket, or the sign-in to AWS it needs first.",
+      "person": "pass",
+      "plugin": "bucket",
+      "query": {
+        "prefix": "the folder",
+        "...": "what the page itself names for its next part"
+      },
+      "answer": {
+        "kind": "files",
+        "...": "the S3 tool's page as it is (docs/console-plugins.md, section 4, \"Files\")"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/files/download",
+      "does": "A link to one file. The browser opens it at AWS; the file never passes through Tidewater.",
+      "person": "pass",
+      "plugin": "bucket",
+      "switch": "download",
+      "body": {
+        "...": "as the files page says"
+      },
+      "answer": {
+        "status": "text: what became of it",
+        "...": "the rest is the S3 tool's answer as it is (docs/console-plugins.md, section 4, \"Files\")"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/files/upload/start",
+      "does": "Starts an upload, or carries on with one.",
+      "person": "pass",
+      "plugin": "bucket",
+      "switch": "upload",
+      "body": {
+        "...": "as the files page says"
+      },
+      "answer": {
+        "status": "text: what became of it",
+        "...": "the rest is the S3 tool's answer as it is (docs/console-plugins.md, section 4, \"Files\")"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/files/upload/part",
+      "does": "One piece of a file: the bytes as they are, at most 8 MB, sent as application/octet-stream.",
+      "person": "pass",
+      "plugin": "bucket",
+      "switch": "upload",
+      "query": {
+        "bucket": "text",
+        "key": "text",
+        "region": "text",
+        "upload": "text",
+        "part": "number"
+      },
+      "headers": {
+        "X-Tidewater-Sha256": "optional: base64 of the piece's SHA-256"
+      },
+      "answer": {
+        "status": "text: what became of it",
+        "...": "the rest is the S3 tool's answer as it is (docs/console-plugins.md, section 4, \"Files\")"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/files/upload/finish",
+      "does": "All pieces are there.",
+      "person": "pass",
+      "plugin": "bucket",
+      "switch": "upload",
+      "body": {
+        "...": "as the files page says"
+      },
+      "answer": {
+        "status": "text: what became of it",
+        "...": "the rest is the S3 tool's answer as it is (docs/console-plugins.md, section 4, \"Files\")"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/files/upload/stop",
+      "does": "Clears the pieces of an upload. Also when an admin has just switched uploads off.",
+      "person": "pass",
+      "plugin": "bucket",
+      "body": {
+        "...": "as the files page says"
+      },
+      "answer": {
+        "status": "text: what became of it",
+        "...": "the rest is the S3 tool's answer as it is (docs/console-plugins.md, section 4, \"Files\")"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/aws-sign-in",
+      "does": "Where the person's own sign-in to AWS for files stands.",
+      "person": "pass",
+      "plugin": "bucket",
+      "answer": {
+        "state": "out, code, role, in, ended or refused",
+        "...": "with code: code and link; with role: roles; see tidewater_console/plugins/files_signin.py"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/aws-sign-in",
+      "does": "A new code to allow at AWS.",
+      "person": "pass",
+      "plugin": "bucket",
+      "body": {
+        "change": "optional, true: Change role",
+        "another": "optional, true: Use another role"
+      },
+      "answer": {
+        "state": "out, code, role, in, ended or refused",
+        "...": "with code: code and link; with role: roles; see tidewater_console/plugins/files_signin.py"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/aws-sign-in/role",
+      "does": "Picks one of the roles AWS named.",
+      "person": "pass",
+      "plugin": "bucket",
+      "body": {
+        "role": "text",
+        "keep": "optional, true or false: use it next time too"
+      },
+      "answer": {
+        "state": "out, code, role, in, ended or refused",
+        "...": "with code: code and link; with role: roles; see tidewater_console/plugins/files_signin.py"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/aws-sign-in/keep",
+      "does": "Keeps the role there was.",
+      "person": "pass",
+      "plugin": "bucket",
+      "body": {},
+      "answer": {
+        "state": "out, code, role, in, ended or refused",
+        "...": "with code: code and link; with role: roles; see tidewater_console/plugins/files_signin.py"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/aws-sign-in/end",
+      "does": "Signs out of AWS for files.",
+      "person": "pass",
+      "plugin": "bucket",
+      "body": {},
+      "answer": {
+        "state": "out, code, role, in, ended or refused",
+        "...": "with code: code and link; with role: roles; see tidewater_console/plugins/files_signin.py"
+      }
+    }
+  ],
+  "errors": {
+    "shape": {
+      "error": "plain words the page can show",
+      "reason": "one of the words below, when the API itself refused",
+      "why": "for files: aws-sign-in, other-sign-in, upload-gone or uploads-full",
+      "next": "what to do, optional",
+      "fields": "{field: words}, optional",
+      "details": "the technical part, optional"
+    },
+    "reasons": {
+      "app-key": {
+        "status": 401,
+        "means": "The call did not prove that it comes from the app. Not the person's fault: don't send them to sign in."
+      },
+      "sign-in": {
+        "status": 401,
+        "means": "No pass, or it is over, or the person is in neither group any more. Show the sign-in page."
+      },
+      "turned-off": {
+        "status": 403,
+        "means": "End user services is off."
+      },
+      "aws-name": {
+        "status": 403,
+        "means": "The person is signed in with the console's admin account, which AWS does not know."
+      },
+      "switched-off": {
+        "status": 403,
+        "means": "An admin turned this plug-in or this button off."
+      },
+      "no-call": {
+        "status": 404,
+        "means": "There is no such call in this version."
+      }
+    },
+    "other": "413 too large, 415 and 422 the body could not be used, 429 busy (Retry-After says when), 502 a tool did not answer. The server checks switch, groups, plug-in and button again on every call, whatever the page showed."
+  },
+  "app": {
+    "registration": "end-user-app.json beside the console's folder plugins.d, written by the app's package: {\"id\": \"end-user-services\", \"base_url\": \"http://127.0.0.1:<port>\", \"token_file\": \"...\", \"account\": \"tidewater-...\"}. account: the user the app runs as. Without the file the console draws the pages itself, as before.",
+    "says": {
+      "method": "GET",
+      "path": "/app.json",
+      "answer": {
+        "id": "tidewater-end-user-services",
+        "version": "the app's version",
+        "api": "list of the versions of this API it can use, such as [1]"
+      },
+      "note": "Asked by the console without a pass. An app that doesn't name version 1 counts as too old."
+    },
+    "passed_on": {
+      "address": "/end-user-services and everything under it, with the same path and query. /app/end-user-services/... leads to /end-user-services/...",
+      "upload_part": "PUT /end-user-services/files/upload/part is the one address of the app that takes a piece of up to 8 MB. Every other body is at most 1 MB.",
+      "request_headers": [
+        "accept",
+        "accept-language",
+        "content-type",
+        "if-none-match",
+        "user-agent",
+        "x-tidewater-once",
+        "x-tidewater-sha256"
+      ],
+      "answer_headers": [
+        "cache-control",
+        "content-disposition",
+        "content-language",
+        "content-type",
+        "etag",
+        "last-modified",
+        "location",
+        "retry-after",
+        "vary"
+      ],
+      "rules": [
+        "The app gets no cookie and can set none. Its location may only be a path on the same address, starting with one /.",
+        "A change (anything but GET, HEAD and OPTIONS) is refused before it reaches the app, unless it came from a page on this same address.",
+        "The console puts its own rule on every page: no script and no style written into a page, only files under the app's own address.",
+        "The sign-in goes through the console. After it the browser comes back to next; send the page's address there with /app before it, such as /app/end-user-services/files/my-bucket."
+      ]
+    }
+  }
+}

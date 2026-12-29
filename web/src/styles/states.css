@@ -1,0 +1,45 @@
+/* How a state is drawn, in one place: a message or a pill is a plain card, never a tinted one,
+   with a bar or a dot in the state's solid colour. The classes bg-ok-soft, bg-warn-soft, bg-crit-soft and bg-info-soft say which. */
+
+.bg-ok-soft { --state: var(--ok-solid); }
+.bg-warn-soft { --state: var(--warn-solid); }
+.bg-crit-soft { --state: var(--crit-solid); }
+.bg-info-soft { --state: var(--info); }
+
+/* A message: a thin line round it and a bar where it starts. */
+:is(.bg-ok-soft, .bg-warn-soft, .bg-crit-soft, .bg-info-soft):not(span, mark, tr, li, .rounded-full, .inline-flex, .border-dashed) {
+  border: 1px solid rgb(var(--line)); border-inline-start: 4px solid rgb(var(--state));
+}
+/* A row of a list keeps its own lines. */
+:is(tr, li):is(.bg-ok-soft, .bg-warn-soft, .bg-crit-soft, .bg-info-soft) { box-shadow: inset 4px 0 0 rgb(var(--state)); }
+:root[dir="rtl"] :is(tr, li):is(.bg-ok-soft, .bg-warn-soft, .bg-crit-soft, .bg-info-soft) { box-shadow: inset -4px 0 0 rgb(var(--state)); }
+
+/* A pill: a line round it and a dot, unless it draws its own. A round mark with a tick or a number in it (size-*) is no pill. */
+:is(span, .rounded-full, .inline-flex):is(.bg-ok-soft, .bg-warn-soft, .bg-crit-soft, .bg-info-soft):not([class*="size-"], .border-dashed) { box-shadow: inset 0 0 0 1px rgb(var(--line-2)); }
+:is(span, .rounded-full, .inline-flex):is(.bg-ok-soft, .bg-warn-soft, .bg-crit-soft, .bg-info-soft).border:not([class*="size-"], .border-dashed) { box-shadow: none; border-color: rgb(var(--line-2)); }
+:is(span, .rounded-full, .inline-flex):is(.bg-ok-soft, .bg-warn-soft, .bg-crit-soft, .bg-info-soft):not([class*="size-"], .border-dashed, :has(> [aria-hidden]))::before {
+  content: ""; display: inline-block; flex: none; width: 6px; height: 6px; margin-inline-end: 5px; border-radius: 50%; vertical-align: 1px; background: rgb(var(--state));
+}
+[class*="size-"]:is(.bg-ok-soft, .bg-warn-soft, .bg-crit-soft):not(.border) { box-shadow: inset 0 0 0 1px rgb(var(--state)); }
+
+/* The edge of a text field, also where the box round a search field draws it. */
+:is(input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"]), select, textarea).border:not(.border-crit, :focus, :disabled),
+.border:has(> input.bg-transparent):not(:focus-within) { border-color: rgb(var(--field)); }
+
+/* Color-blind safe: a circle, a triangle and a square for the three states. Its yellow is pale on white, so it has a darker
+   outline, and stripes where it fills a bar. */
+@media screen {
+  [data-theme="color-safe"] .rounded-full[class*="size-"]:is(.bg-warn, [style*="--warn-solid"]),
+  [data-theme="color-safe"] :is(span, .rounded-full, .inline-flex).bg-warn-soft:not([class*="size-"])::before {
+    min-width: 10px; min-height: 9px; border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    background: linear-gradient(to bottom right, transparent 50%, rgb(var(--warn-solid)) 51%) 28.6% 69% / 30% 58% no-repeat,
+      linear-gradient(to bottom left, transparent 50%, rgb(var(--warn-solid)) 51%) 71.4% 69% / 30% 58% no-repeat, rgb(var(--warn)) !important;
+  }
+  [data-theme="color-safe"] .rounded-full[class*="size-"]:is(.bg-crit, [style*="--crit-solid"]),
+  [data-theme="color-safe"] :is(span, .rounded-full, .inline-flex).bg-crit-soft:not([class*="size-"])::before { min-width: 7px; min-height: 7px; border-radius: 1px; }
+  [data-theme="color-safe"] :is(.bg-warn, [style*="background"][style*="--warn-solid"]):not([class*="size-"]) {
+    background: repeating-linear-gradient(135deg, rgb(var(--warn-solid)) 0 4px, rgb(var(--panel)) 4px 6px) !important; box-shadow: inset 0 0 0 1px rgb(var(--warn));
+  }
+  [data-theme="color-safe"] .bg-warn-soft:not(span, mark, tr, li, .rounded-full, .inline-flex, .border-dashed) { border-inline-start-style: dashed; }
+  [data-theme="color-safe"] .bg-crit-soft:not(span, mark, tr, li, .rounded-full, .inline-flex, .border-dashed) { border-inline-start-width: 6px; }
+}

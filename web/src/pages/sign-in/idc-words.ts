@@ -1,0 +1,22 @@
+// The words around IAM Identity Center.
+export const I = {
+  what: "What to do on AWS", open: "Open IAM Identity Center", /** The same as the first line of a step, with a link in it. */ line: ["Open the ", "IAM Identity Center page", "."], asSignedIn: "Open IAM Identity Center, as I’m signed in",
+  through: "The button opens your AWS sign-in page with this account chosen.", noOut: "You don’t need to sign out first: the button changes the account.", role: "If AWS asks for a role, choose an administrator role.",
+  signIn: "If AWS asks you to sign in, sign in to ", toAccount: "account ", toAny: "the account that has IAM Identity Center.",
+  see: ["IAM Identity Center, with the account number ", " at the top right."], seeAny: "The page of IAM Identity Center.",
+  wrong: ["Is ", " the wrong number?"], change: "Change the account number",
+  yours: "Your AWS sign-in page:", changeIt: "Change", own: "Do you sign in on your own AWS sign-in page?", addIt: "Add its address",
+  noAccess: ["Does AWS say you have no access to this account?", "Then your AWS sign-in page can’t open it. Sign in to account ", " the way you normally do, then use this button."],
+  here: ["IAM Identity Center is here.", "Your tools use this account too.", "It isn’t the Tidewater AWS account, "],
+  out: { title: "Sign out of AWS first", line: ["Your browser is still signed in to the Tidewater AWS account, ", ", from the steps before. The next steps need the main AWS account, "],
+    lines: ["At the top right in AWS, choose your account name.", "Choose “Sign out”."], page: (n: string) => `Open the sign-in page of ${n.replace(/^(\d{4})(\d{4})(\d{4})$/, "$1 $2 $3")}`,
+    seePage: "AWS’s sign-in page for account ", see: "AWS’s sign-in page. You sign in again in the next step.",
+    many: ["Do you keep several AWS accounts open in one browser?", "Then you don’t need to sign out. At the top right in AWS, choose your account name, then “Add session”, then “Sign in”, and sign in to account ", ". AWS opens it in a new tab. Do the next steps in that tab."] },
+  all: { title: "Sign out of all AWS console sessions", line: "AWS tells Tidewater your groups when you sign in. A sign-in from before you joined a group doesn’t have that group.", button: "Open your AWS sign-in page",
+    likely: "This is the most likely cause. AWS tells Tidewater your groups when you sign in. A sign-in from before you joined the group doesn’t have it.",
+    open: "Open your AWS sign-in page, the one that lists your accounts.", openAny: "Open your AWS sign-in page, the one that lists your accounts. Its address often ends in awsapps.com/start.",
+    lines: ["At the top right of that page, choose “Sign out”. Signing out in an AWS console window is not enough.", "In every AWS console window that is still open, choose your account name at the top right, then “Sign out”."], see: "AWS’s sign-in page, asking for your username." },
+  portal: { title: "Your AWS sign-in page", what: "The page where you sign in and see your AWS accounts. AWS calls it the access portal. With its address, Tidewater’s “Open … in AWS” buttons open that page with the right account already chosen. Tidewater never asks for your AWS password.",
+    help: "Paste it from your browser’s address bar or from a bookmark.", save: "Save", cancel: "Cancel",
+    where: ["Where do I find it?", "Open the page where you choose an AWS account after signing in, and copy the address from your browser’s address bar. It often ends in awsapps.com/start.", "Or, in IAM Identity Center, choose Dashboard in the menu on the left. The address stands under “Settings summary”, as “AWS access portal URL”."] },
+};

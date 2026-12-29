@@ -1,0 +1,27 @@
+[Unit]
+Description=Tidewater: where the console asks for a tool to be installed
+# Switched off for good, over updates too:
+#   sudo systemctl disable --now tidewater-installer.socket
+# On again:
+#   sudo systemctl enable --now tidewater-installer.socket
+
+[Socket]
+ListenStream=/run/tidewater-installer/helper.sock
+SocketUser=root
+SocketGroup=tidewater
+SocketMode=0660
+DirectoryMode=0755
+RemoveOnStop=yes
+Accept=yes
+MaxConnections=4
+# The state file says on or off with the socket.
+ExecStartPost=/opt/tidewater/console/python/bin/python3 -ISB /opt/tidewater/console/installer/helper.py --on
+ExecStopPost=/opt/tidewater/console/python/bin/python3 -ISB /opt/tidewater/console/installer/helper.py --off
+StateDirectory=tidewater-installer
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=sockets.target

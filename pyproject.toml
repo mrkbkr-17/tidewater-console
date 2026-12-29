@@ -1,0 +1,84 @@
+[project]
+name = "tidewater-console"
+version = "0.4.0"
+description = "The Tidewater console: a framework that tools plug into (look, menu, cloud sign-in, Home, the plug-in loader)."
+readme = "README.md"
+license = "FSL-1.1-ALv2"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi==0.165.0",
+  "starlette==1.10.0",
+  "uvicorn==0.54.0",
+  "python-multipart==0.0.34",
+  "pydantic==2.14.4",
+  "opentelemetry-api==1.45.3",
+  "signxml==5.4.0",
+  "lxml==6.2.1",
+  "cryptography==51.0.1",
+  "segno==1.6.6",
+  "tidewater-toolkit==0.9.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "httpx==0.29.0", "pytest-cov==7.1.0", "coverage==7.18.0", "zxing-cpp==3.2.2"]
+
+[project.scripts]
+tidewater-console = "tidewater_console.__main__:main"
+
+# What the console shares with the tools: the naming and tags files, base64 for signed notes, a tool page's form, what a secret looks like.
+# This is the one place that names the toolkit's commit: scripts/deb.sh and the release build its packages with it too. After a
+# change: uv lock, and the same commit in requirements-dev.txt (a test compares them).
+[tool.uv.sources]
+tidewater-toolkit = { git = "https://github.com/mrkbkr-17/tidewater-toolkit.git", rev = "d4fb957d2ea8b4dcb63edee5ba0d1543be2a00d4" }
+
+# The toolkit asks for boto3, for tools that call AWS with it. The console doesn't, so its packages and image go without.
+[tool.uv]
+exclude-dependencies = ["boto3"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["tidewater_console*"]
+
+[tool.setuptools.package-data]
+# web: the built web app, there only while scripts/deb.sh makes the Debian package (the image has its own copy).
+tidewater_console = ["catalog.json", "sample_costs.json", "sample_costs_lists.json", "signin/page-words.json", "end_user_api_v1.json", "coming_pages/**/*", "web/**/*"]
+
+# What tools can ask of the console's package: "Provides: tidewater-console-tools (= <this number>)", put in by
+# scripts/nfpm_provides.py. Raise it by one when a tool needs something new from the console (docs/console-plugins.md, section 8b).
+[tool.tidewater-console]
+tools = 6
+
+# The Debian package (docs/apt.md), made by the toolkit's tw-deb.
+[tool.tidewater.deb]
+summary = "Tidewater console: one place for your cloud tools"
+# apt shows this to everyone.
+maintainer = "Tidewater <packages@tidewater.tools>"
+commands = ["tidewater-console"]
+serve = ["tidewater-console"]
+settings = "packaging/settings.toml"
+
+[tool.tidewater.deb.environment]
+TIDEWATER_CONSOLE_SETTINGS_FILE = "{etc}/settings.toml"
+TIDEWATER_CONSOLE_PLUGINS_DIR = "{etc}/plugins.d"
+TIDEWATER_CONSOLE_SESSION_KEY_FILE = "{data}/session.key"
+TIDEWATER_CONSOLE_UPDATE_PREFS_FILE = "{data}/updates.json"
+TIDEWATER_CONSOLE_STATE_DIR = "{data}"
+# Written by the package of the whole set; without it the console says it is not on a set.
+TIDEWATER_CONSOLE_RELEASE_SET_FILE = "/usr/share/tidewater/release-set.json"
+
+# The service's memory limit (docs/apt.md, "Memory limit"): slowed above high, stopped and started again at max. Keep the two close
+# together: with 384M and 768M a console that ran away stood still for minutes and was never started again.
+[tool.tidewater.deb.memory]
+high = "744M"
+max = "768M"
+
+# The sample copy (packaging/sample/README.md): always installed, started at the first visit.
+[tool.tidewater.deb.on_demand]
+service = "packaging/sample/tidewater-console-sample.service"
+socket = "packaging/sample/tidewater-console-sample.socket"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

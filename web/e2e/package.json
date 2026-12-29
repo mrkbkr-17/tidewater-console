@@ -1,0 +1,14 @@
+{
+  "name": "tidewater-console-e2e",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Browser tests of the console's pages in sample mode (Playwright). Run with scripts/web-e2e.sh.",
+  "license": "FSL-1.1-ALv2",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

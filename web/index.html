@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <!-- The web app sets the title from the product name setting (TIDEWATER_CONSOLE_PRODUCT_NAME). -->
+    <title>Tidewater</title>
+    <!-- Logo files, from public/brand. -->
+    <link rel="icon" type="image/svg+xml" href="/app/brand/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/app/brand/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/app/brand/apple-touch-icon-180.png" />
+    <!-- What shows until the app's own files are here: a slow line says so, a file
+         that does not come says so with a button, and the page is never blank. The app replaces it when it starts. -->
+    <style>
+      html { color-scheme: light; }
+      html:is([data-theme="slate"], [data-theme="dark"], [data-theme="dim"], [data-theme="midnight"], [data-theme="contrast-dark"]) { color-scheme: dark; }
+      #starting { max-width: 26.25rem; margin: 15vh auto 0; padding: 0 1rem; font: 0.9375rem/1.5 system-ui, sans-serif; animation: starting 0s 0.4s backwards; }
+      #starting button { font: inherit; margin-top: 0.75rem; padding: 0.375rem 0.875rem; border: 1px solid; border-radius: 8px; background: transparent; }
+      @keyframes starting { from { visibility: hidden; } }
+    </style>
+    <script>
+      (function () {
+        try {
+          var look = localStorage.getItem("edw-theme");
+          // Nothing saved, or anything unknown, is Light (lib/theme.ts, THEMES).
+          if (" light cool tide slate dark dim midnight contrast-dark color-safe ".indexOf(" " + look + " ") < 0) look = "light";
+          document.documentElement.dataset.theme = look;
+        } catch (e) { /* private mode: Light */ }
+        var failed = false;
+        function say(words) {
+          var line = document.getElementById("starting-line");
+          if (!line) return;
+          line.textContent = words;
+          document.getElementById("starting-again").hidden = false;
+        }
+        function broke() { say("The console could not be loaded. Check the connection and try again."); }
+        // A script that was dropped ends the start. A style sheet that was dropped is asked for again, less and less often.
+        window.addEventListener("error", function (e) {
+          var el = e.target;
+          if (el && el.tagName === "SCRIPT") { failed = true; broke(); }
+          if (el && el.tagName === "LINK" && el.rel === "stylesheet") {
+            var n = Number(el.dataset.again || 0) + 1;
+            if (n > 5) return;
+            setTimeout(function () {
+              var next = el.cloneNode();
+              next.dataset.again = String(n);
+              el.replaceWith(next);
+            }, 500 * Math.pow(2, n));
+          }
+        }, true);
+        document.addEventListener("DOMContentLoaded", function () { if (failed) broke(); });
+        // The button's press is set here, not in the button: the console lets no script written into a tag run.
+        document.addEventListener("click", function (e) {
+          if (e.target && e.target.id === "starting-again") location.reload();
+        });
+        setTimeout(function () {
+          if (!failed) say("Still loading the console. The connection is slow; it opens by itself once everything is here.");
+        }, 5000);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div id="starting" role="status">
+        <p id="starting-line">Loading the console…</p>
+        <button id="starting-again" type="button" hidden>Try again</button>
+      </div>
+    </div>
+    <!-- The style sheets come after the words above: in the head, one that is slow keeps the whole page blank. The build
+         puts the app's own sheet here too (vite.config.ts). First a buyer's theme (the look's tokens), served by the
+         console server; empty by default. -->
+    <link rel="stylesheet" href="/app/theme.css" />
+    <!-- app styles -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

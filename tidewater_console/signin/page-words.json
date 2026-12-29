@@ -1,0 +1,252 @@
+{
+ "_": "All words of the sign-in pages, in one place: the server's sign-in page (firstrun/web.py) and the web app's pages (web/src/pages/sign-in). {name} is filled in. Words under \"beyond\" are not in the mockup of 2026-12-24.",
+ "common": {
+  "back": "Back"
+ },
+ "once": {
+  "button": "Start"
+ },
+ "app": {
+  "file": {
+   "saved": "The file is saved to your Downloads folder."
+  },
+  "swap": {
+   "asked": "Give AWS’s file to Tidewater here."
+  }
+ },
+ "signin": {
+  "title": "Sign in to Tidewater",
+  "lead": "This is the console, for Tidewater admins. Use your normal AWS sign-in.",
+  "aws": "Sign in with AWS",
+  "instead": "Use the admin account instead",
+  "or": "or",
+  "name": "Admin name",
+  "password": "Password",
+  "button": "Sign in as admin"
+ },
+ "down": {
+  "title": "AWS sign-in didn’t work.",
+  "none": "AWS didn’t answer. Try again in a minute.",
+  "owner": "If you have the admin password, use the admin account. If not, wait or ask the person who has it.",
+  "again": "Try AWS again",
+  "foot": "Your tools keep running."
+ },
+ "settings": {
+  "title": "Sign-in",
+  "sub": "How you and your team get in to this console.",
+  "aws": "Sign in with AWS",
+  "first": "On, comes first",
+  "off": "Off",
+  "admins": "Admins",
+  "group": "People in the AWS group {name}",
+  "last": "Last test",
+  "worked": "Worked,",
+  "again": "Test it again",
+  "back": "Go back to the admin account only",
+  "offLine": "Only the admin account can sign in. Your tools still work with AWS as before.",
+  "turnOn": "Turn it on again",
+  "own": "The admin account",
+  "backup": "Backup",
+  "on": "On",
+  "ownLine": "Always works, also when AWS doesn’t. It can’t be turned off.",
+  "change": "Change the password",
+  "how": "Change how people sign in",
+  "howLine": "Pick AWS, or the admin account only. The new way is tested before it takes over.",
+  "choices": "See the choices",
+  "people": "See people",
+  "ask": {
+   "title": "Go back to the admin account only?",
+   "lines": [
+    "Then the admin account is the only way to sign in, until you turn AWS sign-in on again. The groups are kept.",
+    "Your tools keep working with AWS. The application stays in AWS until you delete it there."
+   ],
+   "keep": "Keep AWS sign-in",
+   "yes": "Go back to the admin account only"
+  },
+  "isOff": "AWS sign-in is off. The admin account works.",
+  "isOn": "AWS sign-in is on again."
+ },
+ "failed": {
+  "title": "The test didn’t work",
+  "lead": "Nothing has changed. The admin account still works.",
+  "fix": "What to fix in AWS",
+  "todo": "What to do",
+  "again": "Try again",
+  "exact": "Exact message",
+  "settings": "Back to Settings",
+  "said": {
+   "not_aws_id": "AWS sent an email address or a name instead of its own ID for you.",
+   "no_groups": "AWS sent no groups with the sign-in."
+  },
+  "reasons": {
+   "address": {
+    "box": "AWS has the wrong address for Tidewater",
+    "why": "AWS signed you in, but for an application with another address.",
+    "steps": [
+     "In AWS, open IAM Identity Center",
+     "In the menu on the left, under “Application assignments”, choose Applications. Then choose the tab “Customer managed” and the name Tidewater.",
+     "Choose Actions, then “Edit configuration”",
+     "Under “Application metadata”, check these two",
+     "Choose the Submit button"
+    ],
+    "at": 3,
+    "copy": [
+     [
+      "Application ACS URL",
+      "{acs}"
+     ],
+     [
+      "Application SAML audience",
+      "{audience}"
+     ]
+    ],
+    "aws": true,
+    "help": ""
+   },
+   "subject": {
+    "box": "AWS didn’t send your user ID",
+    "why": "It sent nothing, or your name or email address instead.",
+    "steps": [
+     "In AWS, open IAM Identity Center",
+     "In the menu on the left, under “Application assignments”, choose Applications. Then choose the tab “Customer managed” and the name Tidewater.",
+     "Choose Actions, then “Edit attribute mappings”",
+     "In the row Subject, use this value",
+     "Choose the “Save changes” button"
+    ],
+    "at": 3,
+    "copy": [
+     [
+      "Subject",
+      "${user:subject}"
+     ]
+    ],
+    "aws": true,
+    "help": "maps"
+   },
+   "groups": {
+    "box": "AWS didn’t send your groups",
+    "why": "Tidewater needs them to know who may sign in.",
+    "steps": [
+     "In AWS, open IAM Identity Center",
+     "In the menu on the left, under “Application assignments”, choose Applications. Then choose the tab “Customer managed” and the name Tidewater.",
+     "Check that your group is under “Assigned users and groups”",
+     "Choose Actions, then “Edit attribute mappings”",
+     "Add this row, or correct it",
+     "Choose the “Save changes” button"
+    ],
+    "at": 4,
+    "copy": [
+     [
+      "groups",
+      "${user:groups}"
+     ]
+    ],
+    "aws": true,
+    "help": "maps"
+   },
+   "file": {
+    "box": "AWS’s answer doesn’t match the file you gave Tidewater",
+    "why": "The file may be from another application, or it has changed in AWS since.",
+    "steps": [
+     "In AWS, open IAM Identity Center",
+     "In the menu on the left, under “Application assignments”, choose Applications. Then choose the tab “Customer managed” and the name Tidewater.",
+     "Choose Actions, then “Edit configuration”",
+     [
+      "Download the “IAM Identity Center SAML metadata file” again",
+      "If AWS shows two tabs, use “Default (IPv4 only)”."
+     ]
+    ],
+    "at": -1,
+    "copy": [],
+    "aws": true,
+    "help": ""
+   },
+   "time": {
+    "box": "The test wasn’t finished in time, or not in this browser",
+    "why": "Nothing needs to change in AWS.",
+    "steps": [
+     "Stay in this browser, at this address",
+     "Choose “Try again” and sign in on AWS’s page right away",
+     "If it fails again, check the clock of the computer that runs Tidewater"
+    ],
+    "at": -1,
+    "copy": [],
+    "aws": false,
+    "help": ""
+   },
+   "other": {
+    "box": "Tidewater couldn’t read AWS’s answer",
+    "why": "Something in it was missing or not as expected.",
+    "steps": [
+     "Choose “Try again” once",
+     [
+      "If it fails again, remove the application Tidewater in AWS",
+      "In IAM Identity Center, in the menu on the left, under “Application assignments”, choose Applications, then the tab “Customer managed”. Select Tidewater, then choose Actions, then Remove."
+     ],
+     "Then add it again, from the page “Add Tidewater in AWS”"
+    ],
+    "at": -1,
+    "copy": [],
+    "aws": true,
+    "help": ""
+   },
+   "not_in_group": {
+    "box": "You’re not in the group for admins",
+    "why": "AWS sent your groups, but “{group}” isn’t one of them. Only its members can open this console.",
+    "steps": [
+     "In AWS, open IAM Identity Center",
+     "In the menu on the left, choose Groups, then {group}",
+     [
+      "Under “Users in this group”, choose the “Add users to group” button",
+      "No such button? Your groups come from your company’s directory. Add yourself there."
+     ],
+     "Tick the name you signed in with, then choose the “Add users” button"
+    ],
+    "at": -1,
+    "copy": [],
+    "aws": true,
+    "help": ""
+   }
+  }
+ },
+ "beyond": {
+  "carryOn": "Carry on",
+  "loading": "how sign-in is set up",
+  "teamOnly": "This is the sample. It has no sign-in to set up.",
+  "http": {
+   "line": "AWS only sends people back to an address that starts with https. This page doesn’t.",
+   "steps": [
+    {
+     "line": "On the computer Tidewater runs on, set listen = \"lan\" in /etc/tidewater/console/settings.toml, then run sudo systemctl restart tidewater-console.",
+     "copy": [
+      "listen = \"lan\"",
+      "sudo systemctl restart tidewater-console"
+     ]
+    },
+    {
+     "line": "Run sudo tidewater-console address, and open the address it shows.",
+     "copy": [
+      "sudo tidewater-console address"
+     ]
+    }
+   ]
+  },
+  "address": [
+   "After you sign in with AWS, your browser comes back to Tidewater at this address:",
+   "It’s the one you have open now.",
+   "Does your team open Tidewater at another address? Then open Tidewater at that address first, and download the file there."
+  ],
+  "noFile": "Choose the file first.",
+  "noGroup": "Pick a group first.",
+  "ids": "AWS sends only the group’s ID. To find yours, open Groups in AWS, choose the group’s name and compare the Group ID.",
+  "failed": "Didn’t work,",
+  "notTested": "Not tested yet",
+  "noAdmin": "No one who signs in with AWS is an admin. To become one, set up AWS sign-in again and do the test yourself.",
+  "notOwner": "Then only the admin account can sign in, until AWS sign-in is turned on again. You are signed out too. The groups are kept.",
+  "adminGroup": "Admin group",
+  "onLine": "The sign-in page shows “Sign in with AWS”.",
+  "entraOn": "People sign in with Microsoft Entra.",
+  "consoleAddress": "Console address",
+  "fileSettings": "This is set in the console’s settings file, so it’s read-only here. To change it, edit the file on the computer that runs the console, then restart the console."
+ }
+}

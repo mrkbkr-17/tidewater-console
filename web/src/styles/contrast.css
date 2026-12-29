@@ -1,0 +1,113 @@
+/* The computer's own contrast settings. Two of them:
+   - "more contrast" (prefers-contrast: more; macOS, iOS, Android, some Linux desktops): the same look, stronger. Words are 7 to 1,
+     chart colours 4.5 to 1, and the lines round cards and boxes can be seen.
+   - "high contrast" (forced-colors: active; Windows contrast themes): the browser paints every word, fill and border in the
+     person's own few colours. Fills that mean something (dots, bars, meters, chart lines) would vanish, so they are kept, in inks
+     that suit the person's palette, light or black, whatever look is picked here; what is picked gets a thick edge.
+   The rules on :root are repeated to be stronger than any look, and than a buyer's own theme file. Every light look gives the
+   same colours here, and every dark look too; Color-blind safe keeps its own blue, yellow and orange. */
+
+@media screen and (prefers-contrast: more), screen and (forced-colors: active) {
+  :root:root:root {
+    --bg: 255 255 255; --panel: 255 255 255; --panel-2: 239 238 233; --fg: 0 0 0; --field: 84 86 94;
+    --line: 118 118 124; --line-2: 84 86 94; --muted: 52 54 62; --faint: 66 68 76; --on-accent: 255 255 255;
+    --accent: 28 71 172; --accent-solid: 28 71 172; --ok: 17 102 48; --ok-solid: 17 102 48;
+    --warn: 129 59 6; --warn-solid: 129 59 6; --crit: 172 33 23; --crit-solid: 172 33 23; --info: 12 96 120;
+    --cat-1: 19 100 216; --cat-2: 0 119 103; --cat-3: 18 48 94; --cat-4: 3 116 147;
+    --cat-5: 81 96 122; --cat-6: 89 109 138; --cat-7: 102 108 123; --cat-8: 104 108 120;
+    --place-sign-in: 19 100 216; --place-tools: 0 119 103; --place-here: 18 48 94;
+    --accent-soft: 233 240 254;
+    --glass: rgb(var(--panel));
+  }
+  :root:root:root[data-theme="color-safe"] {
+    --bg: 255 255 255; --panel: 255 255 255; --panel-2: 239 238 233; --fg: 0 0 0; --field: 84 86 94;
+    --line: 118 118 124; --line-2: 84 86 94; --muted: 52 54 62; --faint: 66 68 76; --on-accent: 255 255 255;
+    --accent: 18 48 94; --accent-solid: 18 48 94; --ok: 0 93 147; --ok-solid: 0 93 147;
+    --warn: 104 70 0; --warn-solid: 104 70 0; --crit: 158 53 0; --crit-solid: 158 53 0; --info: 80 89 102;
+    --cat-1: 18 48 94; --cat-2: 19 104 182; --cat-3: 0 123 90; --cat-4: 98 109 122;
+    --cat-5: 63 72 84; --cat-6: 89 109 138; --cat-7: 102 108 123; --cat-8: 104 108 120;
+    --place-sign-in: 19 104 182; --place-tools: 0 123 90; --place-here: 18 48 94;
+    --accent-soft: 228 234 243;
+  }
+}
+/* A dark look that was picked stays dark, stronger. (The device's own dark setting picks no look.) The picked look High contrast
+   dark has these same values in tokens.css, but for its blue, which is a shade lighter here: 7 to 1. */
+@media screen and (prefers-contrast: more) and (forced-colors: none) {
+  :root:root:root:is([data-theme="slate"], [data-theme="dark"], [data-theme="dim"], [data-theme="midnight"], [data-theme="contrast-dark"]) {
+    --bg: 0 0 0; --panel: 11 12 15; --panel-2: 27 29 35; --fg: 255 255 255; --field: 170 173 183;
+    --line: 130 133 143; --line-2: 170 173 183; --muted: 214 216 224; --faint: 190 193 203; --on-accent: 6 18 43;
+    --accent: 129 181 255; --accent-solid: 96 160 253;
+    --ok: 74 222 128; --ok-solid: 74 222 128; --warn: 251 191 36; --warn-solid: 251 191 36;
+    --crit: 249 136 136; --crit-solid: 249 136 136; --info: 34 211 238;
+    --cat-1: 61 139 253; --cat-2: 16 205 179; --cat-3: 232 238 247; --cat-4: 34 189 242;
+    --cat-5: 127 156 201; --cat-6: 184 199 222; --cat-7: 185 190 203; --cat-8: 128 134 149;
+    --place-sign-in: 61 139 253; --place-tools: 16 205 179; --place-here: 232 238 247;
+    --accent-soft: 22 40 67;
+  }
+}
+@media screen and (forced-colors: active) and (prefers-color-scheme: dark) {
+  :root:root:root, :root:root:root[data-theme="color-safe"] {
+    --bg: 0 0 0; --panel: 11 12 15; --panel-2: 27 29 35; --fg: 255 255 255; --field: 170 173 183;
+    --line: 130 133 143; --line-2: 170 173 183; --muted: 214 216 224; --faint: 190 193 203; --on-accent: 6 18 43;
+    --accent: 129 181 255; --accent-solid: 96 160 253;
+    --ok: 74 222 128; --ok-solid: 74 222 128; --warn: 251 191 36; --warn-solid: 251 191 36;
+    --crit: 249 136 136; --crit-solid: 249 136 136; --info: 34 211 238;
+    --cat-1: 61 139 253; --cat-2: 16 205 179; --cat-3: 232 238 247; --cat-4: 34 189 242;
+    --cat-5: 127 156 201; --cat-6: 184 199 222; --cat-7: 185 190 203; --cat-8: 128 134 149;
+    --place-sign-in: 61 139 253; --place-tools: 16 205 179; --place-here: 232 238 247;
+    --accent-soft: 22 40 67;
+  }
+}
+
+@media screen and (prefers-contrast: more), screen and (forced-colors: active) {
+  /* A strong grey line is too dark to lie under a bar: the track is a pale fill with an edge instead. */
+  .bg-line:not(:empty), .of-bar.of-bar, [role="meter"] {
+    background: rgb(var(--panel-2)) !important; outline: 1px solid rgb(var(--line)); outline-offset: 0;
+  }
+  :focus-visible { outline-width: 3px !important; }
+  /* A ring drawn inside its control (rows and buttons that touch the edge of a clipping box) stays wholly inside. */
+  [class*="focus-visible:-outline-offset-2"]:focus-visible { outline-offset: -3px !important; }
+}
+
+/* The picked look High contrast dark has strong lines too: the same pale track under a bar. */
+@media screen {
+  :root[data-theme="contrast-dark"] :is(.bg-line:not(:empty), .of-bar.of-bar, [role="meter"]) {
+    background: rgb(var(--panel-2)) !important; outline: 1px solid rgb(var(--line)); outline-offset: 0;
+  }
+}
+
+@media screen and (forced-colors: active) {
+  :root:root { color-scheme: light dark; }
+
+  /* Marks drawn with a fill hold no words, so they are empty elements; chart drawings keep their inks too. */
+  :empty:is([class*="bg-ok"], [class*="bg-warn"], [class*="bg-crit"], [class*="bg-info"], [class*="bg-accent"], [class*="bg-muted"],
+    [class*="bg-faint"], [class*="bg-line"], [class*="bg-fg"], [class*="bg-current"], [style*="background"], .live-dot),
+  svg:not(.lucide), .bg-line:not(:empty), .of-bar, [role="meter"], .tl-idle,
+  .theme-sample, .theme-sample * { forced-color-adjust: none !important; }
+
+  /* Pills and filled buttons have a fill and no border: give them an edge. */
+  :is([class*="ring-1"], [class*="bg-accent"], [class*="bg-crit"], [class*="-soft"]):not(:empty) { outline: 1px solid; outline-offset: -1px; }
+
+  /* What is picked, open or pointed at in a list: a thick edge in the person's own highlight colour, on its own words. */
+  [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"]) {
+    forced-color-adjust: none; background: Canvas !important; color: CanvasText !important; outline: none;
+    box-shadow: inset 0 0 0 3px Highlight !important;
+  }
+  [aria-pressed="true"] { box-shadow: inset 0 0 0 2px Highlight !important; }
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"])) > * { forced-color-adjust: auto; }
+
+  /* Tailwind's outline-none is a see-through outline, which high contrast paints on every box all the time. */
+  .outline-none:not(:focus-visible), #content { outline: none !important; }
+  :focus-visible:not(#content) { outline: 3px solid CanvasText !important; }
+  /* A choice drawn as a pill or card keeps its real button out of sight, and rings (shadows) are not painted here. */
+  label:has(> input.sr-only:focus-visible) { outline: 3px solid CanvasText !important; outline-offset: 2px !important; }
+  :disabled, [aria-disabled="true"] { color: GrayText !important; opacity: 1 !important; }
+
+  /* The logo follows the person's palette, not the look picked here. */
+  :root:root:root .brand-light { display: block; }
+  :root:root:root .brand-dark { display: none; }
+}
+@media screen and (forced-colors: active) and (prefers-color-scheme: dark) {
+  :root:root:root .brand-light { display: none; }
+  :root:root:root .brand-dark { display: block; }
+}

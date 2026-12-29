@@ -1,0 +1,23 @@
+/* Right-to-left pages (lib/direction.ts). The frame mirrors by itself:
+   classes use start and end, never left and right. Here is what must not mirror. Nothing here touches a left-to-right page. */
+
+/* Lines start on the right, whatever language each is in. Set as a side, not as "start": start follows the words. */
+:root[dir="rtl"] :is(body, .text-start, input, textarea) { text-align: right; }
+:root[dir="rtl"] .text-end { text-align: left; }
+@media (min-width: 1024px) { :root[dir="rtl"] .lg\:text-end { text-align: left; } }
+
+/* Each text is read in the direction of its own first letter, so an English sentence keeps its full stop at its end, and "3 / 8",
+   "-5" and "10:00–11:00" are not turned round, beside a tool's Arabic or Hebrew names. Spans inside a sentence are left
+   alone (they are part of it); a span that is its own box in a row, or monospace, is a text of its own. */
+:root[dir="rtl"] :is(h1, h2, h3, h4, h5, h6, p, div, li, dt, dd, td, th, a, button, label, summary, legend, option, select, textarea, input, time, figcaption, .block, .inline-block, .font-mono),
+:root[dir="rtl"] :is(.flex, .inline-flex, .grid, .contents) > * { unicode-bidi: plaintext; }
+
+/* A gap between two parts of one line of text. As a margin it would be on the wrong side of an English line here, so it is
+   two spaces, which fall where the line reads on. */
+:root[dir="rtl"] .line-gap { margin-inline: 0; }
+:root[dir="rtl"] .line-gap::before { content: "\a0\a0"; }
+
+/* Always left to right: code, keys, big figures with their unit, pictures of figures, and boxes that hold code. */
+:root[dir="rtl"] :is(code, pre, kbd, samp, svg *, .readout, .meter-num, .mini-value, [role="meter"], [role="img"]),
+:root[dir="rtl"] :is(input, textarea).font-mono { direction: ltr; unicode-bidi: isolate; }
+:root[dir="rtl"] :is(pre, [dir="ltr"], input.font-mono, textarea.font-mono) { text-align: left; }

@@ -1,0 +1,5683 @@
+{
+ "DELETE /end-user-services": {
+  "nobody": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "user": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "End user services is turned off now."
+   }
+  ]
+ },
+ "DELETE /end-user-services/{rest:path}": {
+  "nobody": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "user": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "End user services is turned off now."
+   }
+  ]
+ },
+ "GET /": {
+  "nobody": [
+   307
+  ],
+  "user": [
+   307
+  ],
+  "admin": [
+   307
+  ],
+  "admin account": [
+   307
+  ],
+  "no role": [
+   307
+  ]
+ },
+ "GET /api/end-user/v1/me": {
+  "nobody": [
+   401,
+   {
+    "error": "This address is for the app of End user services only.",
+    "reason": "app-key"
+   }
+  ],
+  "user": [
+   401,
+   {
+    "error": "This address is for the app of End user services only.",
+    "reason": "app-key"
+   }
+  ],
+  "admin": [
+   401,
+   {
+    "error": "This address is for the app of End user services only.",
+    "reason": "app-key"
+   }
+  ],
+  "admin account": [
+   401,
+   {
+    "error": "This address is for the app of End user services only.",
+    "reason": "app-key"
+   }
+  ],
+  "no role": [
+   401,
+   {
+    "error": "This address is for the app of End user services only.",
+    "reason": "app-key"
+   }
+  ]
+ },
+ "GET /api/end-user/v1/page": {
+  "nobody": [
+   401,
+   {
+    "error": "This address is for the app of End user services only.",
+    "reason": "app-key"
+   }
+  ],
+  "user": [
+   401,
+   {
+    "error": "This address is for the app of End user services only.",
+    "reason": "app-key"
+   }
+  ],
+  "admin": [
+   401,
+   {
+    "error": "This address is for the app of End user services only.",
+    "reason": "app-key"
+   }
+  ],
+  "admin account": [
+   401,
+   {
+    "error": "This address is for the app of End user services only.",
+    "reason": "app-key"
+   }
+  ],
+  "no role": [
+   401,
+   {
+    "error": "This address is for the app of End user services only.",
+    "reason": "app-key"
+   }
+  ]
+ },
+ "GET /api/end-user/v1/sign-in-page": {
+  "nobody": [
+   401,
+   {
+    "error": "This address is for the app of End user services only.",
+    "reason": "app-key"
+   }
+  ],
+  "user": [
+   401,
+   {
+    "error": "This address is for the app of End user services only.",
+    "reason": "app-key"
+   }
+  ],
+  "admin": [
+   401,
+   {
+    "error": "This address is for the app of End user services only.",
+    "reason": "app-key"
+   }
+  ],
+  "admin account": [
+   401,
+   {
+    "error": "This address is for the app of End user services only.",
+    "reason": "app-key"
+   }
+  ],
+  "no role": [
+   401,
+   {
+    "error": "This address is for the app of End user services only.",
+    "reason": "app-key"
+   }
+  ]
+ },
+ "GET /api/v1/catalog": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   200
+  ]
+ },
+ "GET /api/v1/end-user-services": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   200
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "End user services is not switched on."
+   }
+  ]
+ },
+ "GET /api/v1/end-user-services/kept": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   200
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   403,
+   {
+    "error": "Sign in with AWS first."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "End user services is turned off now."
+   }
+  ]
+ },
+ "GET /api/v1/identity-center": {
+  "nobody": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ]
+ },
+ "GET /api/v1/me": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   200
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   200
+  ]
+ },
+ "GET /api/v1/people": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can see who can use Tidewater."
+   }
+  ]
+ },
+ "GET /api/v1/people/group-names": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can see who can use Tidewater."
+   }
+  ]
+ },
+ "GET /api/v1/people/groups/admins/new": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can change the groups."
+   }
+  ]
+ },
+ "GET /api/v1/people/list": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can see who can use Tidewater."
+   }
+  ]
+ },
+ "GET /api/v1/plugins": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   200
+  ]
+ },
+ "GET /api/v1/plugins/agents": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   200
+  ]
+ },
+ "GET /api/v1/plugins/needs": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   200
+  ]
+ },
+ "GET /api/v1/plugins/now": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   200
+  ]
+ },
+ "GET /api/v1/plugins/pages": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "Ask for 1 to 100 pages at once."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "Ask for 1 to 100 pages at once."
+   }
+  ],
+  "no role": [
+   422,
+   {
+    "error": "Ask for 1 to 100 pages at once."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/aws-sign-in": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "Signing in to AWS for files is not set up on this console."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "Signing in to AWS for files is not set up on this console."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/broke": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read.",
+    "next": "Try again. If it says the same, the tool has a fault: look for a newer version under Settings > Updates."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read.",
+    "next": "Try again. If it says the same, the tool has a fault: look for a newer version under Settings > Updates."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/forms/{key}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/list-file/{key:path}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent a file the console cannot read.",
+    "next": "Try again. If it says the same, the tool has a fault: look for a newer version under Settings > Updates."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent a file the console cannot read.",
+    "next": "Try again. If it says the same, the tool has a fault: look for a newer version under Settings > Updates."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/manage-many": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/manage-many/list": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/manage-many/notes": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/manage-many/plan/{plan}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/manage-many/plan/{plan}/left-out": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/manage-many/run": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/month-file/{key:path}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent a month the console cannot read.",
+    "next": "Try again. If it says the same, the tool has a fault: look for a newer version under Settings > Updates."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent a month the console cannot read.",
+    "next": "Try again. If it says the same, the tool has a fault: look for a newer version under Settings > Updates."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/month-report/{key:path}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent a month the console cannot read.",
+    "next": "Try again. If it says the same, the tool has a fault: look for a newer version under Settings > Updates."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent a month the console cannot read.",
+    "next": "Try again. If it says the same, the tool has a fault: look for a newer version under Settings > Updates."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/pages/{key:path}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/query/runs/{run}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "No such page."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "No such page."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/settings": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/settings-page": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent settings the console cannot read.",
+    "next": "Try again. If it says the same, the tool has a fault: look for a newer version under Settings > Updates."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent settings the console cannot read.",
+    "next": "Try again. If it says the same, the tool has a fault: look for a newer version under Settings > Updates."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/settings-rows/{part}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "Harbor has no settings."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "Harbor has no settings."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/settings/page": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent settings the console cannot read.",
+    "next": "Try again. If it says the same, the tool has a fault: look for a newer version under Settings > Updates."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent settings the console cannot read.",
+    "next": "Try again. If it says the same, the tool has a fault: look for a newer version under Settings > Updates."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/setup/queries": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent a screen the console cannot read."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent a screen the console cannot read."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/setup/screen": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/setup/warehouse": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read.",
+    "next": "Try again. If it says the same, the tool has a fault: look for a newer version under Settings > Updates."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read.",
+    "next": "Try again. If it says the same, the tool has a fault: look for a newer version under Settings > Updates."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/slow": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/slow/queries": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/slow/queries/{one}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/week": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/plugins/{pid}/week/hours": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent a page the console cannot read."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "GET /api/v1/settings/aws/address": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sees and changes the AWS connection."
+   }
+  ]
+ },
+ "GET /api/v1/settings/aws/address/try": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sees and changes the AWS connection."
+   }
+  ]
+ },
+ "GET /api/v1/settings/aws/tools": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sees and changes the AWS connection."
+   }
+  ]
+ },
+ "GET /api/v1/settings/end-user-services": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team can turn End user services on or off."
+   }
+  ]
+ },
+ "GET /api/v1/settings/end-user-services/numbers": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can see who can use Tidewater."
+   }
+  ]
+ },
+ "GET /api/v1/settings/naming": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team changes the naming rule."
+   }
+  ]
+ },
+ "GET /api/v1/settings/tags": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team changes the tag rules."
+   }
+  ]
+ },
+ "GET /api/v1/settings/tags/used": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can change the tags."
+   }
+  ]
+ },
+ "GET /api/v1/settings/tell-me": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sets up Tell me."
+   }
+  ]
+ },
+ "GET /api/v1/settings/tell-me/kinds": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sets up Tell me."
+   }
+  ]
+ },
+ "GET /api/v1/settings/tell-me/sent": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sets up Tell me."
+   }
+  ]
+ },
+ "GET /api/v1/setup": {
+  "nobody": [
+   200
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   200
+  ]
+ },
+ "GET /api/v1/setup/authenticator": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in with the admin account first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   401,
+   {
+    "error": "Sign in with the admin account first."
+   }
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   401,
+   {
+    "error": "Sign in with the admin account first."
+   }
+  ]
+ },
+ "GET /api/v1/setup/aws-account": {
+  "nobody": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ]
+ },
+ "GET /api/v1/setup/aws-accounts": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin of this console can turn a tool on."
+   }
+  ]
+ },
+ "GET /api/v1/setup/budget": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "GET /api/v1/setup/budget/file": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   409,
+   {
+    "error": "Save an amount and an email address first."
+   }
+  ],
+  "admin account": [
+   409,
+   {
+    "error": "Save an amount and an email address first."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "GET /api/v1/setup/choices": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin of this console can turn a tool on."
+   }
+  ]
+ },
+ "GET /api/v1/setup/new-account": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "GET /api/v1/setup/new-account/file": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   409,
+   {
+    "error": "Save a name and an email address for the account first."
+   }
+  ],
+  "admin account": [
+   409,
+   {
+    "error": "Save a name and an email address for the account first."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "GET /api/v1/setup/place": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin of this console can turn a tool on."
+   }
+  ]
+ },
+ "GET /api/v1/setup/steps": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "GET /api/v1/setup/steps/{tool}/aws-connect": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "There is no such setup step. The tool may have been removed, or it is still starting."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "There is no such setup step. The tool may have been removed, or it is still starting."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "GET /api/v1/setup/steps/{tool}/aws-connect/file": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "There is no such setup step. The tool may have been removed, or it is still starting."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "There is no such setup step. The tool may have been removed, or it is still starting."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "GET /api/v1/setup/steps/{tool}/{step}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "There is no such setup step. The tool may have been removed, or it is still starting."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "There is no such setup step. The tool may have been removed, or it is still starting."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "GET /api/v1/setup/tool-facts": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "GET /api/v1/setup/tool-install": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "GET /api/v1/setup/tools": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "You have no role in this console yet, so no tool shows here."
+   }
+  ]
+ },
+ "GET /api/v1/setup/tools/{tool}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "There is no such tool here. It may have been removed, or it is still starting."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "There is no such tool here. It may have been removed, or it is still starting."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "There is no such tool here. It may have been removed, or it is still starting."
+   }
+  ]
+ },
+ "GET /api/v1/setup/tools/{tool}/file": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "There is no such tool here. It may have been removed, or it is still starting."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "There is no such tool here. It may have been removed, or it is still starting."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin of this console can turn a tool on."
+   }
+  ]
+ },
+ "GET /api/v1/setup/windows/{landing}": {
+  "nobody": [
+   404,
+   {
+    "error": "This is over."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "This is over."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "This is over."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This is over."
+   }
+  ]
+ },
+ "GET /api/v1/signin-choice": {
+  "nobody": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ]
+ },
+ "GET /api/v1/tags": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team changes the tag rules."
+   }
+  ]
+ },
+ "GET /api/v1/tags/used": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can change the tags."
+   }
+  ]
+ },
+ "GET /api/v1/tool-pages/{tool}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "GET /api/v1/tool-pages/{tool}/{name}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "There is no such picture."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "There is no such picture."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "GET /api/v1/updates": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sees updates."
+   }
+  ]
+ },
+ "GET /app/plain.css": {
+  "nobody": [
+   200
+  ],
+  "user": [
+   200
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   200
+  ]
+ },
+ "GET /app/theme.css": {
+  "nobody": [
+   200
+  ],
+  "user": [
+   200
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   200
+  ]
+ },
+ "GET /app/{path:path}": {
+  "nobody": [
+   503,
+   {
+    "error": "The web app is not built (npm run build in web/)."
+   }
+  ],
+  "user": [
+   503,
+   {
+    "error": "The web app is not built (npm run build in web/)."
+   }
+  ],
+  "admin": [
+   503,
+   {
+    "error": "The web app is not built (npm run build in web/)."
+   }
+  ],
+  "admin account": [
+   503,
+   {
+    "error": "The web app is not built (npm run build in web/)."
+   }
+  ],
+  "no role": [
+   503,
+   {
+    "error": "The web app is not built (npm run build in web/)."
+   }
+  ]
+ },
+ "GET /end-user-services": {
+  "nobody": [
+   200
+  ],
+  "user": [
+   303
+  ],
+  "admin": [
+   303
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   303
+  ]
+ },
+ "GET /end-user-services/{rest:path}": {
+  "nobody": [
+   303
+  ],
+  "user": [
+   303
+  ],
+  "admin": [
+   303
+  ],
+  "admin account": [
+   303
+  ],
+  "no role": [
+   303
+  ]
+ },
+ "GET /healthz": {
+  "nobody": [
+   200
+  ],
+  "user": [
+   200
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   200
+  ]
+ },
+ "GET /setup/aws": {
+  "nobody": [
+   303
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   303
+  ],
+  "admin account": [
+   303
+  ],
+  "no role": [
+   303
+  ]
+ },
+ "GET /setup/budget": {
+  "nobody": [
+   303
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   303
+  ],
+  "admin account": [
+   303
+  ],
+  "no role": [
+   303
+  ]
+ },
+ "GET /setup/new-account": {
+  "nobody": [
+   303
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   303
+  ],
+  "admin account": [
+   303
+  ],
+  "no role": [
+   303
+  ]
+ },
+ "GET /signin/external": {
+  "nobody": [
+   303
+  ],
+  "user": [
+   303
+  ],
+  "admin": [
+   303
+  ],
+  "admin account": [
+   303
+  ],
+  "no role": [
+   303
+  ]
+ },
+ "GET /signin/fonts/{name}": {
+  "nobody": [
+   404,
+   {
+    "error": "not found"
+   }
+  ],
+  "user": [
+   404,
+   {
+    "error": "not found"
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "not found"
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "not found"
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "not found"
+   }
+  ]
+ },
+ "GET /signin/identity-center/metadata.xml": {
+  "nobody": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ]
+ },
+ "GET /signin/identity-center/tested": {
+  "nobody": [
+   303
+  ],
+  "user": [
+   303
+  ],
+  "admin": [
+   303
+  ],
+  "admin account": [
+   303
+  ],
+  "no role": [
+   303
+  ]
+ },
+ "GET /signin/local": {
+  "nobody": [
+   200
+  ],
+  "user": [
+   200
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   200
+  ]
+ },
+ "GET /signin/local/digits": {
+  "nobody": [
+   303
+  ],
+  "user": [
+   303
+  ],
+  "admin": [
+   303
+  ],
+  "admin account": [
+   303
+  ],
+  "no role": [
+   303
+  ]
+ },
+ "GET /signin/setup": {
+  "nobody": [
+   200
+  ],
+  "user": [
+   200
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   200
+  ]
+ },
+ "GET /signin/setup/authenticator": {
+  "nobody": [
+   303
+  ],
+  "user": [
+   303
+  ],
+  "admin": [
+   303
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   303
+  ]
+ },
+ "GET /signin/setup/code": {
+  "nobody": [
+   303
+  ],
+  "user": [
+   303
+  ],
+  "admin": [
+   303
+  ],
+  "admin account": [
+   303
+  ],
+  "no role": [
+   303
+  ]
+ },
+ "GET /signin/setup/owner": {
+  "nobody": [
+   303
+  ],
+  "user": [
+   303
+  ],
+  "admin": [
+   303
+  ],
+  "admin account": [
+   303
+  ],
+  "no role": [
+   303
+  ]
+ },
+ "GET /signin/signed-out": {
+  "nobody": [
+   200
+  ],
+  "user": [
+   200
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   200
+  ]
+ },
+ "GET /signin/start": {
+  "nobody": [
+   303
+  ],
+  "user": [
+   303
+  ],
+  "admin": [
+   303
+  ],
+  "admin account": [
+   303
+  ],
+  "no role": [
+   303
+  ]
+ },
+ "GET /start": {
+  "nobody": [
+   200
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   200
+  ]
+ },
+ "GET /user-self-service": {
+  "nobody": [
+   303
+  ],
+  "user": [
+   303
+  ],
+  "admin": [
+   303
+  ],
+  "admin account": [
+   303
+  ],
+  "no role": [
+   303
+  ]
+ },
+ "GET /v1/console.json": {
+  "nobody": [
+   200
+  ],
+  "user": [
+   200
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   200
+  ]
+ },
+ "PATCH /api/v1/setup/choices": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "Send tools, signin or each.",
+    "fields": {
+     "choice": "not one of these",
+     "fields": "not one of these",
+     "plan": "not one of these"
+    }
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "Send tools, signin or each.",
+    "fields": {
+     "choice": "not one of these",
+     "fields": "not one of these",
+     "plan": "not one of these"
+    }
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin of this console can turn a tool on."
+   }
+  ]
+ },
+ "PATCH /api/v1/setup/place": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "This can’t be kept."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "This can’t be kept."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin of this console can turn a tool on."
+   }
+  ]
+ },
+ "PATCH /end-user-services": {
+  "nobody": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "user": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "End user services is turned off now."
+   }
+  ]
+ },
+ "PATCH /end-user-services/{rest:path}": {
+  "nobody": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "user": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "End user services is turned off now."
+   }
+  ]
+ },
+ "POST /api/v1/end-user-services/kept/{what}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   422,
+   {
+    "error": "Tidewater could not use what was sent."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "Tidewater could not use what was sent."
+   }
+  ],
+  "admin account": [
+   403,
+   {
+    "error": "Sign in with AWS first."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "End user services is turned off now."
+   }
+  ]
+ },
+ "POST /api/v1/identity-center/activate": {
+  "nobody": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "This page is from an older version. Load it again."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "This page is from an older version. Load it again."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ]
+ },
+ "POST /api/v1/identity-center/file": {
+  "nobody": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "That file could not be read as a metadata file (XML)."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "That file could not be read as a metadata file (XML)."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ]
+ },
+ "POST /api/v1/identity-center/group": {
+  "nobody": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "That isn’t a Group ID. It has parts with dashes between them, like 1a2b3c4d-5e6f-7081-92a3-b4c5d6e7f809. Copy it again from the group’s page in AWS."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "That isn’t a Group ID. It has parts with dashes between them, like 1a2b3c4d-5e6f-7081-92a3-b4c5d6e7f809. Copy it again from the group’s page in AWS."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ]
+ },
+ "POST /api/v1/identity-center/test": {
+  "nobody": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   409,
+   {
+    "error": "Give the console IAM Identity Center's metadata file first."
+   }
+  ],
+  "admin account": [
+   409,
+   {
+    "error": "Give the console IAM Identity Center's metadata file first."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ]
+ },
+ "POST /api/v1/people/groups/admins": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "Send an empty JSON object."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "Send an empty JSON object."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can change the groups."
+   }
+  ]
+ },
+ "POST /api/v1/people/groups/admins/check": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "Send an empty JSON object."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "Send an empty JSON object."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can change the groups."
+   }
+  ]
+ },
+ "POST /api/v1/people/groups/admins/new": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "Send group and name, as text."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "Send group and name, as text."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can change the groups."
+   }
+  ]
+ },
+ "POST /api/v1/people/groups/users": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "Send group and name, as text."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "Send group and name, as text."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can change the groups."
+   }
+  ]
+ },
+ "POST /api/v1/people/groups/users/stop": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "Send an empty JSON object."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "Send an empty JSON object."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can change the groups."
+   }
+  ]
+ },
+ "POST /api/v1/people/sign-out": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "Say who to sign out."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "Say who to sign out."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console’s admins can sign someone out."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/apply": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read; open its page to see what changed."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read; open its page to see what changed."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/aws-sign-in": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "Signing in to AWS for files is not set up on this console."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "Signing in to AWS for files is not set up on this console."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/aws-sign-in/end": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "Signing in to AWS for files is not set up on this console."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "Signing in to AWS for files is not set up on this console."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/aws-sign-in/keep": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "Signing in to AWS for files is not set up on this console."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "Signing in to AWS for files is not set up on this console."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/aws-sign-in/role": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "Signing in to AWS for files is not set up on this console."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "Signing in to AWS for files is not set up on this console."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/chat/{tab}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "No such chat."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "No such chat."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/files/{call:path}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read. Look at the list of files before you try again."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read. Look at the list of files before you try again."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/lists/again": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "This tool shows no lists from other tools."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "This tool shows no lists from other tools."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/manage-many/check": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/manage-many/form": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/manage-many/plan": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/manage-many/plan/{plan}/leave-out": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/manage-many/run": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read. Look at this page again before you redo it."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read. Look at this page again before you redo it."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/manage-many/run/again": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read. Look at this page again before you redo it."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read. Look at this page again before you redo it."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/needs/{item}/answer": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent a reply to the answer the console cannot read."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent a reply to the answer the console cannot read."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/plan": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent a plan the console cannot read; nothing was changed."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent a plan the console cannot read; nothing was changed."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/query/runs/{run}/stop": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "No such page."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "No such page."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/query/{call}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "No such page."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "No such page."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/setup/only-account": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "This request cannot be read, so nothing was changed."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "This request cannot be read, so nothing was changed."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/setup/queries": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "Say which one to check."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "Say which one to check."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/plugins/{pid}/setup/warehouse": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "This request cannot be read, so nothing was changed."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "This request cannot be read, so nothing was changed."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "POST /api/v1/settings/aws/address/remove": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sees and changes the AWS connection."
+   }
+  ]
+ },
+ "POST /api/v1/settings/aws/address/try": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   409,
+   {
+    "error": "Add the address first."
+   }
+  ],
+  "admin account": [
+   409,
+   {
+    "error": "Add the address first."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sees and changes the AWS connection."
+   }
+  ]
+ },
+ "POST /api/v1/settings/aws/address/try/end": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sees and changes the AWS connection."
+   }
+  ]
+ },
+ "POST /api/v1/settings/aws/tools/{tool}/disconnect": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "That tool is not plugged in any more, or it does not connect to AWS."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "That tool is not plugged in any more, or it does not connect to AWS."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sees and changes the AWS connection."
+   }
+  ]
+ },
+ "POST /api/v1/settings/aws/tools/{tool}/pause": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "That tool is not plugged in any more, or it does not connect to AWS."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "That tool is not plugged in any more, or it does not connect to AWS."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sees and changes the AWS connection."
+   }
+  ]
+ },
+ "POST /api/v1/settings/aws/tools/{tool}/resume": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "That tool is not plugged in any more, or it does not connect to AWS."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "That tool is not plugged in any more, or it does not connect to AWS."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sees and changes the AWS connection."
+   }
+  ]
+ },
+ "POST /api/v1/settings/aws/tools/{tool}/stack-deleted": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "That tool is not plugged in any more, or it does not connect to AWS."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "That tool is not plugged in any more, or it does not connect to AWS."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sees and changes the AWS connection."
+   }
+  ]
+ },
+ "POST /api/v1/settings/end-user-services": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "Say on: true or false."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "Say on: true or false."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team can turn End user services on or off."
+   }
+  ]
+ },
+ "POST /api/v1/settings/end-user-services/page": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "The name can have 80 characters, and the message 200, each on one line."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "The name can have 80 characters, and the message 200, each on one line."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team can turn End user services on or off."
+   }
+  ]
+ },
+ "POST /api/v1/settings/end-user-services/plugin": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "Tidewater could not use what was sent."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "Tidewater could not use what was sent."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team can turn End user services on or off."
+   }
+  ]
+ },
+ "POST /api/v1/settings/end-user-services/test": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team can turn End user services on or off."
+   }
+  ]
+ },
+ "POST /api/v1/settings/tags/copy": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can change the tags."
+   }
+  ]
+ },
+ "POST /api/v1/settings/tell-me/test": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "Enter the address that messages should go to."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "Enter the address that messages should go to."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sets up Tell me."
+   }
+  ]
+ },
+ "POST /api/v1/setup/aws-account": {
+  "nobody": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "Type all twelve digits, or continue without the number."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "Type all twelve digits, or continue without the number."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ]
+ },
+ "POST /api/v1/setup/aws-link": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "Tidewater doesn’t know that page of AWS."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "Tidewater doesn’t know that page of AWS."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin of this console can turn a tool on."
+   }
+  ]
+ },
+ "POST /api/v1/setup/budget": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "action must be one of: save, made, amount, gone",
+    "fields": {
+     "action": "not one of this step's"
+    }
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "action must be one of: save, made, amount, gone",
+    "fields": {
+     "action": "not one of this step's"
+    }
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "POST /api/v1/setup/choices/confirm": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   409,
+   {
+    "error": "Your choices changed after you opened this page. Check them again.",
+    "why": "changed"
+   }
+  ],
+  "admin account": [
+   409,
+   {
+    "error": "Your choices changed after you opened this page. Check them again.",
+    "why": "changed"
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin of this console can turn a tool on."
+   }
+  ]
+ },
+ "POST /api/v1/setup/help": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   200
+  ]
+ },
+ "POST /api/v1/setup/new-account": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "action must be one of: save, not_made, have",
+    "fields": {
+     "action": "not one of this step's"
+    }
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "action must be one of: save, not_made, have",
+    "fields": {
+     "action": "not one of this step's"
+    }
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "POST /api/v1/setup/steps/{tool}/aws-connect": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "There is no such setup step. The tool may have been removed, or it is still starting."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "There is no such setup step. The tool may have been removed, or it is still starting."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "POST /api/v1/setup/steps/{tool}/{step}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "There is no such setup step. The tool may have been removed, or it is still starting."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "There is no such setup step. The tool may have been removed, or it is still starting."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "POST /api/v1/setup/steps/{tool}/{step}/skip": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "There is no such setup step. The tool may have been removed, or it is still starting."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "There is no such setup step. The tool may have been removed, or it is still starting."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "POST /api/v1/setup/tool-install": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "The console could not use what was sent."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "The console could not use what was sent."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "POST /api/v1/setup/tool-install/dismiss": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "The console could not use what was sent."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "The console could not use what was sent."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "POST /api/v1/setup/tool-install/remove": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "The console could not use what was sent."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "The console could not use what was sent."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "POST /api/v1/setup/tools": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "picked must be a list of tools, each once",
+    "fields": {
+     "picked": "a list of tools"
+    }
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "picked must be a list of tools, each once",
+    "fields": {
+     "picked": "a list of tools"
+    }
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin of this console can turn a tool on."
+   }
+  ]
+ },
+ "POST /api/v1/setup/tools/{tool}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "There is no such tool here. It may have been removed, or it is still starting."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "There is no such tool here. It may have been removed, or it is still starting."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin of this console can turn a tool on."
+   }
+  ]
+ },
+ "POST /api/v1/setup/tools/{tool}/use-account": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   409,
+   {
+    "error": "This page is out of date, so the number was not changed. Reload the page."
+   }
+  ],
+  "admin account": [
+   409,
+   {
+    "error": "This page is out of date, so the number was not changed. Reload the page."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin of this console can turn a tool on."
+   }
+  ]
+ },
+ "POST /api/v1/setup/windows": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "id must be this window's own",
+    "fields": {
+     "id": "letters and digits"
+    }
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "id must be this window's own",
+    "fields": {
+     "id": "letters and digits"
+    }
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "POST /api/v1/setup/windows/{landing}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "id must be this window's own",
+    "fields": {
+     "id": "letters and digits"
+    }
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "id must be this window's own",
+    "fields": {
+     "id": "letters and digits"
+    }
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only an admin can set up tools."
+   }
+  ]
+ },
+ "POST /api/v1/signin-choice": {
+  "nobody": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "Choose AWS or password only."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "Choose AWS or password only."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console's team can set up sign-in."
+   }
+  ]
+ },
+ "POST /api/v1/updates/check": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   409,
+   {
+    "error": "The update check is off: switch it on first."
+   }
+  ],
+  "admin account": [
+   409,
+   {
+    "error": "The update check is off: switch it on first."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sees updates."
+   }
+  ]
+ },
+ "POST /end-user-services": {
+  "nobody": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "user": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "End user services is turned off now."
+   }
+  ]
+ },
+ "POST /end-user-services/{rest:path}": {
+  "nobody": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "user": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "End user services is turned off now."
+   }
+  ]
+ },
+ "POST /signin/local": {
+  "nobody": [
+   403,
+   {
+    "error": "That name or password isn’t right. 4 tries left before the sign-in locks."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "That name or password isn’t right. 4 tries left before the sign-in locks."
+   }
+  ],
+  "admin": [
+   403,
+   {
+    "error": "That name or password isn’t right. 4 tries left before the sign-in locks."
+   }
+  ],
+  "admin account": [
+   403,
+   {
+    "error": "That name or password isn’t right. 4 tries left before the sign-in locks."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "That name or password isn’t right. 4 tries left before the sign-in locks."
+   }
+  ]
+ },
+ "POST /signin/local/digits": {
+  "nobody": [
+   403,
+   {
+    "error": "Sign in again: that step has ended."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "Sign in again: that step has ended."
+   }
+  ],
+  "admin": [
+   403,
+   {
+    "error": "Sign in again: that step has ended."
+   }
+  ],
+  "admin account": [
+   403,
+   {
+    "error": "Sign in again: that step has ended."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Sign in again: that step has ended."
+   }
+  ]
+ },
+ "POST /signin/oidc/callback": {
+  "nobody": [
+   404,
+   {
+    "error": "This console signs in through another provider."
+   }
+  ],
+  "user": [
+   404,
+   {
+    "error": "This console signs in through another provider."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "This console signs in through another provider."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "This console signs in through another provider."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This console signs in through another provider."
+   }
+  ]
+ },
+ "POST /signin/saml/acs": {
+  "nobody": [
+   303
+  ],
+  "user": [
+   303
+  ],
+  "admin": [
+   303
+  ],
+  "admin account": [
+   303
+  ],
+  "no role": [
+   303
+  ]
+ },
+ "POST /signin/setup/authenticator": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in with the admin account first."
+   }
+  ],
+  "user": [
+   401,
+   {
+    "error": "Sign in with the admin account first."
+   }
+  ],
+  "admin": [
+   401,
+   {
+    "error": "Sign in with the admin account first."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "Those digits didn’t match. They change every 30 seconds, so use the ones showing now."
+   }
+  ],
+  "no role": [
+   401,
+   {
+    "error": "Sign in with the admin account first."
+   }
+  ]
+ },
+ "POST /signin/setup/authenticator/skip": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in with the admin account first."
+   }
+  ],
+  "user": [
+   401,
+   {
+    "error": "Sign in with the admin account first."
+   }
+  ],
+  "admin": [
+   401,
+   {
+    "error": "Sign in with the admin account first."
+   }
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   401,
+   {
+    "error": "Sign in with the admin account first."
+   }
+  ]
+ },
+ "POST /signin/setup/code": {
+  "nobody": [
+   403,
+   {
+    "error": "No recovery code is waiting. On the computer you installed Tidewater on, run: sudo tidewater-console setup-code",
+    "state": "none"
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "No recovery code is waiting. On the computer you installed Tidewater on, run: sudo tidewater-console setup-code",
+    "state": "none"
+   }
+  ],
+  "admin": [
+   403,
+   {
+    "error": "No recovery code is waiting. On the computer you installed Tidewater on, run: sudo tidewater-console setup-code",
+    "state": "none"
+   }
+  ],
+  "admin account": [
+   403,
+   {
+    "error": "No recovery code is waiting. On the computer you installed Tidewater on, run: sudo tidewater-console setup-code",
+    "state": "none"
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "No recovery code is waiting. On the computer you installed Tidewater on, run: sudo tidewater-console setup-code",
+    "state": "none"
+   }
+  ]
+ },
+ "POST /signin/setup/owner": {
+  "nobody": [
+   403,
+   {
+    "error": "Enter the setup code first (this browser’s setup pass has ended or is missing)."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "Enter the setup code first (this browser’s setup pass has ended or is missing)."
+   }
+  ],
+  "admin": [
+   403,
+   {
+    "error": "Enter the setup code first (this browser’s setup pass has ended or is missing)."
+   }
+  ],
+  "admin account": [
+   403,
+   {
+    "error": "Enter the setup code first (this browser’s setup pass has ended or is missing)."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Enter the setup code first (this browser’s setup pass has ended or is missing)."
+   }
+  ]
+ },
+ "POST /signin/sign-out": {
+  "nobody": [
+   200
+  ],
+  "user": [
+   200
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   200
+  ]
+ },
+ "PUT /api/v1/plugins/{pid}/files/upload/part": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "PUT /api/v1/plugins/{pid}/manage-many/later": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read. Look at this page again before you redo it."
+   }
+  ],
+  "admin account": [
+   502,
+   {
+    "error": "Harbor sent an answer the console cannot read. Look at this page again before you redo it."
+   }
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "PUT /api/v1/plugins/{pid}/settings": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   404,
+   {
+    "error": "This tool is not plugged in just now. It may still be starting, or it was removed."
+   }
+  ]
+ },
+ "PUT /api/v1/settings/aws/address": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   200
+  ],
+  "admin account": [
+   200
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sees and changes the AWS connection."
+   }
+  ]
+ },
+ "PUT /api/v1/settings/naming": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   409,
+   {
+    "error": "Someone saved the naming rule after you opened this page, so nothing was saved. Look at what is there now, then save yours again."
+   }
+  ],
+  "admin account": [
+   409,
+   {
+    "error": "Someone saved the naming rule after you opened this page, so nothing was saved. Look at what is there now, then save yours again."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team changes the naming rule."
+   }
+  ]
+ },
+ "PUT /api/v1/settings/tags": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   409,
+   {
+    "error": "Someone saved the tags after you opened this page, so nothing was saved. Look at what is there now, then save yours again."
+   }
+  ],
+  "admin account": [
+   409,
+   {
+    "error": "Someone saved the tags after you opened this page, so nothing was saved. Look at what is there now, then save yours again."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team changes the tag rules."
+   }
+  ]
+ },
+ "PUT /api/v1/settings/tell-me": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "Send some of {on, choices, forget, use}."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "Send some of {on, choices, forget, use}."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sets up Tell me."
+   }
+  ]
+ },
+ "PUT /api/v1/settings/tell-me/kinds/{kind}": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "Tidewater doesn’t know that kind of message."
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "Tidewater doesn’t know that kind of message."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sets up Tell me."
+   }
+  ]
+ },
+ "PUT /api/v1/settings/updates": {
+  "nobody": [
+   401,
+   {
+    "error": "Sign in first."
+   }
+  ],
+  "user": [
+   403,
+   {
+    "error": "End user services is the only page you can open here."
+   }
+  ],
+  "admin": [
+   422,
+   {
+    "error": "Check the choices marked.",
+    "fields": {
+     "_": "only check and channel can be changed here"
+    }
+   }
+  ],
+  "admin account": [
+   422,
+   {
+    "error": "Check the choices marked.",
+    "fields": {
+     "_": "only check and channel can be changed here"
+    }
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "Only the console team sees updates."
+   }
+  ]
+ },
+ "PUT /end-user-services": {
+  "nobody": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "user": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "End user services is turned off now."
+   }
+  ]
+ },
+ "PUT /end-user-services/{rest:path}": {
+  "nobody": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "user": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "admin": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "admin account": [
+   404,
+   {
+    "error": "The console has no such address."
+   }
+  ],
+  "no role": [
+   403,
+   {
+    "error": "End user services is turned off now."
+   }
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "tidewater-console": {
+    "file": "tidewater-console-{version}-image.tar",
+    "contracts": [
+      "v1"
+    ],
+    "beside": {
+      "tidewater-athena": "later",
+      "tidewater-ec2": "later",
+      "tidewater-ledger": "later",
+      "tidewater-redshift": "later"
+    }
+  },
+  "tidewater-toolkit": {
+    "file": "tidewater_toolkit-{version}-py3-none-any.whl"
+  },
+  "tidewater-s3": {
+    "file": "tw-s3-{version}-image.tar",
+    "contract": "v1"
+  }
+}

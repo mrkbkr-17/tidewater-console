@@ -1,0 +1,42 @@
+# Publishes the release sets: when a set that passed the gates is saved in releases/sets (releases/candidate.py
+# publish writes it), attach the list of sets (sets.json) and the tools list (plugins.json) to the release of the
+# console in the newest set, and make that release the latest: the address every console reads once a day. From a
+# public repository it refuses until the owner's yes to the first public release is on record in a set's notes file.
+name: release-set
+on:
+  push:
+    branches: [main]
+    paths: ["releases/sets/2*.json"]
+permissions:
+  contents: write
+concurrency: release-set
+env:
+  UV_NO_BUILD: "1"
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+      - uses: ./.github/actions/toolkit
+        with:
+          token: ${{ secrets.KIT_READ_TOKEN }}
+      - name: The list of sets, checked as the console checks it
+        id: list
+        env:
+          PUBLIC: ${{ github.event.repository.private == false && '--public' || '' }}
+        run: |
+          v=$(uv run --no-project --with-requirements requirements-dev.txt python releases/candidate.py list --out sets.json $PUBLIC)
+          cp tidewater_console/catalog.json plugins.json
+          echo "tag=v$v" >> "$GITHUB_OUTPUT"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.list.outputs.tag }}
+        run: |
+          gh release upload "$TAG" sets.json plugins.json --clobber --repo "$GITHUB_REPOSITORY"
+          gh release edit "$TAG" --prerelease=false --latest --repo "$GITHUB_REPOSITORY"

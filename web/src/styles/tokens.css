@@ -1,0 +1,302 @@
+/* The console's design tokens. Every colour is a token; each look redefines the tokens only. Values are "r g b" so
+   Tailwind can add alpha. These are the defaults: a buyer's theme (/app/theme.css, a setting) can override any of them.
+   Rules (styles/states.css, tailwind.config.js):
+   - ok, warn, crit, accent are for words; ok-solid, warn-solid, crit-solid, accent-solid for bars, dots, fills and main buttons
+     (bg-ok, bg-warn, bg-crit and bg-accent give the solid one).
+   - No tinted grounds for messages and pills: a plain card with a coloured bar or dot.
+   - field is the edge of a text field. cat-1 to cat-8 are the chart colours, in that order, never red, amber or green.
+   - place-*: where a step is done: the sign-in account, the tools account, here in Tidewater. Elsewhere is cat-7. */
+
+:root {
+  --bg: 246 245 242; /* #f6f5f2 */
+  --panel: 255 255 255; /* #ffffff */
+  --panel-2: 239 238 233; /* #efeee9 */
+  --line: 227 225 218; /* #e3e1da */
+  --line-2: 211 208 199; /* #d3d0c7 */
+  --track: var(--line); /* the ground under the budget bar (Month forecast); Tide and Slate use panel-2, so the bar stands out */
+  --field: 149 147 142; /* #95938e */
+  --fg: 22 23 26; /* #16171a */
+  --muted: 92 94 102; /* #5c5e66 */
+  --faint: 103 105 112; /* #676970 */
+  --accent: 36 89 214; /* #2459d6 */
+  --accent-solid: 36 89 214; /* #2459d6 */
+  --accent-soft: 233 240 254; /* #e9f0fe */
+  --on-accent: 255 255 255; /* #ffffff */
+  --ok: 20 120 57; /* #147839 */
+  --ok-solid: 30 155 82; /* #1e9b52 */
+  --warn: 169 78 8; /* #a94e08 */
+  --warn-solid: 202 112 5; /* #ca7005 */
+  --crit: 200 38 27; /* #c8261b */
+  --crit-solid: 229 72 77; /* #e5484d */
+  --info: 14 116 144; /* #0e7490 */
+  --cat-1: 22 119 255; --cat-2: 0 154 132; --cat-3: 18 48 94; --cat-4: 4 148 187;
+  --cat-5: 81 96 122; --cat-6: 111 136 173; --cat-7: 104 110 126; --cat-8: 130 135 150;
+  --place-sign-in: 22 119 255; --place-tools: 0 154 132; --place-here: 18 48 94;
+  --glass: rgb(255 255 255);
+  /* Whose work a row is (Codex, Gemini, a local model): chart colours too, in every look. */
+  --pink: var(--cat-3); --blue: var(--cat-4); --teal: var(--cat-2);
+  --shadow: 0 1px 2px rgba(20, 18, 12, .04);
+  --radius-card: 14px;
+  --radius-area: 14px;
+  --radius-tile: 12px;
+  --radius-control: 9px;
+  --font-sans: "Geist Sans", "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-serif: "Newsreader Variable", "Newsreader", Georgia, serif;
+  color-scheme: light;
+}
+
+/* The looks: Light is the set above and the default; each other look is one block, picked in Settings > Appearance and set as
+   data-theme on <html> (lib/theme.ts, and index.html before the first paint). The device's own dark setting picks nothing.
+   For screens only: paper always gets the light set (print.css). Dark looks have no shadow: the 1 px border carries the card.
+   The values' contrast is held by styles/words.test.ts. */
+@media screen {
+/* Cool light */
+:root[data-theme="cool"] {
+  --bg: 244 246 249; /* #f4f6f9 */
+  --panel: 255 255 255; /* #ffffff */
+  --panel-2: 235 238 243; /* #ebeef3 */
+  --line: 224 228 234; /* #e0e4ea */
+  --line-2: 201 207 217; /* #c9cfd9 */
+  --field: 141 146 155; /* #8d929b */
+  --fg: 20 23 28; /* #14171c */
+  --muted: 85 91 103; /* #555b67 */
+  --faint: 98 104 118; /* #626876 */
+  --accent: 31 95 208; /* #1f5fd0 */
+  --accent-solid: 31 95 208; /* #1f5fd0 */
+  --accent-soft: 232 240 253; /* #e8f0fd */
+  --on-accent: 255 255 255; /* #ffffff */
+  --ok: 20 120 57; /* #147839 */
+  --ok-solid: 30 155 82; /* #1e9b52 */
+  --warn: 169 78 8; /* #a94e08 */
+  --warn-solid: 202 112 5; /* #ca7005 */
+  --crit: 200 38 27; /* #c8261b */
+  --crit-solid: 229 72 77; /* #e5484d */
+  --info: 14 116 144; /* #0e7490 */
+  --cat-1: 22 119 255; --cat-2: 0 154 132; --cat-3: 18 48 94; --cat-4: 4 148 187;
+  --cat-5: 81 96 122; --cat-6: 111 136 173; --cat-7: 104 110 126; --cat-8: 130 135 150;
+  --place-sign-in: 22 119 255; --place-tools: 0 154 132; --place-here: 18 48 94;
+  --glass: rgb(255 255 255);
+  --shadow: 0 1px 2px rgba(20, 18, 12, .04);
+  color-scheme: light;
+}
+/* Tide */
+:root[data-theme="tide"] {
+  --bg: 244 248 247; /* #f4f8f7 */
+  --panel: 255 255 255; /* #ffffff */
+  --panel-2: 230 240 238; /* #e6f0ee */
+  --line: 207 223 220; /* #cfdfdc */
+  --line-2: 180 203 199; /* #b4cbc7 */
+  --track: var(--panel-2);
+  --field: 127 151 150; /* #7f9796 */
+  --fg: 15 42 46; /* #0f2a2e */
+  --muted: 76 101 104; /* #4c6568 */
+  --faint: 83 109 112; /* #536d70 */
+  --accent: 11 110 115; /* #0b6e73 */
+  --accent-solid: 11 110 115; /* #0b6e73 */
+  --accent-soft: 225 240 239; /* #e1f0ef */
+  --on-accent: 255 255 255; /* #ffffff */
+  --ok: 20 120 57; /* #147839 */
+  --ok-solid: 30 156 83; /* #1e9c53 */
+  --warn: 169 78 9; /* #a94e09 */
+  --warn-solid: 204 113 5; /* #cc7105 */
+  --crit: 200 38 27; /* #c8261b */
+  --crit-solid: 229 72 77; /* #e5484d */
+  --info: 29 78 216; /* #1d4ed8 */
+  --cat-1: 22 119 255; --cat-2: 18 48 94; --cat-3: 4 148 187; --cat-4: 0 154 132;
+  --cat-5: 81 96 122; --cat-6: 111 136 173; --cat-7: 104 110 126; --cat-8: 130 135 150;
+  --place-sign-in: 22 119 255; --place-tools: 0 154 132; --place-here: 18 48 94;
+  --glass: rgb(255 255 255);
+  --shadow: 0 1px 2px rgba(20, 18, 12, .04);
+  color-scheme: light;
+}
+/* Slate */
+:root[data-theme="slate"] {
+  --bg: 46 52 64; /* #2e3440 */
+  --panel: 59 66 82; /* #3b4252 */
+  --panel-2: 67 76 94; /* #434c5e */
+  --line: 76 86 106; /* #4c566a */
+  --line-2: 96 108 133; /* #606c85 */
+  --track: var(--panel-2);
+  --field: 132 142 162; /* #848ea2 */
+  --fg: 236 239 244; /* #eceff4 */
+  --muted: 203 210 222; /* #cbd2de */
+  --faint: 188 196 210; /* #bcc4d2 */
+  --accent: 162 201 255; /* #a2c9ff */
+  --accent-solid: 86 154 253; /* #569afd */
+  --accent-soft: 59 82 120; /* #3b5278 */
+  --on-accent: 6 18 43; /* #06122b */
+  --ok: 117 224 165; /* #75e0a5 */
+  --ok-solid: 52 210 123; /* #34d27b */
+  --warn: 255 200 71; /* #ffc847 */
+  --warn-solid: 255 194 51; /* #ffc233 */
+  --crit: 255 175 175; /* #ffafaf */
+  --crit-solid: 255 107 107; /* #ff6b6b */
+  --info: 132 214 251; /* #84d6fb */
+  --cat-1: 86 154 253; --cat-2: 16 205 179; --cat-3: 232 238 247; --cat-4: 34 189 242;
+  --cat-5: 127 156 201; --cat-6: 184 199 222; --cat-7: 184 190 203; --cat-8: 150 154 163;
+  --place-sign-in: 86 154 253; --place-tools: 16 205 179; --place-here: 232 238 247;
+  --glass: rgb(59 66 82);
+  --shadow: none;
+  color-scheme: dark;
+}
+/* Dark */
+:root[data-theme="dark"] {
+  --bg: 11 12 15; /* #0b0c0f */
+  --panel: 20 22 27; /* #14161b */
+  --panel-2: 27 29 35; /* #1b1d23 */
+  --line: 38 40 48; /* #262830 */
+  --line-2: 56 59 70; /* #383b46 */
+  --field: 97 100 109; /* #61646d */
+  --fg: 236 236 241; /* #ececf1 */
+  --muted: 163 166 177; /* #a3a6b1 */
+  --faint: 143 147 160; /* #8f93a0 */
+  --accent: 77 151 255; /* #4d97ff */
+  --accent-solid: 61 139 253; /* #3d8bfd */
+  --accent-soft: 29 48 77; /* #1d304d */
+  --on-accent: 6 18 43; /* #06122b */
+  --ok: 74 222 128; /* #4ade80 */
+  --ok-solid: 74 222 128; /* #4ade80 */
+  --warn: 251 191 36; /* #fbbf24 */
+  --warn-solid: 251 191 36; /* #fbbf24 */
+  --crit: 248 113 113; /* #f87171 */
+  --crit-solid: 248 113 113; /* #f87171 */
+  --info: 34 211 238; /* #22d3ee */
+  --cat-1: 61 139 253; --cat-2: 16 205 179; --cat-3: 232 238 247; --cat-4: 34 189 242;
+  --cat-5: 127 156 201; --cat-6: 184 199 222; --cat-7: 156 164 182; --cat-8: 105 111 123;
+  --place-sign-in: 61 139 253; --place-tools: 16 205 179; --place-here: 232 238 247;
+  --glass: rgb(20 22 27);
+  --shadow: none;
+  color-scheme: dark;
+}
+/* Dim */
+:root[data-theme="dim"] {
+  --bg: 34 38 45; /* #22262d */
+  --panel: 43 48 56; /* #2b3038 */
+  --panel-2: 52 58 68; /* #343a44 */
+  --line: 61 68 79; /* #3d444f */
+  --line-2: 81 89 102; /* #515966 */
+  --field: 115 122 133; /* #737a85 */
+  --fg: 227 231 238; /* #e3e7ee */
+  --muted: 179 186 198; /* #b3bac6 */
+  --faint: 163 171 184; /* #a3abb8 */
+  --accent: 126 180 255; /* #7eb4ff */
+  --accent-solid: 67 142 253; /* #438efd */
+  --accent-soft: 47 68 99; /* #2f4463 */
+  --on-accent: 6 18 43; /* #06122b */
+  --ok: 52 210 123; /* #34d27b */
+  --ok-solid: 52 210 123; /* #34d27b */
+  --warn: 255 194 51; /* #ffc233 */
+  --warn-solid: 255 194 51; /* #ffc233 */
+  --crit: 255 140 140; /* #ff8c8c */
+  --crit-solid: 255 107 107; /* #ff6b6b */
+  --info: 64 192 248; /* #40c0f8 */
+  --cat-1: 67 142 253; --cat-2: 16 205 179; --cat-3: 232 238 247; --cat-4: 34 189 242;
+  --cat-5: 127 156 201; --cat-6: 184 199 222; --cat-7: 156 164 182; --cat-8: 127 132 143;
+  --place-sign-in: 67 142 253; --place-tools: 16 205 179; --place-here: 232 238 247;
+  --glass: rgb(43 48 56);
+  --shadow: none;
+  color-scheme: dark;
+}
+/* Midnight */
+:root[data-theme="midnight"] {
+  --bg: 11 16 32; /* #0b1020 */
+  --panel: 18 26 46; /* #121a2e */
+  --panel-2: 26 35 59; /* #1a233b */
+  --line: 35 46 74; /* #232e4a */
+  --line-2: 52 64 95; /* #34405f */
+  --field: 93 104 130; /* #5d6882 */
+  --fg: 232 236 246; /* #e8ecf6 */
+  --muted: 164 174 198; /* #a4aec6 */
+  --faint: 140 151 178; /* #8c97b2 */
+  --accent: 91 159 255; /* #5b9fff */
+  --accent-solid: 61 139 253; /* #3d8bfd */
+  --accent-soft: 27 51 92; /* #1b335c */
+  --on-accent: 6 18 43; /* #06122b */
+  --ok: 74 222 128; /* #4ade80 */
+  --ok-solid: 74 222 128; /* #4ade80 */
+  --warn: 251 191 36; /* #fbbf24 */
+  --warn-solid: 251 191 36; /* #fbbf24 */
+  --crit: 248 113 113; /* #f87171 */
+  --crit-solid: 248 113 113; /* #f87171 */
+  --info: 34 211 238; /* #22d3ee */
+  --cat-1: 61 139 253; --cat-2: 16 205 179; --cat-3: 232 238 247; --cat-4: 34 189 242;
+  --cat-5: 127 156 201; --cat-6: 184 199 222; --cat-7: 156 164 182; --cat-8: 105 111 123;
+  --place-sign-in: 61 139 253; --place-tools: 16 205 179; --place-here: 232 238 247;
+  --glass: rgb(18 26 46);
+  --shadow: none;
+  color-scheme: dark;
+}
+/* High contrast dark */
+:root[data-theme="contrast-dark"] {
+  --bg: 0 0 0; /* #000000 */
+  --panel: 11 12 15; /* #0b0c0f */
+  --panel-2: 27 29 35; /* #1b1d23 */
+  --line: 130 133 143; /* #82858f */
+  --line-2: 170 173 183; /* #aaadb7 */
+  --field: 170 173 183; /* #aaadb7 */
+  --fg: 255 255 255; /* #ffffff */
+  --muted: 214 216 224; /* #d6d8e0 */
+  --faint: 190 193 203; /* #bec1cb */
+  --accent: 77 151 255; /* #4d97ff */
+  --accent-solid: 61 139 253; /* #3d8bfd */
+  --accent-soft: 22 40 67; /* #162843 */
+  --on-accent: 6 18 43; /* #06122b */
+  --ok: 74 222 128; /* #4ade80 */
+  --ok-solid: 74 222 128; /* #4ade80 */
+  --warn: 251 191 36; /* #fbbf24 */
+  --warn-solid: 251 191 36; /* #fbbf24 */
+  --crit: 249 136 136; /* #f98888 */
+  --crit-solid: 249 136 136; /* #f98888 */
+  --info: 34 211 238; /* #22d3ee */
+  --cat-1: 61 139 253; --cat-2: 16 205 179; --cat-3: 232 238 247; --cat-4: 34 189 242;
+  --cat-5: 127 156 201; --cat-6: 184 199 222; --cat-7: 185 190 203; --cat-8: 128 134 149;
+  --place-sign-in: 61 139 253; --place-tools: 16 205 179; --place-here: 232 238 247;
+  --glass: rgb(11 12 15);
+  --shadow: none;
+  color-scheme: dark;
+}
+/* Color-blind safe */
+:root[data-theme="color-safe"] {
+  --bg: 244 246 249; /* #f4f6f9 */
+  --panel: 255 255 255; /* #ffffff */
+  --panel-2: 235 238 243; /* #ebeef3 */
+  --line: 224 228 234; /* #e0e4ea */
+  --line-2: 201 207 217; /* #c9cfd9 */
+  --field: 141 146 155; /* #8d929b */
+  --fg: 20 23 28; /* #14171c */
+  --muted: 85 91 103; /* #555b67 */
+  --faint: 98 104 118; /* #626876 */
+  --accent: 18 48 94; /* #12305e */
+  --accent-solid: 18 48 94; /* #12305e */
+  --accent-soft: 228 234 243; /* #e4eaf3 */
+  --on-accent: 255 255 255; /* #ffffff */
+  --ok: 0 103 163; /* #0067a3 */
+  --ok-solid: 0 114 178; /* #0072b2 */
+  --warn: 138 93 0; /* #8a5d00 */
+  --warn-solid: 177 127 0; /* #b17f00 */
+  --crit: 178 60 0; /* #b23c00 */
+  --crit-solid: 184 50 0; /* #b83200 */
+  --info: 86 96 110; /* #56606e */
+  --cat-1: 18 48 94; --cat-2: 22 119 208; --cat-3: 0 154 112; --cat-4: 107 119 133;
+  --cat-5: 63 72 84; --cat-6: 111 136 173; --cat-7: 104 110 126; --cat-8: 130 135 150;
+  --place-sign-in: 22 119 208; --place-tools: 0 154 112; --place-here: 18 48 94;
+  --glass: rgb(255 255 255);
+  --shadow: 0 1px 2px rgba(20, 18, 12, .04);
+  color-scheme: light;
+}
+}
+
+/* A buyer's theme file from before the solid colours sets --accent, --ok, --warn or --crit alone: the solid one follows it
+   (lib/theme.ts, followBuyer, names them in data-own). */
+:root[data-own~="accent"] { --accent-solid: var(--accent); }
+:root[data-own~="ok"] { --ok-solid: var(--ok); }
+:root[data-own~="warn"] { --warn-solid: var(--warn); }
+:root[data-own~="crit"] { --crit-solid: var(--crit); }
+
+/* The logo: the light file on a light look, the dark file on a dark one. Keep the list in step with lib/theme.ts. */
+.brand-dark { display: none; }
+@media screen {
+  :root:is([data-theme="slate"], [data-theme="dark"], [data-theme="dim"], [data-theme="midnight"], [data-theme="contrast-dark"]) .brand-light { display: none; }
+  :root:is([data-theme="slate"], [data-theme="dark"], [data-theme="dim"], [data-theme="midnight"], [data-theme="contrast-dark"]) .brand-dark { display: block; }
+}
